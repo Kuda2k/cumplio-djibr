@@ -41,13 +41,13 @@
     </section>
     <section class="dash-lower" aria-label="Tendencia de DJI y cuatro avances">
       <div class="dash-rail dash-rail--left" aria-label="Inicio y Periódica">
-        <article class="dash-ring-card dash-ring-card--inicio" data-ring="inicio"><h2>Avance %<br>Cumplimiento<br>presentación DJI Inicio</h2><div class="dash-ring-chart"><x-dji.gauge :pct="$fuentes['inicio']['pct'] ?? null" :valor="$fuentes['inicio']['gauge'] ?? null" :op="$opInicio" /></div></article>
-        <article class="dash-ring-card dash-ring-card--periodica" data-ring="periodica"><h2>Avance %<br>Cumplimiento<br>presentación DJI Periódica</h2><div class="dash-ring-chart"><x-dji.gauge :pct="$fuentes['periodica']['pct'] ?? null" :valor="$fuentes['periodica']['gauge'] ?? null" :op="$opPeriodica" /></div></article>
+        <article class="dash-ring-card dash-ring-card--inicio" data-ring="inicio"><h2>Avance %<br>Nivel de cumplimiento<br>presentación DJI Inicio</h2><div class="dash-ring-chart"><x-dji.gauge :pct="$fuentes['inicio']['pct'] ?? null" :valor="$fuentes['inicio']['gauge'] ?? null" :op="$opInicio" /></div></article>
+        <article class="dash-ring-card dash-ring-card--periodica" data-ring="periodica"><h2>Avance %<br>Nivel de cumplimiento<br>presentación DJI Periódica</h2><div class="dash-ring-chart"><x-dji.gauge :pct="$fuentes['periodica']['pct'] ?? null" :valor="$fuentes['periodica']['gauge'] ?? null" :op="$opPeriodica" /></div></article>
       </div>
       <article class="dash-card dash-trend"><h2>Gráfico 6 · Tendencia de presentación de DJI</h2><div class="dash-trend-legend"><span class="dash-key dash-key--green">Presentado en plazo</span><span class="dash-key dash-key--orange">Presentación tardía</span><span class="dash-key dash-key--blue">Programado</span></div><div class="dash-trend-chart dash-chart"></div></article>
       <div class="dash-rail dash-rail--right" aria-label="Cese y Observatorio">
-        <article class="dash-ring-card dash-ring-card--cese" data-ring="cese"><h2>Avance %<br>Cumplimiento<br>presentación DJI Cese</h2><div class="dash-ring-chart"><x-dji.gauge :pct="$fuentes['cese']['pct'] ?? null" :valor="$fuentes['cese']['gauge'] ?? null" :op="$opCese" /></div></article>
-        <article class="dash-ring-card dash-ring-card--observatorio" data-ring="observatorio"><h2>Avance %<br>cumplimiento</h2><div class="dash-ring-chart"><x-dji.gauge :pct="$observatorio['avance_exacto'] ?? null" :valor="$observatorio['avance_mostrado'] ?? null" :op="$opInicio" /></div></article>
+        <article class="dash-ring-card dash-ring-card--cese" data-ring="cese"><h2>Avance %<br>Nivel de cumplimiento<br>presentación DJI Cese</h2><div class="dash-ring-chart"><x-dji.gauge :pct="$fuentes['cese']['pct'] ?? null" :valor="$fuentes['cese']['gauge'] ?? null" :op="$opCese" /></div></article>
+        <article class="dash-ring-card dash-ring-card--observatorio" data-ring="observatorio"><h2>Avance %<br>Nivel de cumplimiento</h2><div class="dash-ring-chart"><x-dji.gauge :pct="$observatorio['avance_exacto'] ?? null" :valor="$observatorio['avance_mostrado'] ?? null" :op="$opInicio" /></div></article>
       </div>
     </section>
   </div>
