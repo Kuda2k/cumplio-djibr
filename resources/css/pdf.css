@@ -1,0 +1,2271 @@
+/* Reportes PDF (PLAN §9.5). Lo inserta ReporteHtml dentro del HTML que recibe Gotenberg junto con las fuentes en base64. */
+
+* {
+    box-sizing: border-box;
+}
+
+body.pdf {
+    margin: 0;
+    color: #1b2a38;
+    font-family: 'Arimo', Arial, sans-serif;
+    font-size: 9.5px;
+    line-height: 1.35;
+}
+
+/* ---- Cabecera ---- */
+
+.pdf-cab {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #045fb4;
+}
+
+.pdf-logo {
+    width: 62px;
+    height: 70px;
+    object-fit: contain;
+}
+
+.pdf-entidad {
+    color: #16779a;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.pdf-titulo {
+    margin: 3px 0 0;
+    color: #045fb4;
+    font-size: 14px;
+    line-height: 1.25;
+}
+
+.pdf-subtitulo {
+    margin: 2px 0 0;
+    color: #3b5566;
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.pdf-corte {
+    margin-top: 4px;
+    color: #55606b;
+    font-size: 9px;
+}
+
+.pdf-linea {
+    margin: 10px 0 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+h3.pdf-seccion {
+    margin: 14px 0 6px;
+    color: #045fb4;
+    font-size: 11px;
+}
+
+/* ---- Tablas ---- */
+
+.pdf-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5px;
+}
+
+.pdf-tabla thead {
+    display: table-header-group; /* se repite en cada página */
+}
+
+.pdf-tabla th {
+    padding: 4px 5px;
+    background: #045fb4;
+    color: #fff;
+    font-weight: 700;
+    text-align: left;
+}
+
+.pdf-tabla td {
+    padding: 3px 5px;
+    border-bottom: 1px solid #dde4ea;
+    vertical-align: top;
+}
+
+.pdf-tabla tbody tr:nth-child(even) {
+    background: #f3f6f9;
+}
+
+.pdf-tabla tr {
+    page-break-inside: avoid;
+}
+
+.pdf-tabla__id,
+.pdf-tabla__restantes,
+.pdf-tabla__retraso {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.pdf-tabla__dni,
+.pdf-tabla__inicio,
+.pdf-tabla__cese,
+.pdf-tabla__debio,
+.pdf-tabla__cumple,
+.pdf-tabla__plazo {
+    white-space: nowrap;
+}
+
+.pdf-tabla--cuadro {
+    margin-bottom: 8px;
+}
+
+.pdf-tabla--cuadro td:last-child,
+.pdf-tabla--cuadro th:last-child {
+    text-align: right;
+}
+
+.pdf-tabla__total td {
+    background: #e7eef2;
+    font-weight: 700;
+}
+
+/* ---- Monitoreo ---- */
+
+.pdf-graficos {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.pdf-grafico {
+    text-align: center;
+    page-break-inside: avoid;
+}
+
+.pdf-grafico__titulo {
+    margin-top: 4px;
+    color: #3b5566;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.pdf-grafico .dji-gauge__svg {
+    width: 118px;
+    height: 118px;
+}
+
+.pdf-grafico .dji-pie {
+    width: 118px;
+    height: 118px;
+    overflow: visible;
+}
+
+.pdf-grafico .dji-pie-leyenda {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 8.5px;
+    text-align: left;
+}
+
+.dji-pie-leyenda__item {
+    margin: 2px 0;
+    white-space: nowrap;
+}
+
+.dji-pie-leyenda__cuadro {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 5px;
+    border-radius: 1px;
+    vertical-align: -1px;
+}
+
+.dji-pie-leyenda__cuadro--NO_PRESENTADO { background: #ff0606; }
+.dji-pie-leyenda__cuadro--PRESENTACION_TARDIA { background: #f2750f; }
+.dji-pie-leyenda__cuadro--PRESENTADO { background: #05bc57; }
+.dji-pie-leyenda__cuadro--OTROS { background: #9aa3ab; }
+
+.dji-gauge__num {
+    font-family: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
+    font-size: 22px;
+}
+
+.dji-gauge__num--inicio { fill: #0070c0; }
+.dji-gauge__num--periodica { fill: #f47600; }
+.dji-gauge__num--cese { fill: #e00000; }
+
+.dji-pie__etiqueta {
+    fill: #fff;
+    font-family: 'Arimo', Arial, sans-serif;
+    font-size: 11px;
+}
+
+.pdf-leyenda {
+    margin: 0 0 10px;
+    padding: 8px 12px;
+    border: 1px solid #dde4ea;
+    background: #f8fafc;
+    font-size: 8px;
+    line-height: 1.38;
+}
+
+.pdf-leyenda p {
+    margin: 3px 0;
+}
+
+.pdf-cuadros {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.pdf-cuadros > div {
+    flex: 1;
+    page-break-inside: avoid;
+}
+
+.pdf-isci {
+    page-break-inside: avoid;
+    font-size: 9px;
+}
+
+.pdf-isci p {
+    margin: 4px 0;
+}
+
+.pdf-isci__resultado {
+    padding: 5px 8px;
+    border: 1px solid #045fb4;
+    background: #eaf2fb;
+    font-weight: 700;
+}
+
+/* Monitoreo: incremento equivalente a 2 puntos tipográficos (2.67 px a 96 DPI). */
+body.pdf:has(.pdf-leyenda) { font-size: 12.17px; }
+body.pdf:has(.pdf-leyenda) .pdf-tabla { font-size: 11.17px; }
+body.pdf:has(.pdf-leyenda) .pdf-leyenda { font-size: 10.67px; }
+body.pdf:has(.pdf-leyenda) .pdf-isci { font-size: 11.67px; }
+body.pdf:has(.pdf-leyenda) .pdf-seccion { font-size: 13.67px; }
+body.pdf:has(.pdf-leyenda) .pdf-grafico__titulo { font-size: 11.67px; }
+/* Título visible únicamente en HTML; el PDF ya contiene la cabecera institucional. */
+.monitoreo-web-cabecera { display: none; }
+@media screen {
+    body.pdf:has(.pdf-leyenda) { max-width: 1200px !important; width: calc(100% - 24px) !important; }
+    .monitoreo-web-cabecera { display: block; margin: 0 0 18px; padding: 0 0 12px; border-bottom: 2px solid #045fb4; }
+    .monitoreo-web-cabecera h1 { margin: 0 0 7px; font-size: 20px; line-height: 1.35; color: #045fb4; }
+    .monitoreo-web-cabecera h2 { margin: 0; color: #3b5566; font-size: 15px; line-height: 1.4; font-weight: 400; }
+}
+@media print { .monitoreo-web-cabecera { display: none !important; } }
+
+/* Monitoreo V3: únicamente el contenido del reporte; sin alterar otros informes. */
+body.pdf:has(.pdf-leyenda) .monitoreo-web-cabecera { text-align:center; }
+body.pdf:has(.pdf-leyenda) .monitoreo-web-cabecera h1,
+body.pdf:has(.pdf-leyenda) .monitoreo-web-cabecera h2 { text-align:center; }
+.pdf-leyenda__titulo { margin:0 0 5px; font-weight:700; color:#045fb4; font-size:1.12em; }
+.pdf-cuadros { display:flex; gap:12px; align-items:stretch; margin:14px 0; }
+.pdf-cuadros .pdf-cuadro { flex:1; min-width:0; border:1px solid #cbd8e3; border-radius:7px; overflow:hidden; }
+.pdf-cuadro__titulo { min-height:58px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 8px; text-align:center; font-weight:700; line-height:1.22; }
+.pdf-cuadro__titulo span { display:block; }
+.pdf-cuadro--universo .pdf-cuadro__titulo { color:#075899; background:#e6f2fd; border-top:5px solid #0e64ac; }
+.pdf-cuadro--plazo .pdf-cuadro__titulo { color:#0b713e; background:#e7f9ee; border-top:5px solid #19a35d; }
+.pdf-cuadro--pendientes .pdf-cuadro__titulo { color:#845108; background:#fff3df; border-top:5px solid #e89b22; }
+.pdf-cuadros .pdf-tabla { margin:0; }
+.pdf-cuadros .pdf-tabla th { text-align:center; }
+.pdf-cuadro--plazo .pdf-tabla th { background:#188f51; }
+.pdf-cuadro--pendientes .pdf-tabla th { background:#c78218; }
+.pdf-cuadros .pdf-tabla td:first-child { text-align:left; }
+.pdf-cuadros .pdf-tabla__total td { border-top:1px solid #718395; vertical-align:middle; }
+.pdf-cuadros .pdf-tabla__total td:first-child { text-align:center; }
+.pdf-cuadros .pdf-tabla__total td:last-child { text-align:right; padding-right:8px; }
+.pdf-indicadores { display:flex; flex-direction:column; gap:12px; margin-top:14px; }
+.pdf-aro { width:245px; margin-left:auto; padding:12px; text-align:center; border:1px solid #cbd8e3; border-radius:18px; box-shadow:0 2px 6px #00000020; page-break-inside:avoid; }
+.pdf-aro__titulo { color:#075da7; line-height:1.25; margin-bottom:6px; }
+.pdf-aro .dji-gauge__svg { width:170px; height:170px; }
+.pdf-tendencia { border:1px solid #bfcbd5; border-radius:14px; padding:12px; page-break-inside:avoid; }
+.pdf-tendencia h3 { margin:0 0 8px; text-align:center; font-weight:500; font-size:1.12em; }
+.pdf-tendencia__leyenda { display:flex; justify-content:center; gap:16px; margin-bottom:8px; font-size:.85em; }
+.pdf-tendencia__muestra::before { content:'';display:inline-block;width:18px;height:5px;vertical-align:middle;margin-right:4px;background:#1879cf; }
+.pdf-tendencia__muestra--presentado::before { background:#00ac50; }
+.pdf-tendencia__muestra--tardia::before { background:#e78a12; }
+.pdf-tendencia__svg { display:block; width:100%; height:auto; }
+.pdf-tendencia__numero { font-family:Arimo,Arial,sans-serif;font-size:10px;fill:#23344a; }
+.pdf-tendencia__mes { font-family:Arimo,Arial,sans-serif;font-size:12px;fill:#23344a; }
+@media print { .pdf-cuadros { gap:7px; } .pdf-cuadro__titulo { min-height:55px; } .pdf-tendencia { break-inside:avoid; } }
+
+/* V4 - Ajustes exclusivos de Monitoreo. */
+.pdf-isci h4 { font-size:1.05em; margin:12px 0 5px; color:#142c40; font-weight:700; }
+.pdf-consolidado { max-width:620px; margin:14px 0 15px; page-break-inside:avoid; }
+.pdf-consolidado__titulo { font-size:1.06em; font-weight:700; color:#045fb4; margin:0 0 6px; }
+.pdf-tabla--consolidado { border:1px solid #d3dfe9; border-radius:7px; overflow:hidden; }
+.pdf-tabla--consolidado th { background:#e7eef5; color:#173e60; font-weight:700; }
+.pdf-tabla--consolidado th:nth-child(n+2), .pdf-tabla--consolidado td:nth-child(n+2) { text-align:center; }
+.pdf-tabla--consolidado th:first-child { width:58%; }
+.pdf-tabla--consolidado th:nth-child(2) { width:17%; }
+.pdf-tabla--consolidado th:nth-child(3) { width:25%; }
+.pdf-consolidado__porcentaje { position:relative; height:22px; background:#f0f3f6; border-radius:4px; overflow:hidden; text-align:right; }
+.pdf-consolidado__barra { display:block; position:absolute; inset:0 auto 0 0; }
+.pdf-consolidado__barra--plazo { background:linear-gradient(90deg,#b1efd0,#30b96e); }
+.pdf-consolidado__barra--fuera { background:linear-gradient(90deg,#ffe2c1,#eca348); }
+.pdf-consolidado__valor { position:relative; z-index:1; display:block; line-height:22px; padding:0 7px; color:#16314a; font-weight:700; }
+.pdf-indicadores .pdf-aro { width:200px; max-width:100%; margin-left:0; padding:9px 10px; border-radius:18px; }
+.pdf-indicadores .pdf-aro .dji-gauge__svg { width:145px; height:145px; }
+.pdf-indicadores .pdf-tendencia { width:100%; }
+@media print { .pdf-consolidado { max-width:560px; } .pdf-aro { break-inside:avoid; } }
+
+/* V5: composición compacta del consolidado y aro sin alterar datos ni cálculos. */
+.pdf-resumen-visual { display:flex; align-items:center; justify-content:center; gap:16px; margin:14px auto 16px; max-width:760px; page-break-inside:avoid; }
+.pdf-resumen-visual .pdf-consolidado { flex:1 1 455px; min-width:0; max-width:455px; margin:0; padding:4px 8px 6px; border:1px solid #d8e1ea; border-radius:10px; background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%); box-shadow:0 1px 3px #0f27400f; }
+.pdf-resumen-visual .pdf-consolidado__titulo { text-align:center; }
+.pdf-resumen-visual .pdf-aro { flex:0 0 172px; width:172px; max-width:172px; margin:0; padding:7px 7px 5px; text-align:center; border:1px solid #cbd8e3; border-radius:17px; box-shadow:0 2px 6px #0000001c; background:linear-gradient(180deg,#fcfdff 0%,#f7fafc 100%); page-break-inside:avoid; }
+.pdf-resumen-visual .pdf-aro__titulo { color:#075da7; line-height:1.22; margin-bottom:3px; }
+.pdf-resumen-visual .pdf-aro .dji-gauge__svg { width:132px; height:132px; max-width:100%; }
+.pdf-tendencia__leyenda { font-size:1.04em; gap:18px; margin:7px 0 12px; flex-wrap:wrap; }
+.pdf-tendencia__muestra::before { width:20px; height:5px; margin-right:6px; }
+.pdf-tendencia { box-shadow:0 1px 4px #142d4310; }
+@media screen and (max-width:650px) { .pdf-resumen-visual { flex-wrap:wrap; gap:10px; } .pdf-resumen-visual .pdf-consolidado { flex-basis:100%; } }
+@media print { .pdf-resumen-visual { gap:10px; max-width:100%; } .pdf-resumen-visual .pdf-consolidado { flex-basis:400px; } .pdf-resumen-visual .pdf-aro { flex-basis:165px; width:165px; } }
+
+/* V7: reorganización A4 sin reducir globalmente la fuente del reporte.
+   Solo afecta a Monitoreo Inicio en impresión; preserva la vista web. */
+@media print {
+  body.pdf:has(.pdf-leyenda) { font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif; font-size: 10.6px; line-height: 1.24; }
+  body.pdf:has(.pdf-leyenda) .pdf-cab--monitoreo { justify-content:center; text-align:center; margin-bottom:7px; padding-bottom:6px; gap:0; }
+  body.pdf:has(.pdf-leyenda) .pdf-cab--monitoreo > div { width:100%; }
+  body.pdf:has(.pdf-leyenda) .pdf-entidad { display:none; }
+  body.pdf:has(.pdf-leyenda) .pdf-titulo { font-size:13px; line-height:1.25; margin:0; }
+  body.pdf:has(.pdf-leyenda) .pdf-subtitulo { font-size:9.6px; line-height:1.2; margin:3px 0 0; }
+  body.pdf:has(.pdf-leyenda) .pdf-corte { font-size:9px; margin-top:2px; }
+  body.pdf:has(.pdf-leyenda) .pdf-leyenda { font-size:9.5px; line-height:1.28; padding:7px 9px; margin:0 0 6px; text-align:justify; }
+  body.pdf:has(.pdf-leyenda) .pdf-leyenda p { margin:2px 0; }
+  body.pdf:has(.pdf-leyenda) .pdf-leyenda__titulo { margin:0 0 5px; }
+  body.pdf:has(.pdf-leyenda) .pdf-cuadros { margin:6px 0; gap:7px; }
+  body.pdf:has(.pdf-leyenda) .pdf-cuadro__titulo { min-height:48px; padding:5px 5px; font-size:10px; }
+  body.pdf:has(.pdf-leyenda) .pdf-tabla { font-size:9.4px; }
+  body.pdf:has(.pdf-leyenda) .pdf-tabla th { padding:3px 3px; }
+  body.pdf:has(.pdf-leyenda) .pdf-tabla td { padding:2px 4px; }
+  body.pdf:has(.pdf-leyenda) .pdf-tabla__total td { vertical-align:middle; }
+  body.pdf:has(.pdf-leyenda) .pdf-cuadros .pdf-tabla__total td:first-child { text-align:center; }
+  body.pdf:has(.pdf-leyenda) .pdf-cuadros .pdf-tabla__total td:last-child { text-align:right; padding-right:7px; }
+  body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen { display:flex; align-items:stretch; gap:10px; margin-top:5px; page-break-inside:avoid; }
+  body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen > .pdf-isci { flex:1 1 63%; min-width:0; font-size:10.3px; text-align:justify; }
+  body.pdf:has(.pdf-leyenda) .pdf-isci h3.pdf-seccion { font-size:11px; margin:1px 0 4px; text-align:center; }
+  body.pdf:has(.pdf-leyenda) .pdf-isci h4 { font-size:10.5px; margin:6px 0 2px; }
+  body.pdf:has(.pdf-leyenda) .pdf-isci p { margin:2px 0; }
+  body.pdf:has(.pdf-leyenda) .pdf-isci__resultado { padding:4px 5px; text-align:left; }
+  body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen > .pdf-resumen-visual { flex:0 0 35%; width:35%; min-width:0; display:flex; flex-direction:column; gap:7px; align-items:stretch; justify-content:start; margin:0; }
+  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-consolidado { width:100%; flex:0 0 auto; max-width:none; margin:0; padding:4px 6px 5px; }
+  body.pdf:has(.pdf-leyenda) .pdf-consolidado__titulo { text-align:center; font-size:10.2px; margin:0 0 4px; line-height:1.22; }
+  body.pdf:has(.pdf-leyenda) .pdf-consolidado__porcentaje { height:17px; }
+  body.pdf:has(.pdf-leyenda) .pdf-consolidado__valor { line-height:17px; padding:0 3px; }
+  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-aro { width:138px; max-width:100%; flex:0 0 auto; margin:0 auto; padding:5px; }
+  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-aro .dji-gauge__svg { width:112px; height:112px; }
+  body.pdf:has(.pdf-leyenda) .pdf-aro__titulo { font-size:9px; }
+  body.pdf:has(.pdf-leyenda) .pdf-indicadores { margin-top:6px; gap:0; }
+  body.pdf:has(.pdf-leyenda) .pdf-tendencia { padding:6px 8px; border-radius:8px; }
+  body.pdf:has(.pdf-leyenda) .pdf-tendencia h3 { font-size:11px; margin:0 0 4px; }
+  body.pdf:has(.pdf-leyenda) .pdf-tendencia__leyenda { font-size:9.5px; margin:3px 0 4px; gap:12px; }
+  body.pdf:has(.pdf-leyenda) .pdf-tendencia__svg { width:100%; height:185px; }
+}
+
+
+@media print {
+  .pie-gia { width:100%; border-collapse:collapse; table-layout:fixed; }
+  .pie-gia td { vertical-align:middle; }
+}
+
+
+/* ---- Ajustes V9: orden de cuadros, leyenda y resumen ---- */
+.pdf-cuadros-espacio { height: 10px; }
+.pdf-leyenda__titulo { letter-spacing: .2px; }
+.pdf-leyenda__titulo::before { content: ''; }
+.pdf-evaluacion-resumen { align-items: flex-start; }
+.pdf-resumen-visual { align-items: stretch; }
+.pdf-consolidado__titulo { text-align: center; }
+
+@media screen {
+  body.pdf:has(.pdf-leyenda) .pdf-cuadros-espacio { height: 12px; }
+  body.pdf:has(.pdf-leyenda) .pdf-cuadros { margin-top: 0; margin-bottom: 12px; }
+  body.pdf:has(.pdf-leyenda) .pdf-leyenda { margin: 0 0 12px; padding: 10px 14px; }
+  body.pdf:has(.pdf-leyenda) .pdf-leyenda__titulo { font-size: 1.05em; margin-bottom: 6px; }
+  body.pdf:has(.pdf-leyenda) .pdf-leyenda p { margin: 4px 0; }
+  body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen { margin-top: 4px; gap: 16px; align-items: flex-start; }
+  body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen > .pdf-isci { flex: 1 1 67%; }
+  body.pdf:has(.pdf-leyenda) .pdf-isci { line-height: 1.34; }
+  body.pdf:has(.pdf-leyenda) .pdf-isci p { margin: 4px 0; }
+  body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen > .pdf-resumen-visual { flex: 0 0 31.8%; width: 31.8%; gap: 10px; }
+  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-consolidado { flex-basis: auto; width: 100%; max-width: 100%; }
+  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-consolidado__titulo { line-height: 1.2; }
+  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-aro { width: 150px; max-width: 150px; margin: 0 auto; padding: 6px 7px 5px; }
+  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-aro .dji-gauge__svg { width: 118px; height: 118px; }
+  body.pdf:has(.pdf-leyenda) .pdf-aro__titulo { line-height: 1.18; }
+}
+
+@media print {
+  body.pdf:has(.pdf-leyenda) .pdf-cuadros-espacio { height: 7px; }
+  body.pdf:has(.pdf-leyenda) .pdf-cuadros { margin: 0 0 8px; gap: 7px; }
+  body.pdf:has(.pdf-leyenda) .pdf-leyenda { margin: 0 0 6px; padding: 8px 10px 9px; font-size: 9.35px; line-height: 1.36; text-align: justify; }
+  body.pdf:has(.pdf-leyenda) .pdf-leyenda__titulo { margin: 0 0 6px; font-size: 10.2px; }
+  body.pdf:has(.pdf-leyenda) .pdf-leyenda p { margin: 3px 0; }
+  body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen { display: flex; align-items: flex-start; gap: 10px; margin-top: 2px; }
+  body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen > .pdf-isci { flex: 1 1 67%; max-width: 67%; font-size: 10.15px; line-height: 1.29; }
+  body.pdf:has(.pdf-leyenda) .pdf-isci h3.pdf-seccion { margin: 0 0 5px; }
+  body.pdf:has(.pdf-leyenda) .pdf-isci h4 { margin: 7px 0 3px; }
+  body.pdf:has(.pdf-leyenda) .pdf-isci p { margin: 3px 0; }
+  body.pdf:has(.pdf-leyenda) .pdf-isci__resultado { margin-top: 4px; }
+  body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen > .pdf-resumen-visual { flex: 0 0 31.8%; width: 31.8%; min-width: 31.8%; display: flex; flex-direction: column; gap: 8px; align-items: stretch; justify-content: flex-start; margin: 0; }
+  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-consolidado { width: 100%; max-width: 100%; margin: 0; padding: 4px 6px 5px; }
+  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-consolidado__titulo { text-align: center; font-size: 10.15px; margin: 0 0 5px; line-height: 1.18; }
+  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-aro { width: 128px; max-width: 128px; margin: 0 auto; padding: 5px 5px 4px; }
+  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-aro .dji-gauge__svg { width: 104px; height: 104px; }
+  body.pdf:has(.pdf-leyenda) .pdf-aro__titulo { font-size: 8.7px; line-height: 1.16; margin-bottom: 2px; }
+}
+
+/* V10: paridad estructural HTML/PDF y etiquetas mensuales proporcionales. */
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+}
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen > .pdf-isci {
+    flex: 1 1 67%;
+    width: 67%;
+    max-width: 67%;
+    min-width: 0;
+}
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen > .pdf-resumen-visual {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 calc(33% - 14px);
+    width: calc(33% - 14px);
+    min-width: 0;
+    max-width: calc(33% - 14px);
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 10px;
+    margin: 0;
+}
+body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-consolidado {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-aro {
+    flex: 0 0 auto;
+    margin: 0 auto;
+}
+.pdf-tendencia__mes { font-size: 9.4px; }
+@media print {
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen > .pdf-isci {
+        flex: 1 1 67%; width: 67%; max-width: 67%;
+    }
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen > .pdf-resumen-visual {
+        flex: 0 0 31.8%; width: 31.8%; min-width: 0; max-width: 31.8%;
+    }
+}
+
+/* V11: alineación de lectura en ambos medios, sin alterar la geometría del gráfico. */
+body.pdf:has(.pdf-leyenda) .pdf-isci p {
+    text-align: justify;
+    text-justify: inter-word;
+}
+body.pdf:has(.pdf-leyenda) .pdf-leyenda p {
+    text-align: justify;
+    text-justify: inter-word;
+}
+body.pdf:has(.pdf-leyenda) .pdf-aro__titulo {
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* V12 - cierre visual: cuadros de altura natural y tabla consolidada a ras del marco. */
+body.pdf:has(.pdf-leyenda) .pdf-cuadros {
+    align-items: flex-start;
+}
+body.pdf:has(.pdf-leyenda) .pdf-cuadros > .pdf-cuadro {
+    flex: 1 1 0;
+    align-self: flex-start;
+    height: auto;
+}
+body.pdf:has(.pdf-leyenda) .pdf-cuadros .pdf-tabla--cuadro {
+    margin: 0;
+}
+body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-consolidado {
+    padding: 0;
+    overflow: hidden;
+}
+body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-consolidado__titulo {
+    margin: 0;
+    padding: 8px 8px 9px;
+    text-align: center;
+    letter-spacing: .08px;
+}
+body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-tabla--consolidado {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    table-layout: fixed;
+}
+body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-tabla--consolidado th:first-child,
+body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-tabla--consolidado td:first-child { padding-left: 8px; }
+body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-tabla--consolidado th:last-child,
+body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-tabla--consolidado td:last-child { padding-right: 8px; }
+body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-tabla--consolidado tbody tr:last-child td { border-bottom: 0; }
+@media print {
+    body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-consolidado__titulo { padding: 4px 5px 5px; }
+    body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-tabla--consolidado th:first-child,
+    body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-tabla--consolidado td:first-child { padding-left: 4px; }
+    body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-tabla--consolidado th:last-child,
+    body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-tabla--consolidado td:last-child { padding-right: 4px; }
+}
+@media screen {
+    body.pdf:has(.pdf-leyenda) .pdf-consolidado__titulo { color: #095899; font-weight: 700; }
+    body.pdf:has(.pdf-leyenda) .pdf-cuadro__titulo { letter-spacing: .08px; }
+    body.pdf:has(.pdf-leyenda) .pdf-seccion { letter-spacing: .1px; }
+}
+
+
+/* V13: elementos documentales exclusivos de la salida PDF Monitoreo.
+   No modifican las vistas interactivas ni otros reportes. */
+.monitoreo-solo-pdf { display: none !important; }
+@media print {
+    body.pdf:has(.pdf-leyenda) .monitoreo-solo-pdf { display: block !important; }
+    body.pdf:has(.pdf-leyenda) .monitoreo-entidad-fuente {
+        margin: 5px 0 4px;
+        padding: 5px 9px;
+        border-left: 3px solid #076bb4;
+        background: #f0f6fb;
+        color: #174d77;
+        font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+        font-size: 10px;
+        line-height: 1.25;
+        letter-spacing: .06px;
+    }
+    body.pdf:has(.pdf-leyenda) .monitoreo-fuente-documental {
+        margin: 5px 1px 0;
+        padding: 4px 2px 0;
+        border-top: 1px solid #d9e4ed;
+        color: #40566c;
+        font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+        font-size: 9px;
+        line-height: 1.2;
+    }
+    body.pdf:has(.pdf-leyenda) .monitoreo-fuente-documental strong { color: #0b548d; }
+}
+
+/* V16 - Estilo compartido para plantillas independientes de Monitoreo.
+   Sin ISCI, la composición consolidado + aro ocupa el centro del reporte,
+   en vez de reservar una columna vacía para la evaluación de Inicio. */
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--sin-isci {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+}
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--sin-isci > .pdf-resumen-visual {
+    flex: 0 1 720px;
+    width: min(100%, 720px);
+    max-width: 100%;
+    min-width: 0;
+    margin: 6px auto 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--sin-isci .pdf-consolidado {
+    width: auto;
+    max-width: none;
+    flex: 1 1 440px;
+    min-width: 0;
+}
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--sin-isci .pdf-aro {
+    flex: 0 0 150px;
+    width: 150px;
+    max-width: 150px;
+    margin: 0;
+}
+@media screen and (max-width: 680px) {
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--sin-isci > .pdf-resumen-visual {
+        flex-wrap: wrap;
+    }
+}
+@media print {
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--sin-isci > .pdf-resumen-visual {
+        width: 100%;
+        max-width: 100%;
+        flex: 0 0 100%;
+        flex-direction: row;
+        gap: 10px;
+        margin-top: 4px;
+    }
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--sin-isci .pdf-consolidado {
+        width: auto;
+        flex: 1 1 auto;
+        max-width: none;
+    }
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--sin-isci .pdf-aro {
+        flex: 0 0 128px;
+        width: 128px;
+        max-width: 128px;
+    }
+}
+
+
+/* V18 - SOLO Monitoreo Periodica: ubicacion institucional por columnas.
+   La primera columna se reserva vacia; Cuadro 4 ocupa la segunda,
+   alineada con Cuadro 2; el aro comienza en la tercera, bajo Cuadro 3.
+   No se aplican estas reglas a Inicio, Cese ni otros informes. */
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--periodica {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+}
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--periodica > .pdf-resumen-visual {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 7px;
+    align-items: start;
+    justify-items: stretch;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+}
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--periodica .pdf-consolidado {
+    grid-column: 2;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--periodica .pdf-aro {
+    grid-column: 3;
+    width: 150px;
+    max-width: 150px;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0;
+    justify-self: start;
+    align-self: start;
+}
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--periodica .pdf-aro .dji-gauge__svg {
+    width: 104px;
+    height: 104px;
+    max-width: 100%;
+}
+/* El bloque de encabezado Periodica copia la composicion PDF de Inicio.
+   Esta clase se aplica mediante la seleccion del tipo de reporte en Blade. */
+@media print {
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--periodica { margin-top: 5px; }
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--periodica > .pdf-resumen-visual {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 7px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--periodica .pdf-consolidado {
+        grid-column: 2;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--periodica .pdf-aro {
+        grid-column: 3;
+        width: 128px;
+        max-width: 128px;
+        min-width: 0;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 5px;
+        justify-self: start;
+    }
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--periodica .pdf-aro .dji-gauge__svg {
+        width: 104px;
+        height: 104px;
+        max-width: 100%;
+    }
+}
+
+
+/* V19 - SOLO Monitoreo Cese: ubicacion institucional por columnas.
+   La primera columna se reserva vacia; Cuadro 4 ocupa la segunda,
+   alineada con Cuadro 2; el aro comienza en la tercera, bajo Cuadro 3.
+   No se aplican estas reglas a Inicio, Periodica ni otros informes. */
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--cese {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+}
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--cese > .pdf-resumen-visual {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 7px;
+    align-items: start;
+    justify-items: stretch;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+}
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--cese .pdf-consolidado {
+    grid-column: 2;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--cese .pdf-aro {
+    grid-column: 3;
+    width: 150px;
+    max-width: 150px;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0;
+    justify-self: start;
+    align-self: start;
+}
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--cese .pdf-aro .dji-gauge__svg {
+    width: 104px;
+    height: 104px;
+    max-width: 100%;
+}
+/* El bloque de encabezado Cese copia la composicion PDF de Inicio.
+   Esta clase se aplica mediante la seleccion del tipo de reporte en Blade. */
+@media print {
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--cese { margin-top: 5px; }
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--cese > .pdf-resumen-visual {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 7px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--cese .pdf-consolidado {
+        grid-column: 2;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--cese .pdf-aro {
+        grid-column: 3;
+        width: 128px;
+        max-width: 128px;
+        min-width: 0;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 5px;
+        justify-self: start;
+    }
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--cese .pdf-aro .dji-gauge__svg {
+        width: 104px;
+        height: 104px;
+        max-width: 100%;
+    }
+}
+
+
+/* V21 - ajustes puntuales sobre V19 aprobado: 4 estados CGR, SIN alterar
+   cabecera, ISCI, grafico SVG, aro ni pie de pagina institucional. */
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--cuatro { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; align-items:start; }
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--cuatro > .pdf-cuadro { min-width:0; width:100%; margin:0; }
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--cuatro .pdf-cuadro__titulo { min-height:47px; padding:5px 3px; font-size:10px; line-height:1.15; }
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--cuatro .pdf-tabla { font-size:9px; }
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--cuatro .pdf-tabla th,
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--cuatro .pdf-tabla td { padding:3px 4px; }
+body.pdf:has(.pdf-leyenda) .pdf-cuadro--tardias .pdf-cuadro__titulo { color:#845108; background:#fff3df; border-top:5px solid #e89b22; }
+body.pdf:has(.pdf-leyenda) .pdf-cuadro--tardias .pdf-tabla th { background:#c78218; }
+body.pdf:has(.pdf-leyenda) .pdf-cuadro--no-presentadas .pdf-cuadro__titulo { color:#9e2028; background:#fff0f0; border-top:5px solid #d73542; }
+body.pdf:has(.pdf-leyenda) .pdf-cuadro--no-presentadas .pdf-tabla th { background:#c42d3b; }
+body.pdf:has(.pdf-leyenda) .pdf-estados-complementarios { display:flex; flex-wrap:wrap; justify-content:space-between; gap:5px 12px; border:1px solid #dbe5ef; border-radius:5px; background:#f7fafc; padding:6px 9px; margin:0 0 8px; font-size:10px; color:#29415c; }
+body.pdf:has(.pdf-leyenda) .pdf-consolidado__barra--no-presentado { background:linear-gradient(90deg,#ffd9d9,#d83b49); }
+body.pdf:has(.pdf-leyenda) .pdf-consolidado__barra--otros { background:linear-gradient(90deg,#e0e6ed,#8797a6); }
+@media print {
+ body.pdf:has(.pdf-leyenda) .pdf-cuadros--cuatro { gap:5px; margin-bottom:7px; }
+ body.pdf:has(.pdf-leyenda) .pdf-cuadros--cuatro .pdf-cuadro__titulo { min-height:37px; font-size:8.4px; padding:3px 2px; }
+ body.pdf:has(.pdf-leyenda) .pdf-cuadros--cuatro .pdf-tabla { font-size:8px; }
+ body.pdf:has(.pdf-leyenda) .pdf-cuadros--cuatro .pdf-tabla th,
+ body.pdf:has(.pdf-leyenda) .pdf-cuadros--cuatro .pdf-tabla td { padding:2px 3px; }
+ body.pdf:has(.pdf-leyenda) .pdf-estados-complementarios { font-size:8px; padding:4px 7px; margin:0 0 5px; }
+}
+
+
+/* V22: TARJETAS PREMIUN COMPACTAS. ÚNICAMENTE MONITOREO CON LA CLASE pdf-cuadros--tarjetas.
+   El gráfico mensual SVG, el gauge, ISCI, las consultas y el pie quedan intactos. */
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas > .pdf-tarjeta {
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #d2dfeb;
+    border-radius: 9px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(10,48,81,.09);
+    page-break-inside: avoid;
+}
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-tarjeta__cabecera {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 54px;
+    padding: 8px 10px;
+    line-height: 1.2;
+    text-align: left;
+    font-size: 11px;
+    border-top-width: 5px;
+}
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-tarjeta__detalle {font-size: .88em; font-weight: 400; margin-top: 2px;}
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-tarjeta__contenido {
+    display:flex; flex:1; align-items:center; gap:10px; padding:10px 11px; min-height:69px;
+}
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-tarjeta__icono {
+    flex:0 0 46px; width:46px; height:46px; border-radius:9px;
+    display:flex; align-items:center; justify-content:center; background:#e7f2fc; color:#1265ab;
+}
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-tarjeta__icono svg { width:31px; height:31px; }
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-tarjeta__datos {
+    min-width:0; flex:1; border-left:1px solid #cad7e3; padding-left:10px;
+    display:flex; flex-direction:column; justify-content:center; gap:1px;
+}
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-tarjeta__estado {font-size:10px; color:#35485c; line-height:1.2;}
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-tarjeta__numero {font-size:29px; line-height:1.05; color:#075b9e; font-weight:700; font-variant-numeric:tabular-nums;}
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-cuadro--plazo .pdf-tarjeta__icono {background:#e4f7eb;color:#14834a;}
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-cuadro--plazo .pdf-tarjeta__numero {color:#11884c;}
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-cuadro--tardias .pdf-tarjeta__icono {background:#fff3df;color:#b46b00;}
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-cuadro--tardias .pdf-tarjeta__numero {color:#b96f08;}
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-cuadro--no-presentadas .pdf-tarjeta__icono {background:#fff0f1;color:#bb2636;}
+body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-cuadro--no-presentadas .pdf-tarjeta__numero {color:#c12939;}
+/* Se conserva todo el texto original de la leyenda, ahora después del gráfico. */
+body.pdf:has(.pdf-leyenda) .pdf-indicadores + .pdf-leyenda {margin-top:9px; margin-bottom:4px;}
+@media print {
+    body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas {gap:5px; margin-top:4px; margin-bottom:5px;}
+    body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-tarjeta__cabecera {
+        min-height:38px; font-size:8.5px; padding:3px 5px; border-top-width:4px;
+    }
+    body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-tarjeta__contenido { min-height:45px; padding:4px 5px; gap:5px; }
+    body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-tarjeta__icono {flex-basis:29px;width:29px;height:29px;border-radius:6px;}
+    body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-tarjeta__icono svg {width:22px;height:22px;}
+    body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-tarjeta__datos {padding-left:5px;}
+    body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-tarjeta__estado {font-size:7.5px;}
+    body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas .pdf-tarjeta__numero {font-size:20px;}
+    body.pdf:has(.pdf-leyenda) .pdf-indicadores + .pdf-leyenda {margin:5px 0 3px; padding:5px 8px; font-size:8.5px;line-height:1.22;}
+    body.pdf:has(.pdf-leyenda) .pdf-indicadores + .pdf-leyenda p {margin:1.5px 0;}
+    body.pdf:has(.pdf-leyenda) .pdf-indicadores + .pdf-leyenda .pdf-leyenda__titulo {margin-bottom:3px;}
+}
+@media screen and (max-width:800px) {
+    body.pdf:has(.pdf-leyenda) .pdf-cuadros--tarjetas {grid-template-columns: repeat(2,minmax(0,1fr));}
+}
+
+
+/* V23 — distribución aprobada; no interviene el SVG de tendencia ni el SVG del gauge.
+   La fuente usa $corte, resuelto por la carga vigente de cada entidad/año/oportunidad. */
+body.pdf:has(.pdf-cuadros--tarjetas) .monitoreo-fuente-reubicada {
+    display:block !important;
+    margin: 5px 0 9px;
+    padding:5px 9px;
+    border:1px solid #d6e4f1;
+    border-left:3px solid #0870bb;
+    border-radius:4px;
+    background:#f6faff;
+    color:#244966;
+    font-size:9.6px;
+    line-height:1.22;
+    break-inside:avoid;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .monitoreo-fuente-reubicada strong {color:#095b9e;}
+
+/* Inicio: ISCI | Cuadro 5 | Aro, tres columnas en la misma fila. */
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas {
+    display:grid;
+    grid-template-columns:minmax(0,1.64fr) minmax(0,1.07fr) minmax(0,.58fr);
+    align-items:start;
+    column-gap:11px;
+    width:100%;
+    margin:5px 0 8px;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-isci {
+    grid-column:1;
+    width:auto;
+    max-width:none;
+    min-width:0;
+    flex:none;
+    margin:0;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual {
+    grid-column:2;
+    display:block;
+    width:auto;
+    max-width:none;
+    min-width:0;
+    flex:none;
+    margin:0;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas .pdf-consolidado {
+    display:block;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    margin:0;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro {
+    grid-column:3;
+    display:block;
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    max-width:150px;
+    margin:0;
+    padding:6px 5px 4px;
+    text-align:center;
+    border:1px solid #cbd8e3;
+    border-radius:17px;
+    background:linear-gradient(180deg,#fcfdff 0%,#f7fafc 100%);
+    box-shadow:0 2px 6px #0000001c;
+    break-inside:avoid;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro .dji-gauge__svg {
+    width:118px;
+    height:118px;
+    max-width:100%;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro .pdf-aro__titulo {
+    font-size:9px;
+    color:#075da7;
+    line-height:1.19;
+    text-align:center;
+    margin-bottom:3px;
+}
+/* Recupera jerarquía visual de las tarjetas con ajuste proporcional, sin alterar datos. */
+@media screen {
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-cuadros--tarjetas .pdf-tarjeta__cabecera {font-size:12px; min-height:60px;}
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-cuadros--tarjetas .pdf-tarjeta__contenido {min-height:76px;}
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-cuadros--tarjetas .pdf-tarjeta__numero {font-size:32px;}
+}
+@media print {
+ body.pdf:has(.pdf-cuadros--tarjetas) .monitoreo-fuente-reubicada {
+     display:block !important;
+     margin:2px 0 5px;
+     padding:3px 6px;
+     font-size:8.1px;
+     line-height:1.16;
+     border-top:1px solid #d6e4f1;
+ }
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas {
+     display:grid;
+     grid-template-columns:minmax(0,1.64fr) minmax(0,1.07fr) minmax(0,.58fr);
+     gap:7px;
+     margin:2px 0 4px;
+ }
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-isci {
+     width:auto;max-width:none;min-width:0;
+     font-size:9.15px;line-height:1.17;
+ }
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas .pdf-isci h3.pdf-seccion {font-size:9.6px;margin:0 0 3px;}
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas .pdf-isci h4 {font-size:9.15px;margin:4px 0 1px;}
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas .pdf-isci p {margin:2px 0;}
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual {
+     width:auto;max-width:none;min-width:0;flex:none;margin:0;
+ }
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas .pdf-consolidado__titulo {
+     font-size:9px;line-height:1.14;padding:4px 2px;
+ }
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas .pdf-tabla--consolidado {font-size:8.1px;}
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas .pdf-tabla--consolidado th,
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas .pdf-tabla--consolidado td {padding:2px 2px;}
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro {
+     width:100%;max-width:128px;min-width:0;margin:0;padding:4px 3px;
+ }
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro .dji-gauge__svg {
+     width:104px;height:104px;max-width:100%;
+ }
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro .pdf-aro__titulo {
+     font-size:8px;line-height:1.12;margin:0 0 2px;
+ }
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-cuadros--tarjetas .pdf-tarjeta__cabecera {font-size:8.7px;min-height:38px;}
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-cuadros--tarjetas .pdf-tarjeta__contenido {min-height:45px;}
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-indicadores + .pdf-leyenda {margin-top:4px;}
+}
+@media screen and (max-width:760px) {
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas {
+     grid-template-columns: minmax(0,1fr) minmax(0,.8fr);
+     row-gap:8px;
+ }
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-isci {grid-column:1 / -1;}
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual {grid-column:1;}
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro {grid-column:2;}
+}
+
+
+/* V23R1: refinamiento visual únicamente, aplicado a las tres oportunidades.
+   NO altera SVG del aro, SVG mensual, consultas, estados ni fechas dinámicas. */
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-estados-complementarios {
+    display:grid;
+    grid-template-columns: 1fr 1.3fr 1.35fr;
+    align-items:center;
+    gap:0;
+    padding:5px 9px;
+    margin:0 0 5px;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-estado-mini {
+    display:flex; align-items:center; justify-content:center;
+    gap:5px; min-width:0; white-space:nowrap;
+    color:#29415c;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-estado-mini + .pdf-estado-mini {
+    border-left:1px solid #c8d7e6;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-estado-mini svg {
+    flex:0 0 15px; width:15px; height:15px; color:#0879d8;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-estado-mini__valor {
+    color:#0b64ae; font-size:1.08em; font-weight:800;
+    font-variant-numeric:tabular-nums;
+}
+/* El propio recuadro del aro se estira hasta igualar el alto del Cuadro 5.
+   El SVG del aro se conserva y se presenta a un tamaño único en pantalla/PDF. */
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas {
+    display:grid;
+    grid-template-columns:minmax(0,1.64fr) minmax(0,1.07fr) minmax(0,.58fr);
+    align-items:stretch;
+    column-gap:9px;
+    width:100%;
+    margin:4px 0 8px;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-isci {
+    grid-column:1; min-width:0; width:100%; max-width:none;
+    flex:none; margin:0;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual {
+    grid-column:2; display:block; min-width:0;
+    width:100%; max-width:none; flex:none; margin:0;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas .pdf-consolidado {
+    width:100%; max-width:none; margin:0;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro {
+    grid-column:3; align-self:stretch; height:auto;
+    width:100%; max-width:none; min-width:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    margin:0; padding:4px 3px;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro .dji-gauge__svg {
+    width:104px; height:104px; max-width:100%;
+}
+@media print {
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-estados-complementarios {
+        display:grid; grid-template-columns:1fr 1.3fr 1.35fr;
+        padding:3px 5px; margin:0 0 4px;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-estado-mini {gap:3px; font-size:7.8px;}
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-estado-mini svg {flex-basis:11px;width:11px;height:11px;}
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas {
+        display:grid; grid-template-columns:minmax(0,1.64fr) minmax(0,1.07fr) minmax(0,.58fr);
+        align-items:stretch; gap:7px; margin:2px 0 4px;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro {
+        width:100%; max-width:none; height:auto;
+        align-self:stretch; margin:0; padding:3px 2px;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro .dji-gauge__svg {
+        width:104px; height:104px; max-width:100%;
+    }
+}
+@media screen and (max-width:760px) {
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas {
+        grid-template-columns:minmax(0,1fr) minmax(0,.8fr);
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-isci {grid-column:1 / -1;}
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual {grid-column:1;}
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro {grid-column:2;}
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-estado-mini {white-space:normal; text-align:center;}
+}
+
+
+/* V23R1: nested row for equal height of Cuadro 5 and original gauge container. */
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas {
+    grid-template-columns:minmax(0,1.64fr) minmax(0,1.65fr);
+    align-items:start;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual {
+    grid-column:2; display:grid; grid-template-columns:minmax(0,1.07fr) minmax(0,.58fr);
+    align-items:stretch; column-gap:9px;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual > .pdf-aro {
+    grid-column:2; box-sizing:border-box;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    width:100%; height:100%; min-width:0; max-width:none; margin:0; padding:3px;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual > .pdf-aro .dji-gauge__svg {
+    width:104px;height:104px;max-width:100%;
+}
+@media print {
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas {
+        grid-template-columns:minmax(0,1.64fr) minmax(0,1.65fr);
+        align-items:start;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual {
+        display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,.58fr);
+        align-items:stretch;column-gap:7px;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual > .pdf-aro {
+        width:100%;height:100%;max-width:none; margin:0;
+    }
+}
+@media screen and (max-width:760px) {
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas {
+        grid-template-columns:minmax(0,1fr);
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual {
+        grid-column:1;
+    }
+}
+
+
+/* V25 — ajuste exclusivamente geométrico: Inicio, Periódica y Cese.
+   Mantiene intactos los SVG, datos, leyenda, fuente, ISCI y gráfico mensual.
+   El ancho del Cuadro 5 no crece para llenar el hueco: se reserva el espacio
+   de su aro independiente y se centra este dentro de su propio lienzo. */
+
+/* Inicio: texto ISCI | Cuadro 5 compacto | aro centrado verticalmente. */
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,46%);
+    align-items:start;
+    column-gap:10px;
+    width:100%;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) > .pdf-resumen-visual {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 150px;
+    column-gap:9px;
+    width:100%;
+    max-width:435px;
+    justify-self:end;
+    align-items:stretch;
+    margin:0;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) .pdf-consolidado {
+    grid-column:1;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    height:max-content;
+    align-self:start;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) > .pdf-resumen-visual > .pdf-aro {
+    grid-column:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    box-sizing:border-box;
+    width:150px;
+    max-width:150px;
+    min-height:184px;
+    height:100%;
+    margin:0;
+    padding:5px;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) > .pdf-resumen-visual > .pdf-aro .dji-gauge__svg {
+    width:126px;
+    height:126px;
+    max-width:100%;
+}
+
+/* Periódica y Cese: el bloque completo ocupa la banda central entre
+   el inicio de la tarjeta 2 y el final de la tarjeta 3, sin desplazamiento. */
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) {
+    display:block;
+    width:100%;
+    margin:5px 0 8px;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) > .pdf-resumen-visual {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 150px;
+    align-items:stretch;
+    column-gap:9px;
+    width:50%;
+    max-width:none;
+    min-width:0;
+    margin:0 auto;
+    padding:0;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) .pdf-consolidado {
+    grid-column:1;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    margin:0;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) .pdf-aro {
+    grid-column:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    box-sizing:border-box;
+    width:150px;
+    max-width:150px;
+    min-height:168px;
+    margin:0;
+    padding:4px;
+}
+
+@media print {
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) {
+        grid-template-columns:minmax(0,1fr) minmax(0,46%);
+        column-gap:7px;
+        margin:2px 0 4px;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) > .pdf-resumen-visual {
+        grid-template-columns:minmax(0,1fr) 128px;
+        max-width:none;
+        column-gap:7px;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) > .pdf-resumen-visual > .pdf-aro {
+        width:128px;
+        max-width:128px;
+        min-height:150px;
+        padding:3px;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) > .pdf-resumen-visual > .pdf-aro .dji-gauge__svg {
+        width:108px;
+        height:108px;
+        max-width:100%;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) > .pdf-resumen-visual {
+        width:50%;
+        grid-template-columns:minmax(0,1fr) 128px;
+        column-gap:7px;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) .pdf-aro {
+        width:128px;
+        max-width:128px;
+        min-height:149px;
+    }
+}
+@media screen and (max-width:760px) {
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) {
+        grid-template-columns:minmax(0,1fr);
+        row-gap:8px;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) > .pdf-isci,
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) > .pdf-resumen-visual {
+        grid-column:1;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) > .pdf-resumen-visual {
+        width:100%;
+        max-width:510px;
+    }
+}
+
+
+/* V25R1 — Corrige ÚNICAMENTE el alto sobrante de Cuadro 5 y aro en
+   Periódica y Cese. No altera ancho, posición central, SVG ni otros reportes.
+   El Cuadro 5 recupera su alto natural y finaliza en la fila Total registros CGR. */
+body.pdf:has(.pdf-cuadros--tarjetas)
+.pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese)
+> .pdf-resumen-visual {
+    align-items: start;
+}
+body.pdf:has(.pdf-cuadros--tarjetas)
+.pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese)
+> .pdf-resumen-visual > .pdf-consolidado {
+    align-self: start;
+    height: max-content;
+    min-height: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+}
+body.pdf:has(.pdf-cuadros--tarjetas)
+.pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese)
+> .pdf-resumen-visual > .pdf-aro {
+    align-self: start;
+    justify-content: center;
+    height: auto;
+    min-height: 0;
+    padding-top: 3px;
+    padding-bottom: 3px;
+}
+body.pdf:has(.pdf-cuadros--tarjetas)
+.pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese)
+> .pdf-resumen-visual > .pdf-aro .dji-gauge__svg {
+    width: 96px;
+    height: 96px;
+    max-width: 100%;
+}
+@media print {
+    body.pdf:has(.pdf-cuadros--tarjetas)
+    .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese)
+    .pdf-aro {
+        height: auto;
+        min-height: 0;
+        padding-top: 2px;
+        padding-bottom: 2px;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas)
+    .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese)
+    .pdf-aro .dji-gauge__svg {
+        width: 92px;
+        height: 92px;
+    }
+}
+
+
+/* V25R2 — Periódica y Cese exclusivamente. El lienzo del aro toma la
+   altura NATURAL del Cuadro 5 (sin estirar la tabla ni alterar el SVG).
+   El grid dimensiona la fila por el contenido del consolidado; la altura
+   porcentual del aro se resuelve después contra esa misma fila.
+   No modifica ancho, centrado, Inicio ni los gráficos. */
+body.pdf:has(.pdf-cuadros--tarjetas)
+.pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese)
+> .pdf-resumen-visual {
+    align-items: start;
+}
+body.pdf:has(.pdf-cuadros--tarjetas)
+.pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese)
+> .pdf-resumen-visual > .pdf-aro {
+    box-sizing: border-box;
+    align-self: stretch;
+    height: 0;
+    min-height: 100%;
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+}
+@media print {
+    body.pdf:has(.pdf-cuadros--tarjetas)
+    .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese)
+    > .pdf-resumen-visual > .pdf-aro {
+        height: 0;
+        min-height: 100%;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+}
+
+/* F07 — Correctivo Inicio: homologación de presentación con Monitoreo Inicio.
+   Alcance limitado a este reporte mediante su cabecera identificadora. */
+.correctivo-inicio-web-cabecera { display: none; }
+@media screen {
+    body.pdf:has(.correctivo-inicio-web-cabecera) {
+        max-width: 1200px !important;
+        width: calc(100% - 24px) !important;
+        font-size: 12.17px;
+    }
+    body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla { font-size: 11.17px; }
+    .correctivo-inicio-web-cabecera {
+        display: block;
+        text-align: center;
+        margin: 0 0 18px;
+        padding: 0 0 12px;
+        border-bottom: 2px solid #c00000;
+    }
+    .correctivo-inicio-web-cabecera h1 {
+        margin: 0;
+        color: #c00000;
+        font-family: 'Arimo', Arial, sans-serif;
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 1.35;
+    }
+}
+@media print {
+    .correctivo-inicio-web-cabecera { display: none !important; }
+    body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-cab--correctivo-inicio {
+        justify-content: center;
+        text-align: center;
+        margin-bottom: 7px;
+        padding-bottom: 6px;
+        gap: 0;
+    }
+    body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-cab--correctivo-inicio > div { width: 100%; }
+    body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-cab--correctivo-inicio .pdf-titulo {
+        color: #045fb4;
+        font-family: 'Arimo', Arial, sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        line-height: 1.25;
+        margin: 0;
+    }
+    body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla { font-size: 9.4px; }
+}
+
+
+/* F08. Tabla Correctivo Inicio: encabezados de dos filas y degradados tipo Excel.
+   Selector limitado a la tabla exclusiva de Inicio; sin cambios en Monitoreo. */
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio {
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Arimo', Arial, sans-serif;
+}
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio th {
+    background-color: #c70000;
+    background-image: linear-gradient(to bottom, #ff2020 0%, #f00000 47%, #b60000 100%);
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.18;
+    padding: 7px 3px;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    border-right: 1px solid rgba(255,255,255,.45);
+}
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio th > span {
+    display: block;
+    white-space: nowrap;
+}
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio th.ci-col-ci-debio {
+    background-color: #007b37;
+    background-image: linear-gradient(to bottom, #00c75f 0%, #009f43 45%, #00672e 100%);
+}
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio th.ci-col-ci-restantes {
+    background-color: #c47700;
+    background-image: linear-gradient(to bottom, #ffc04d 0%, #e88e08 46%, #a65c00 100%);
+}
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio th.ci-col-ci-retraso {
+    background-color: #bf0000;
+    background-image: linear-gradient(to bottom, #ff3333 0%, #e40000 45%, #970000 100%);
+}
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 5px 4px;
+    overflow-wrap: anywhere;
+}
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio td.ci-celda-nombre {
+    text-align: justify;
+    text-align-last: left;
+}
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio td.ci-celda-organo span { display:block; }
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio th.ci-col-ci-id {width:3%;}
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio th.ci-col-ci-nombre {width:20%;}
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio th.ci-col-ci-dni {width:10%;}
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio th.ci-col-ci-organo {width:21%;}
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio th.ci-col-ci-inicio {width:10%;}
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio th.ci-col-ci-debio {width:12%;}
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio th.ci-col-ci-restantes {width:13%;}
+body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio th.ci-col-ci-retraso {width:11%;}
+@media print {
+    body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio {
+        font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Arimo', Arial, sans-serif;
+        font-size: 8.1px;
+    }
+    body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio th {
+        padding: 5px 2px;
+        font-size: 8.1px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio td {padding: 4px 3px;}
+}
+
+
+/* F09 - CORRECTIVO INICIO / todos los anios.
+   Ajuste tipografico acotado. No cambia datos, encabezados ni otros reportes. */
+@media screen {
+    /* F08V2: 11.17px + 2pt (2.67px) para el contenido HTML. */
+    body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio tbody td {
+        font-size: 13.84px;
+        line-height: 1.28;
+        padding: 6px 3px;
+        vertical-align: middle;
+        overflow-wrap: anywhere;
+    }
+    body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio tbody td.ci-celda-nombre {
+        text-align: justify;
+        text-align-last: left;
+    }
+}
+@media print {
+    /* Titulo y separador del documento exclusivamente rojos. */
+    body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-cab--correctivo-inicio {
+        border-bottom-color: #c00000;
+    }
+    body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-cab--correctivo-inicio .pdf-titulo {
+        color: #c00000;
+    }
+    /* Aumentar la legibilidad sin alterar proporciones de columnas ni degradados. */
+    body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio {
+        font-size: 10.2px;
+        line-height: 1.24;
+    }
+    body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio th {
+        font-size: 9.6px;
+        line-height: 1.16;
+        padding: 6px 2px;
+    }
+    body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-tabla--correctivo-inicio td {
+        font-size: 10.2px;
+        padding: 5px 2px;
+        vertical-align: middle;
+        overflow-wrap: anywhere;
+    }
+    body.pdf:has(.correctivo-inicio-web-cabecera) .pdf-linea {
+        font-size: 11px;
+    }
+}
+
+
+/* F15: único diseño Correctivo Inicio/Periódica/Cese; solo CESE incorpora
+   la columna informativa Fecha de Cese. Las otras dos oportunidades no cambian. */
+body.pdf:has(.correctivo-inicio-web-cabecera[data-correctivo-oportunidad="cese"])
+    .pdf-tabla--correctivo-inicio th.ci-col-ci-id { width: 3%; }
+body.pdf:has(.correctivo-inicio-web-cabecera[data-correctivo-oportunidad="cese"])
+    .pdf-tabla--correctivo-inicio th.ci-col-ci-nombre { width: 17%; }
+body.pdf:has(.correctivo-inicio-web-cabecera[data-correctivo-oportunidad="cese"])
+    .pdf-tabla--correctivo-inicio th.ci-col-ci-dni { width: 9%; }
+body.pdf:has(.correctivo-inicio-web-cabecera[data-correctivo-oportunidad="cese"])
+    .pdf-tabla--correctivo-inicio th.ci-col-ci-organo { width: 17%; }
+body.pdf:has(.correctivo-inicio-web-cabecera[data-correctivo-oportunidad="cese"])
+    .pdf-tabla--correctivo-inicio th.ci-col-ci-inicio { width: 9%; }
+body.pdf:has(.correctivo-inicio-web-cabecera[data-correctivo-oportunidad="cese"])
+    .pdf-tabla--correctivo-inicio th.ci-col-ci-cese { width: 9%; }
+body.pdf:has(.correctivo-inicio-web-cabecera[data-correctivo-oportunidad="cese"])
+    .pdf-tabla--correctivo-inicio th.ci-col-ci-debio { width: 11%; }
+body.pdf:has(.correctivo-inicio-web-cabecera[data-correctivo-oportunidad="cese"])
+    .pdf-tabla--correctivo-inicio th.ci-col-ci-restantes { width: 13%; }
+body.pdf:has(.correctivo-inicio-web-cabecera[data-correctivo-oportunidad="cese"])
+    .pdf-tabla--correctivo-inicio th.ci-col-ci-retraso { width: 12%; }
+body.pdf:has(.correctivo-inicio-web-cabecera[data-correctivo-oportunidad="cese"])
+    .pdf-tabla--correctivo-inicio th > span { white-space: normal; }
+@media print {
+    /* Solo PDF Correctivo: encabezados sin negrita; Monitoreo y HTML intactos. */
+    body.pdf:has(.correctivo-inicio-web-cabecera)
+        .pdf-tabla--correctivo-inicio thead th,
+    body.pdf:has(.correctivo-inicio-web-cabecera)
+        .pdf-tabla--correctivo-inicio thead th > span {
+        font-weight: 400 !important;
+    }
+    /* Reducir ligeramente el encabezado de CESE por su columna adicional. */
+    body.pdf:has(.correctivo-inicio-web-cabecera[data-correctivo-oportunidad="cese"])
+        .pdf-tabla--correctivo-inicio thead th {
+        font-size: 8.3px;
+        padding: 6px 1px;
+    }
+}
+
+
+/* F22 ISCI Inicio: estructura equivalente a Correctivo Inicio, identidad azul.
+   Exclusivo ISCI: no modificar Monitoreo, Correctivo ni Preventivo. */
+.isci-inicio-web-cabecera { display: none; }
+body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio {
+    width: 100%; table-layout: fixed; border-collapse: collapse;
+    font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Arimo', Arial, sans-serif;
+}
+body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio th {
+    background-color: #07569c;
+    background-image: linear-gradient(to bottom, #247fca 0%, #0968b4 48%, #064784 100%);
+    color: #fff; text-align: center; vertical-align: middle; font-weight: 600;
+    padding: 8px 4px; line-height: 1.18;
+    white-space: normal; border-right: 1px solid rgba(255,255,255,.45);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio th span { display: block; }
+body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio .isci-col-id { width: 5%; }
+body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio .isci-col-nombre { width: 28%; }
+body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio .isci-col-dni { width: 12%; }
+body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio .isci-col-organo { width: 38%; }
+body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio .isci-col-inicio { width: 17%; }
+body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio tbody td {
+    text-align: center; vertical-align: middle; padding: 6px 4px; line-height: 1.27;
+    overflow-wrap: anywhere;
+}
+body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio tbody td.isci-celda-nombre {
+    text-align: justify; text-align-last: left;
+}
+body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio td.isci-celda-organo span { display: block; }
+body.pdf:has(.isci-inicio-web-cabecera) .pdf-linea--isci { margin: 10px 0; color: #123e69; }
+@media screen {
+    body.pdf:has(.isci-inicio-web-cabecera) {
+        max-width: 1200px !important; width: calc(100% - 24px) !important; font-size: 12.17px;
+    }
+    .isci-inicio-web-cabecera {
+        display: block; text-align: center; margin: 0 0 18px; padding: 0 0 12px;
+        border-bottom: 2px solid #0865b0;
+    }
+    .isci-inicio-web-cabecera h1 {
+        margin: 0; color: #075ca5; font-family: 'Arimo', Arial, sans-serif;
+        font-weight: 700; font-size: 20px; line-height: 1.35;
+    }
+    .isci-inicio-web-cabecera h2 {
+        margin: 5px 0 0; color: #315d80; font-family: 'Arimo', Arial, sans-serif;
+        font-weight: 400; font-size: 13px; line-height: 1.35;
+    }
+    body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio td { font-size: 13.84px; }
+}
+@media print {
+    .isci-inicio-web-cabecera { display: none !important; }
+    body.pdf:has(.isci-inicio-web-cabecera) .pdf-cab--isci-inicio {
+        justify-content: center; text-align: center; margin-bottom: 7px;
+        padding-bottom: 6px; gap: 0; border-bottom-color: #075ca5;
+    }
+    body.pdf:has(.isci-inicio-web-cabecera) .pdf-cab--isci-inicio > div { width: 100%; }
+    body.pdf:has(.isci-inicio-web-cabecera) .pdf-cab--isci-inicio .pdf-titulo {
+        margin: 0; font-family: 'Arimo', Arial, sans-serif; font-weight: 700;
+        font-size: 13px; line-height: 1.25; color: #075ca5;
+    }
+    body.pdf:has(.isci-inicio-web-cabecera) .pdf-cab--isci-inicio .pdf-subtitulo {
+        font-size: 10px; line-height: 1.3; margin-top: 4px; color: #315d80; font-weight: 400;
+    }
+    body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio {
+        font-size: 10.2px; line-height: 1.24;
+    }
+    body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio th {
+        font-size: 9.6px; line-height: 1.16; padding: 6px 3px; font-weight: 400;
+    }
+    body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio td {
+        font-size: 10.2px; padding: 5px 3px;
+    }
+    body.pdf:has(.isci-inicio-web-cabecera) .pdf-linea--isci { font-size: 11px; }
+}
+
+/* F23 ISCI Inicio: superficie y tipografia solo HTML, sin alterar PDF ni otros reportes. */
+@media screen {
+    body.pdf:has(.isci-inicio-web-cabecera) {
+        width: calc(100% - 24px) !important;
+        max-width: 1200px !important;
+        min-height: 0;
+        margin: 12px auto !important;
+        padding: 18px 20px 24px;
+        background: #ffffff;
+        color: #173a54;
+        font-size: 12.17px;
+    }
+    body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio {
+        font-size: 12px;
+    }
+    body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio thead th,
+    body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio thead th > span {
+        font-size: 12px !important;
+        line-height: 1.25;
+        font-weight: 600;
+    }
+    body.pdf:has(.isci-inicio-web-cabecera) .pdf-tabla--isci-inicio tbody td {
+        font-size: 12px;
+        line-height: 1.3;
+    }
+    body.pdf:has(.isci-inicio-web-cabecera) .pdf-linea--isci {
+        font-size: 12px;
+    }
+}
+
+/* F25 - Preventivo Periodica: agrupacion Fecha, filtros HTML y estados. */
+.preventivo-periodica-web-cabecera{display:none}
+.preventivo-filtros{display:none}
+.preventivo-filtros-limpiar{display:none}
+.preventivo-proyeccion-seleccion{color:#23516f;font-size:10px;margin:4px 0}
+.pdf-tabla--preventivo-periodica{table-layout:fixed;width:100%;font-size:8.2px}
+.pdf-tabla--preventivo-periodica th{font-size:8.4px;line-height:1.25;text-align:center;padding:6px 4px;border:1px solid #aab4c1;background:linear-gradient(#777,#292929);color:#fff}
+.pdf-tabla--preventivo-periodica th.prev-col-fecha{background:linear-gradient(#686868,#252525)}
+.pdf-tabla--preventivo-periodica th.prev-col-inicio{background:linear-gradient(#00a85d,#00743c)}
+.pdf-tabla--preventivo-periodica th.prev-col-cumple{background:linear-gradient(#f39b0b,#bd6100)}
+.pdf-tabla--preventivo-periodica th.prev-col-plazo{background:linear-gradient(#fb3636,#c40000)}
+.pdf-tabla--preventivo-periodica th.prev-col-estado{background:linear-gradient(#2b88d6,#08528c)}
+.pdf-tabla--preventivo-periodica th:nth-child(1){width:4%}
+.pdf-tabla--preventivo-periodica th:nth-child(2){width:22%}
+.pdf-tabla--preventivo-periodica th:nth-child(3){width:10%}
+.pdf-tabla--preventivo-periodica th:nth-child(4){width:26%}
+.pdf-tabla--preventivo-periodica th:nth-child(8){width:14%}
+.pdf-tabla--preventivo-periodica td{padding:6px 4px;vertical-align:middle;border-bottom:1px solid #d5e1ea}
+.pdf-tabla--preventivo-periodica td:nth-child(1),.pdf-tabla--preventivo-periodica td:nth-child(3),.pdf-tabla--preventivo-periodica td:nth-child(n+5){text-align:center}
+.prev-celda-organo{text-align:center}.prev-celda-organo span{display:block}
+.prev-estado{display:inline-block;border-radius:4px;padding:4px 6px;color:#fff;font-weight:700;white-space:normal}
+.prev-estado--dentro_del_plazo{background:#1976c9}
+.prev-estado--presentado{background:#158852}
+.prev-estado--presentacion_tardia{background:#cf830c}
+.prev-estado--no_presentado{background:#cc2525}
+@media screen{
+ body.pdf:has(.pdf-tabla--preventivo-periodica){background:#fff;padding:16px 20px;max-width:1200px;margin:auto}
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-cab{display:none}
+ .preventivo-periodica-web-cabecera{display:block;text-align:center;border-bottom:1px solid #116aa7;padding:4px 0 11px;margin-bottom:10px}
+ .preventivo-periodica-web-cabecera h1{font-size:19px;color:#075f9d;margin:0}
+ .preventivo-filtros{display:inline-block;width:49%;vertical-align:top;margin:4px 0 10px}
+ .preventivo-filtros fieldset{border:1px solid #cee0ef;border-radius:7px;background:#f3f8fc;padding:7px 9px;margin:0 5px}
+ .preventivo-filtros legend{font-weight:700;color:#145684;font-size:12px}
+ .preventivo-meses{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ .preventivo-meses button{border:1px solid #a5c5df;border-radius:4px;background:#ecf4fb;color:#135a90;font:11px Arial,sans-serif;padding:5px 1px;cursor:pointer}
+ .preventivo-meses button.activo{background:#096aa8;color:white;border-color:#096aa8;font-weight:700}
+ .preventivo-filtros-limpiar{display:block;text-align:right;font-size:11px;margin:0 7px 9px}
+ .pdf-tabla--preventivo-periodica{font-size:12px}.pdf-tabla--preventivo-periodica th{font-size:12px}
+ .pdf-tabla--preventivo-periodica td{font-size:12px}
+}
+@media print{.preventivo-filtros,.preventivo-filtros-limpiar,.preventivo-periodica-web-cabecera{display:none!important}}
+
+.pdf-cab--preventivo-periodica{justify-content:center;text-align:center;margin-bottom:12px}
+.pdf-cab--preventivo-periodica .pdf-correctivo-inicio-titulo{width:100%}
+.pdf-cab--preventivo-periodica .pdf-titulo{font-size:15px;color:#095d96}
+@media screen{body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-cab--preventivo-periodica{display:none}}
+
+
+/* F26 - Preventivo Periódica. Exclusivo de esta plantilla, HTML/PDF. */
+body.pdf:has(.pdf-tabla--preventivo-periodica) { font-family: Arimo, Arial, sans-serif; }
+body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica th {
+  font-weight: 400 !important; font-family: Arimo, Arial, sans-serif;
+}
+body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-estado {font-weight:400 !important;}
+body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-celda-nombre,
+body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-celda-organo {text-transform:none;}
+body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica td,
+body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica th {font-family:Arimo,Arial,sans-serif;}
+body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica {font-size:10px;}
+body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica th,
+body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica td {font-size:10px;line-height:1.3;}
+@media screen {
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica th,
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica td {font-size:12px;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica {font-size:12px;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-panel {display:block;margin:10px 0 14px;font-family:Arimo,Arial,sans-serif;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-meses {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros {display:block;width:100%;margin:0;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros fieldset {height:100%;margin:0;padding:9px 11px;border:1px solid #cbddeb;background:#f3f8fd;border-radius:9px;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros legend {font-size:12px;font-weight:400;color:#114d78;padding:0 3px;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros button {font:400 12px Arimo,Arial,sans-serif;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros button.activo {font-weight:400;box-shadow:inset 0 0 0 1px #075985;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-estados {margin-top:10px;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-estados-opciones {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado {border-radius:6px;padding:8px 4px;color:#fff;border:1px solid transparent;cursor:pointer;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado--dentro_del_plazo{background:#1976c9;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado--presentado{background:#158852;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado--presentacion_tardia{background:#cf830c;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado--no_presentado{background:#cc2525;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar {display:flex;justify-content:flex-end;margin:9px 0 6px;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-limpiar-premium{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;color:#075985;text-decoration:none;border:1px solid #9fc9df;border-radius:8px;background:linear-gradient(#fff,#e9f5fc);box-shadow:0 2px 4px #17465f16;font-size:12px;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-limpiar-premium:hover{background:#d8eefb;border-color:#398cb6;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros button:focus-visible,
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-limpiar-premium:focus-visible{outline:2px solid #146eab;outline-offset:2px;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-periodica-web-cabecera h1{font-weight:400;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-linea {font-weight:400;}
+}
+@media (max-width:720px) {.preventivo-filtros-meses {grid-template-columns:1fr !important;} .preventivo-estados-opciones {grid-template-columns:repeat(2,1fr) !important;}}
+@media print {.preventivo-filtros-panel{display:none !important;}}
+
+body.pdf .pdf-cab--preventivo-periodica .pdf-titulo{font-weight:400;}
+
+/* F27 - solo Preventivo Periodica. PDF: estados como texto de color, sin bloque. */
+body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica .prev-estado{
+  display:inline;color:#1769b0;background:transparent!important;border:0!important;
+  border-radius:0;padding:0;font-weight:400!important;box-shadow:none!important;
+  white-space:normal;
+}
+body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica .prev-estado--dentro_del_plazo{color:#156bbb!important;}
+body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica .prev-estado--presentado{color:#087b45!important;}
+body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica .prev-estado--presentacion_tardia{color:#b97100!important;}
+body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica .prev-estado--no_presentado{color:#c21f2b!important;}
+/* Controles solo HTML, nunca se exportan al PDF. */
+.preventivo-filtros-panel{display:none}
+@media screen{
+  /* En HTML se conservan los distintivos cromaticos aprobados; el PDF usa texto simple. */
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica .prev-estado{
+    display:inline-block;color:#fff!important;border-radius:5px;padding:5px 7px;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica .prev-estado--dentro_del_plazo{background:#1976c9!important;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica .prev-estado--presentado{background:#158852!important;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica .prev-estado--presentacion_tardia{background:#cf830c!important;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica .prev-estado--no_presentado{background:#cc2525!important;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-panel{display:block;margin:10px 0 12px;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-grid{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(245px,.92fr) minmax(120px,.28fr);
+    align-items:stretch;gap:9px;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros{width:auto;margin:0;min-width:0;display:block;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros fieldset{
+    box-sizing:border-box;height:100%;margin:0;padding:9px 8px 10px;
+    border:1px solid rgba(144,183,215,.64);border-radius:12px;
+    background:linear-gradient(155deg,rgba(255,255,255,.90),rgba(228,242,252,.66));
+    box-shadow:0 3px 12px rgba(31,88,131,.08),inset 0 1px 1px rgba(255,255,255,.9);
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros legend{padding:0 5px;font-size:11px;color:#135783;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-meses{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-meses button{
+    min-width:0;padding:6px 0;border-radius:6px;font:400 11px Arimo,Arial,sans-serif;
+    color:#155c8b;background:linear-gradient(#fff,#e3f0fa);border:1px solid #a6c9e0;
+    transition:background .12s,border-color .12s,box-shadow .12s;cursor:pointer;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-meses button.activo{
+    background:linear-gradient(#188bd2,#0864a6);border-color:#075b98;color:white;
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.12),0 0 0 1px rgba(21,106,173,.15);
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-estados-opciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado{
+    min-height:34px;border:1px solid currentColor;border-radius:7px;
+    padding:5px 3px;font:400 10px Arimo,Arial,sans-serif!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55);opacity:.62;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado--dentro_del_plazo{background:#dceefa;color:#1266aa;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado--presentado{background:#def4e9;color:#137948;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado--presentacion_tardia{background:#fff0d7;color:#aa6906;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado--no_presentado{background:#fce4e6;color:#b62832;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado.activo{opacity:1;color:#fff!important;box-shadow:0 0 0 2px #fff,0 0 0 3px #246f9d,inset 0 1px 2px rgba(0,0,0,.1);}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado--dentro_del_plazo.activo{background:#1976c9;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado--presentado.activo{background:#158852;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado--presentacion_tardia.activo{background:#cf830c;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado--no_presentado.activo{background:#cc2525;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-estados-ayuda{display:block;margin-top:6px;color:#5f7b91;font-size:9px;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar{
+    display:flex;align-items:stretch;flex-direction:column;justify-content:center;gap:10px;
+    margin:0;padding:9px;min-width:0;border-radius:12px;
+    border:1px solid #c4d9e9;background:linear-gradient(145deg,#fff,#e7f2fa);
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-limpiar-etiqueta{text-align:center;color:#145783;font-size:11px;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-limpiar-premium{
+    justify-content:center;text-align:center;padding:11px 4px;white-space:nowrap;
+    background:linear-gradient(#fff,#d8edf9);border:1px solid #9bbfd8;border-radius:9px;
+    box-shadow:0 3px 7px rgba(22,76,114,.11);font-size:11px;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-resumen{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    margin:9px 0 6px;color:#31546d;font-size:11px;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-contador{
+    display:inline-flex;align-items:center;gap:12px;padding:8px 12px;
+    border:1px solid #b5d5e8;border-radius:10px;background:linear-gradient(#f8fcff,#e4f2fc);
+    box-shadow:0 2px 6px rgba(31,88,131,.08);
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-contador strong{
+    font-size:17px;font-weight:600;color:#086aab;
+  }
+}
+@media screen and (max-width:1080px){
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media screen and (max-width:620px){
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-grid{grid-template-columns:1fr;}
+}
+@media print{
+  .preventivo-filtros-panel{display:none!important;}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica .prev-estado{
+    background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;
+    font-weight:400!important;
+  }
+}
+
+/* F28 - Preventivo Periodica: privacidad DNI y estética de filtros. Ningún otro reporte. */
+body.pdf:has(.pdf-tabla--preventivo-periodica),
+body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica,
+body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica th,
+body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-tabla--preventivo-periodica td,
+body.pdf:has(.pdf-tabla--preventivo-periodica) .pdf-cab--preventivo-periodica {
+  font-family:'Arial Narrow','Liberation Sans Narrow','Roboto Condensed',Arial,sans-serif!important;
+}
+/* Con DNI: 8 columnas; sin DNI: 7. Conserva 3 fechas agrupadas. */
+.pdf-tabla--preventivo-periodica.pdf-tabla--sin-dni th:nth-child(2){width:25%}
+.pdf-tabla--preventivo-periodica.pdf-tabla--sin-dni th:nth-child(3){width:31%}
+.pdf-tabla--preventivo-periodica.pdf-tabla--sin-dni th:nth-child(7){width:14%}
+@media screen {
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-grid {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.92fr) minmax(115px,.33fr);gap:8px}
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros fieldset,
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar {background:linear-gradient(148deg,rgba(255,255,255,.95),rgba(225,241,252,.70));backdrop-filter:blur(9px);border-color:#b4d3e8;box-shadow:0 3px 12px rgba(34,89,130,.09),inset 0 1px rgba(255,255,255,.95)}
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado {transition:transform .15s,box-shadow .15s,opacity .15s;background-image:linear-gradient(145deg,rgba(255,255,255,.35),transparent);}
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado:hover {opacity:1;transform:translateY(-1px);box-shadow:0 3px 9px rgba(20,74,110,.16)}
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado.activo {box-shadow:0 0 0 2px #fff,0 0 0 3px #1e709d,0 4px 9px rgba(20,80,120,.15)!important;}
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-contador {margin:0;background:linear-gradient(125deg,#f8fcff,#e8f4fc);border-color:#a8cde5;border-radius:13px;gap:8px;padding:7px 12px;box-shadow:0 3px 9px rgba(20,74,120,.10)}
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-contador__icono{display:inline-flex;justify-content:center;align-items:center;width:25px;height:25px;background:linear-gradient(#1788ca,#0866a4);color:#fff;border-radius:8px;font-size:16px;line-height:1}
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-contador__texto{font-size:10px;color:#255c7f}
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-contador__valor{font-size:20px;font-weight:500;color:#075a91;font-variant-numeric:tabular-nums}
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-dni-pestanas{display:flex;gap:6px;border-bottom:1px solid #b8d5e6;margin:10px 0 13px;padding:0 1px;}
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-dni-pestana{display:inline-block;padding:9px 16px 10px;border:1px solid transparent;border-radius:9px 9px 0 0;text-decoration:none;font-size:12px;color:#366783;background:#f0f6fb;white-space:nowrap}
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-dni-pestana.activo{background:linear-gradient(#1684c1,#07659c);color:#fff;border-color:#08699f;box-shadow:0 -2px 8px rgba(20,95,148,.12)}
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-dni-pestana:focus-visible{outline:2px solid #126c9e;outline-offset:2px}
+}
+@media screen and (max-width:1080px) {
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media screen and (max-width:620px) {
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-grid{grid-template-columns:1fr;}
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-dni-pestana{padding:8px 9px;font-size:11px}
+}
+@media print {.preventivo-dni-pestanas{display:none!important;}}
+
+/* F29: contador sobre Limpiar filtros; espacio compacto, solo Preventivo Periodica HTML. */
+@media screen {
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-panel {margin-bottom:5px;}
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-grid {align-items:stretch;}
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar {
+   background:transparent!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important;
+   display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:7px;
+   margin:0!important;padding:1px 0!important;min-width:0;
+ }
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar .preventivo-contador {
+   display:flex;justify-content:space-between;align-items:center;gap:5px;min-width:0;width:100%;box-sizing:border-box;
+   padding:8px 9px!important;margin:0!important;border:1px solid #a9cfe7;border-radius:10px;
+   background:linear-gradient(145deg,#fff,#e9f6ff);box-shadow:0 2px 7px rgba(20,86,140,.09);
+ }
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar .preventivo-contador__texto {
+   font-size:10px;line-height:1.2;color:#235778;
+ }
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar .preventivo-contador__valor {
+   font-size:18px;line-height:1;font-weight:500;color:#075f9c;
+ }
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar .preventivo-limpiar-premium {
+   display:flex;width:100%;box-sizing:border-box;justify-content:center;min-width:0;padding:9px 5px;
+   white-space:nowrap;font-size:11px;
+ }
+ body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-dni-pestanas {margin-top:6px;margin-bottom:7px;}
+}
+
+
+/* F30 — cierre visual preventivo periódico HTML: KPI, botones y alineación. Sin efectos en PDF. */
+@media screen {
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-grid {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.86fr) minmax(130px,.44fr);
+    gap:9px;
+    align-items:stretch;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-grid > * { min-width:0; }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar {
+    align-self:stretch;justify-content:space-between;gap:8px;padding:0!important;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar .preventivo-contador {
+    position:relative;display:flex;flex:1 1 auto;flex-direction:column;
+    justify-content:center;align-items:center;gap:4px;
+    min-height:0;width:100%;padding:11px 7px!important;
+    border:1px solid #0b75aa;border-radius:11px;
+    background:linear-gradient(153deg,#0e86c1 0%,#08649e 52%,#064b80 100%)!important;
+    box-shadow:0 5px 12px rgba(5,76,123,.24),inset 0 1px 0 rgba(255,255,255,.28)!important;
+    color:#fff;
+    text-align:center;overflow:hidden;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar .preventivo-contador::before {
+    content:'';position:absolute;inset:0 0 auto 0;height:44%;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.13),transparent);
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar .preventivo-contador__texto {
+    position:relative;font-size:10px;line-height:1.2;color:#e8f5ff!important;
+    font-weight:400;letter-spacing:.08px;text-align:center;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar .preventivo-contador__valor {
+    position:relative;font-size:30px;line-height:1.05;font-weight:600;
+    letter-spacing:-.6px;color:#fff!important;font-variant-numeric:tabular-nums;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar .preventivo-limpiar-premium {
+    flex:0 0 auto;min-height:30px;padding:8px 5px;
+    border-radius:9px;box-shadow:0 2px 7px rgba(22,76,114,.12);
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-estados-opciones { gap:6px; }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado {
+    min-height:33px;padding:6px 4px;border-radius:9px;opacity:1;
+    font-size:10px;line-height:1.18;font-weight:400!important;
+    border:1px solid rgba(25,87,132,.20);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 4px rgba(15,65,105,.07);
+    transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado:not(.activo) {
+    filter:saturate(.76);border-color:rgba(33,104,151,.23);
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado.activo {
+    opacity:1;filter:none;color:#fff!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 7px rgba(14,73,116,.23),0 0 0 2px #fff,0 0 0 3px #267bb3!important;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado:hover {transform:translateY(-1px);filter:brightness(1.035);}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado:focus-visible {outline:2px solid #064f91;outline-offset:3px;}
+}
+@media screen and (max-width:1080px){
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar .preventivo-contador {min-height:70px;}
+}
+@media screen and (max-width:620px){
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-grid {grid-template-columns:1fr;}
+}
+
+/* F31 — compactacion de filtros HTML exclusivamente Preventivo Periodica. */
+@media screen and (min-width:1081px) {
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros fieldset {
+    padding-top:5px!important;
+    padding-bottom:5px!important;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-meses button {
+    padding-top:4px!important;
+    padding-bottom:4px!important;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .prev-filtro-estado {
+    min-height:30px!important;
+    padding-top:5px!important;
+    padding-bottom:5px!important;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar {
+    gap:6px!important;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar .preventivo-contador {
+    padding-top:7px!important;
+    padding-bottom:7px!important;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar .preventivo-contador__valor {
+    font-size:27px!important;
+  }
+  body.pdf:has(.pdf-tabla--preventivo-periodica) .preventivo-filtros-limpiar .preventivo-limpiar-premium {
+    min-height:28px!important;
+    padding-top:6px!important;
+    padding-bottom:6px!important;
+  }
+}
+
+
+/* F44 V5.7.6 - Corrección de alineación Monitoreo Inicio/Periódica/Cese
+   Hoja unificada HTML/PDF: solo reportes que contienen tarjetas y evaluación.
+   No cambia la lógica de los datos, el SVG del medidor ni las demás familias de reportes.
+   Anula las reglas históricas contradictorias de height:0/min-height:100%.
+*/
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-cuadros--tarjetas {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    align-items:stretch;
+    gap:8px;
+    width:100%;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-cuadros--tarjetas > .pdf-cuadro {
+    min-width:0;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-cuadros--tarjetas .pdf-tarjeta__contenido {
+    flex:1 1 auto;
+    min-width:0;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas {
+    display:grid;
+    grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);
+    align-items:start;
+    gap:10px;
+    width:100%;
+    max-width:100%;
+    margin:7px 0 10px;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-isci {
+    grid-column:1;
+    min-width:0;
+    width:100%;
+    max-width:none;
+    margin:0;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual {
+    grid-column:2;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 154px;
+    align-items:start;
+    gap:9px;
+    justify-self:stretch;
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    max-width:none;
+    height:auto;
+    margin:0;
+    padding:0;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual > .pdf-consolidado {
+    grid-column:1;
+    align-self:start;
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    max-width:none;
+    height:auto;
+    min-height:0;
+    margin:0;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual > .pdf-aro {
+    grid-column:2;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    justify-self:stretch;
+    align-self:start;
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    max-width:none;
+    height:auto;
+    min-height:0;
+    margin:0;
+    padding:6px 4px;
+    overflow:visible;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas .pdf-aro .dji-gauge__svg {
+    display:block;
+    width:120px;
+    height:120px;
+    max-width:100%;
+    flex:none;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) {
+    display:block;
+    width:100%;
+    margin:8px 0 10px;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) > .pdf-resumen-visual {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 154px;
+    align-items:start;
+    column-gap:9px;
+    box-sizing:border-box;
+    width:min(100%,560px);
+    max-width:100%;
+    min-width:0;
+    height:auto;
+    margin:0 auto;
+    padding:0;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) > .pdf-resumen-visual > .pdf-consolidado {
+    grid-column:1;
+    align-self:start;
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    max-width:none;
+    height:auto;
+    min-height:0;
+    margin:0;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) > .pdf-resumen-visual > .pdf-aro {
+    grid-column:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    justify-self:stretch;
+    align-self:start;
+    box-sizing:border-box;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    height:auto;
+    min-height:0;
+    margin:0;
+    padding:6px 4px;
+    overflow:visible;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) .pdf-aro .dji-gauge__svg {
+    width:120px;
+    height:120px;
+    max-width:100%;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-aro__titulo {
+    max-width:100%;
+    text-align:center;
+    overflow-wrap:normal;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-resumen-visual .pdf-tabla--consolidado {
+    width:100%;
+    table-layout:fixed;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-indicadores {
+    width:100%;
+    min-width:0;
+    margin-top:8px;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-indicadores .pdf-tendencia {
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    margin:0;
+}
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-tendencia__svg {
+    display:block;
+    width:100%;
+    max-width:100%;
+    height:auto;
+}
+@media screen and (max-width:780px) {
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-cuadros--tarjetas {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) {
+        grid-template-columns:minmax(0,1fr);
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) > .pdf-isci,
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) > .pdf-resumen-visual {
+        grid-column:1;
+    }
+}
+@media print {
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-cuadros--tarjetas {gap:6px;}
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas {
+        grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+        gap:7px;
+        margin:3px 0 5px;
+        break-inside:avoid;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual {
+        grid-template-columns:minmax(0,1fr) 128px;
+        gap:6px;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas .pdf-aro .dji-gauge__svg {
+        width:105px;
+        height:105px;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) > .pdf-resumen-visual {
+        grid-template-columns:minmax(0,1fr) 128px;
+        width:min(100%,480px);
+        gap:6px;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) .pdf-aro .dji-gauge__svg {
+        width:105px;
+        height:105px;
+    }
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-indicadores {break-inside:avoid; margin-top:5px;}
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-indicadores .pdf-tendencia {break-inside:avoid;}
+}
+
+/* Resolución definitiva de precedencia frente a las reglas V25R1/V25R2. */
+body.pdf:has(.pdf-cuadros--tarjetas)
+.pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese)
+> .pdf-resumen-visual > .pdf-aro {
+    height:auto !important;
+    min-height:0 !important;
+    align-self:start !important;
+    overflow:visible !important;
+}
+body.pdf:has(.pdf-cuadros--tarjetas)
+.pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese)
+> .pdf-resumen-visual > .pdf-aro .dji-gauge__svg {
+    width:120px;
+    height:120px;
+}
+@media print {
+    body.pdf:has(.pdf-cuadros--tarjetas)
+    .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese)
+    > .pdf-resumen-visual > .pdf-aro .dji-gauge__svg {
+        width:105px;
+        height:105px;
+    }
+}

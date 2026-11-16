@@ -1,0 +1,65 @@
+{
+  "node_modules/@fontsource/arimo/files/arimo-latin-400-normal.woff": {
+    "file": "assets/arimo-latin-400-normal-Cd1L7MI3.woff",
+    "src": "node_modules/@fontsource/arimo/files/arimo-latin-400-normal.woff"
+  },
+  "node_modules/@fontsource/arimo/files/arimo-latin-400-normal.woff2": {
+    "file": "assets/arimo-latin-400-normal-Bqnq6eT5.woff2",
+    "src": "node_modules/@fontsource/arimo/files/arimo-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/arimo/files/arimo-latin-700-normal.woff": {
+    "file": "assets/arimo-latin-700-normal-x_huS3KV.woff",
+    "src": "node_modules/@fontsource/arimo/files/arimo-latin-700-normal.woff"
+  },
+  "node_modules/@fontsource/arimo/files/arimo-latin-700-normal.woff2": {
+    "file": "assets/arimo-latin-700-normal-DhEW593l.woff2",
+    "src": "node_modules/@fontsource/arimo/files/arimo-latin-700-normal.woff2"
+  },
+  "node_modules/@fontsource/roboto-condensed/files/roboto-condensed-latin-400-normal.woff": {
+    "file": "assets/roboto-condensed-latin-400-normal-D2e7XwB1.woff",
+    "src": "node_modules/@fontsource/roboto-condensed/files/roboto-condensed-latin-400-normal.woff"
+  },
+  "node_modules/@fontsource/roboto-condensed/files/roboto-condensed-latin-400-normal.woff2": {
+    "file": "assets/roboto-condensed-latin-400-normal-BICmKrXV.woff2",
+    "src": "node_modules/@fontsource/roboto-condensed/files/roboto-condensed-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/roboto-condensed/files/roboto-condensed-latin-700-normal.woff": {
+    "file": "assets/roboto-condensed-latin-700-normal-BOl6B_hI.woff",
+    "src": "node_modules/@fontsource/roboto-condensed/files/roboto-condensed-latin-700-normal.woff"
+  },
+  "node_modules/@fontsource/roboto-condensed/files/roboto-condensed-latin-700-normal.woff2": {
+    "file": "assets/roboto-condensed-latin-700-normal-DRbp0YnP.woff2",
+    "src": "node_modules/@fontsource/roboto-condensed/files/roboto-condensed-latin-700-normal.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-DtAZOudU.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "assets": [
+      "assets/arimo-latin-400-normal-Bqnq6eT5.woff2",
+      "assets/arimo-latin-400-normal-Cd1L7MI3.woff",
+      "assets/arimo-latin-700-normal-DhEW593l.woff2",
+      "assets/arimo-latin-700-normal-x_huS3KV.woff",
+      "assets/roboto-condensed-latin-400-normal-BICmKrXV.woff2",
+      "assets/roboto-condensed-latin-400-normal-D2e7XwB1.woff",
+      "assets/roboto-condensed-latin-700-normal-DRbp0YnP.woff2",
+      "assets/roboto-condensed-latin-700-normal-BOl6B_hI.woff"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BeoJzhaN.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/dashboard-charts.js": {
+    "file": "assets/dashboard-charts-BsuW34WO.js",
+    "name": "dashboard-charts",
+    "src": "resources/js/dashboard-charts.js",
+    "isEntry": true
+  }
+}

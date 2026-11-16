@@ -1,0 +1,118 @@
+/*
+|--------------------------------------------------------------------------
+| Estándar administrativo Compliance
+|--------------------------------------------------------------------------
+| Capa visual acotada a Normativa, Control Normativo y Cumplimiento.
+| No aplica a Menú Web Adm. ni a Menú Web Usuario.
+*/
+.compliance-panel-view[data-compliance-panel="normativa"],
+.compliance-panel-view[data-compliance-panel="control-normativo"],
+.compliance-panel-view[data-compliance-panel="cumplimiento"] {
+    --cmp-admin-action-size: 32px;
+    --cmp-admin-action-border: #d8e6ee;
+    --cmp-admin-action-text: #053250;
+    --cmp-admin-action-bg: #ffffff;
+    --cmp-admin-blue: #0b83bd;
+}
+
+.compliance-panel-view[data-compliance-panel="normativa"] th,
+.compliance-panel-view[data-compliance-panel="control-normativo"] th,
+.compliance-panel-view[data-compliance-panel="cumplimiento"] th,
+.compliance-panel-view[data-compliance-panel="normativa"] label,
+.compliance-panel-view[data-compliance-panel="control-normativo"] label,
+.compliance-panel-view[data-compliance-panel="cumplimiento"] label {
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.compliance-panel-view[data-compliance-panel="normativa"] .cmp-norm-mini,
+.compliance-panel-view[data-compliance-panel="control-normativo"] .cmp-norm-mini,
+.compliance-panel-view[data-compliance-panel="cumplimiento"] .cmp-norm-mini {
+    min-height: 30px;
+    width: max-content;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 3px 11px 3px 5px;
+    border: 1px solid #cfe2ed;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffffff 0%, #f4f9fc 100%);
+    color: #06466b;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: none;
+    box-shadow: 0 5px 12px rgba(6, 36, 56, .06);
+}
+
+.compliance-panel-view[data-compliance-panel="normativa"] .cmp-norm-mini:hover,
+.compliance-panel-view[data-compliance-panel="control-normativo"] .cmp-norm-mini:hover,
+.compliance-panel-view[data-compliance-panel="cumplimiento"] .cmp-norm-mini:hover {
+    border-color: #8ecbe5;
+    color: #053250;
+}
+
+.compliance-panel-view[data-compliance-panel="control-normativo"] .cmp-admin-toggle-symbol,
+.compliance-panel-view[data-compliance-panel="cumplimiento"] .cmp-cump-expand-symbol {
+    width: 22px;
+    height: 22px;
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 22px;
+    border: 1px solid #b9ddeb;
+    border-radius: 8px;
+    background: #eaf7fc;
+    color: var(--cmp-admin-blue);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.compliance-panel-view[data-compliance-panel="normativa"] .cmp-norm-icon-btn,
+.compliance-panel-view[data-compliance-panel="control-normativo"] .cmp-control-icon,
+.compliance-panel-view[data-compliance-panel="cumplimiento"] .cmp-cump-icon {
+    width: var(--cmp-admin-action-size);
+    min-width: var(--cmp-admin-action-size);
+    height: var(--cmp-admin-action-size);
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--cmp-admin-action-border);
+    border-radius: 999px;
+    background: var(--cmp-admin-action-bg);
+    color: var(--cmp-admin-action-text);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 8px 16px rgba(6, 36, 56, .08);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.compliance-panel-view[data-compliance-panel="normativa"] .cmp-norm-icon-btn:hover,
+.compliance-panel-view[data-compliance-panel="control-normativo"] .cmp-control-icon:hover,
+.compliance-panel-view[data-compliance-panel="cumplimiento"] .cmp-cump-icon:hover {
+    border-color: #7fcce9;
+    box-shadow: 0 10px 18px rgba(6, 36, 56, .13);
+    transform: translateY(-1px);
+}
+
+.compliance-panel-view[data-compliance-panel="normativa"] .cmp-norm-icon-btn:focus-visible,
+.compliance-panel-view[data-compliance-panel="control-normativo"] .cmp-control-icon:focus-visible,
+.compliance-panel-view[data-compliance-panel="cumplimiento"] .cmp-cump-icon:focus-visible {
+    outline: 2px solid rgba(0, 174, 239, .35);
+    outline-offset: 2px;
+}
+
+.compliance-panel-view[data-compliance-panel="normativa"] .cmp-norm-icon-btn img {
+    width: 15px;
+    height: 15px;
+    display: block;
+}
+
+.compliance-panel-view[data-compliance-panel="normativa"] .cmp-norm-actions-cell,
+.compliance-panel-view[data-compliance-panel="control-normativo"] .cmp-control-actions,
+.compliance-panel-view[data-compliance-panel="cumplimiento"] .cmp-cump-actions {
+    gap: 8px;
+}

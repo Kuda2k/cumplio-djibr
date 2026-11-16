@@ -1,0 +1,17 @@
+        :root { color-scheme: light; }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+        body { font: 16px/1.5 Inter, "Segoe UI", Arial, sans-serif; background: #fff; color: #172b4d; }
+        main { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px 20px; }
+        .panel { width: min(100%, 520px); text-align: center; }
+        .marca { display: inline-flex; align-items: center; gap: 10px; color: #194a7a; font-weight: 800; letter-spacing: .05em; }
+        .sello { display: inline-grid; place-items: center; height: 38px; width: 38px; border-radius: 12px; background: #eaf2fa; font-size: 23px; }
+        .submarca { margin-top: 8px; font-size: 13px; color: #697a91; }
+        .linea { height: 1px; background: #e7edf4; margin: 28px 0 36px; }
+        .icono { display: inline-grid; place-items: center; height: 62px; width: 62px; border-radius: 18px; background: #f2f6fa; color: #45627d; margin-bottom: 18px; }
+        h1 { font-size: clamp(27px, 5vw, 35px); letter-spacing: -.03em; line-height: 1.15; margin: 0 0 16px; }
+        p { color: #5b6c80; margin: 0 auto 24px; max-width: 440px; }
+        .boton { display: inline-block; padding: 13px 24px; border-radius: 10px; background: #194a7a; color: white; font-weight: 700; text-decoration: none; }
+        .boton:hover, .boton:focus-visible { background: #113656; }
+        .nota { margin-top: 22px; font-size: 13px; color: #697a91; }
+        footer { margin-top: 44px; color: #8492a6; font-size: 12px; }

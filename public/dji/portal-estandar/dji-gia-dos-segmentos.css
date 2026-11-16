@@ -1,0 +1,144 @@
+/* CUMPLIÓ / DJI · Web Usuario CORE · V2 (2026-10-30).
+ * CSS de presentación encapsulado. Sin estilos html/body globales;
+ * CORE conserva shell/sidebar; los enlaces usan sus rutas Blade reales.
+ */
+body.dji-embed-body{margin:0;min-height:100vh;background:#e7eef2;color:#07314f;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+.dji-gia,.dji-gia *,.dji-gia *::before,.dji-gia *::after{box-sizing:border-box}
+.dji-gia{width:100%;max-width:100%;padding:10px 11px 15px;color:#07314f;font:12px/1.38 Arial,Helvetica,sans-serif;background:#e7eef2}
+.dji-gia a{color:inherit;text-decoration:none}
+.dji-gia a:focus-visible{outline:2px solid #0a8dc0;outline-offset:2px}
+/* SEGMENTO SUPERIOR: geometría de referencia GIA usuario-web (.gia-ia-exec). */
+.dji-gia__institucion{display:grid;grid-template-columns:minmax(260px,1.15fr) minmax(390px,1.50fr) minmax(210px,.96fr) 62px minmax(170px,.65fr);align-items:stretch;gap:9px;width:100%;margin:0 0 12px;padding:10px 12px;border:1px solid rgba(7,49,79,.08);border-radius:16px;background:#f1f6f8;box-shadow:0 8px 18px rgba(3,27,44,.06);min-height:258px}
+.dji-gia__identidad{display:flex;align-items:flex-start;justify-content:flex-start;flex-direction:column;min-width:0;padding:12px 10px}
+.dji-gia__datos{margin:0;display:grid;gap:7px;width:100%}
+.dji-gia__dato{display:grid;grid-template-columns:170px minmax(0,1fr);align-items:start;gap:4px;min-height:15px}
+.dji-gia__dato dt,.dji-gia__dato dd{margin:0;color:#07314f;font-size:12px;line-height:1.35}
+.dji-gia__dato dt{position:relative;padding-left:16px;font-weight:700;white-space:nowrap}
+.dji-gia__dato dt::before{content:'::';position:absolute;left:0;color:#0b5f8a;font-size:10px;font-weight:700}
+.dji-gia__dato dt::after{content:':';position:absolute;right:3px;color:#31596f;font-weight:400}
+.dji-gia__dato dd{font-weight:400;overflow-wrap:anywhere}
+.dji-gia__chart{position:relative;background:#fff;border:1px solid #dae5ec;border-radius:15px;box-shadow:0 5px 12px rgba(8,52,80,.05);min-width:0;padding:10px 10px 6px;align-self:stretch;min-height:224px;display:flex;flex-direction:column;justify-content:space-between}
+.dji-gia__chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-height:28px}
+.dji-gia__chart-head>div{display:grid;gap:2px}
+.dji-gia__chart-head span{font-size:12px;font-weight:700;color:#087bad}
+.dji-gia__chart-head strong{font-size:13px;color:#07314f;font-weight:600;line-height:1.15}
+.dji-gia__chart-head>b{font-size:14px;font-weight:400;line-height:1.2;font-variant-numeric:tabular-nums;min-width:36px;text-align:center;color:#fff;padding:6px 9px;border:1px solid #076b9c;border-radius:8px;background:linear-gradient(180deg,#63c0e2 0%,#1595c7 17%,#0875ad 60%,#075a8b 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 1px rgba(0,45,82,.32),0 2px 3px rgba(0,50,80,.22)}
+.dji-gia__bar-chart{display:block;width:100%;height:auto;max-height:174px;overflow:visible}
+.dji-gia__chart--estados{min-height:224px;padding:12px 12px 8px}
+.dji-gia__chart--estados .dji-gia__bar-chart{max-height:191px}
+.dji-gia__chart--anual{min-height:224px}
+.dji-gia__chart-axis{stroke:#b8cfde;stroke-width:1}
+.dji-gia__chart-bar{fill:url(#dji-menu-anual-premium);stroke:#0c75a2;stroke-width:.65;filter:drop-shadow(0 2px 1px rgba(11,73,104,.20))}
+.dji-gia__chart-number{font:12px Arial,sans-serif;fill:#07314f}
+.dji-gia__chart-caption{font:14px Arial,sans-serif;fill:#264e66}
+.dji-gia__escudo{display:grid;place-items:center;min-width:0;min-height:190px;padding:8px}
+.dji-gia__escudo img{display:block;width:100%;max-width:190px;max-height:185px;height:auto;object-fit:contain}
+.dji-gia__escudo-pendiente{max-width:150px;padding:12px;text-align:center;font-size:11px;color:#55748a;border:1px dashed #bed3df;border-radius:9px}
+/* SEGMENTO INFERIOR: SOLO años autorizados; sin navegación duplicada ni títulos. */
+.dji-gia__funcional{min-width:0;max-width:100%;border:1px solid #c5e0ee;border-radius:13px;padding:8px 7px 10px;background:#f6fafc}
+.dji-gia__anios{display:flex;flex-wrap:nowrap;justify-content:safe center;align-items:flex-start;gap:11px;max-width:100%;width:100%;padding:2px 2px 12px;overflow-x:auto;overflow-y:hidden;scrollbar-color:#b8d1e0 #f0f5f8;overscroll-behavior-x:contain}
+.dji-gia__anio{--dji-anio-width:clamp(260px,calc((100% - 44px)/5),343px);flex:0 0 var(--dji-anio-width);width:var(--dji-anio-width);min-width:0;margin:0;background:transparent;border:0}
+.dji-gia__anio-titulo{height:42px;margin:0 0 3px 35px;padding:6px 3px 3px;border:3px solid #0b0b0b;border-bottom-width:4px;border-radius:7px 7px 2px 2px;color:#fff;background:linear-gradient(180deg,#757575 0%,#646464 26%,#5f5f5f 76%,#4e4e4e 100%);box-shadow:3px 3px 5px rgba(0,0,0,.45),inset 0 2px 1px rgba(255,255,255,.48);text-align:center;font:400 19px/24px "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif}
+.dji-gia__anio-titulo a{display:block;color:#fff!important;outline-offset:1px}
+.dji-gia__anio-titulo a:hover{text-decoration:underline}
+.dji-gia__anio-filas{display:grid;gap:4px}
+.dji-gia__fila{--stage:#087fd1;--stage-dark:#005d9e;--stage-ink:#0077ca;display:grid;grid-template-columns:35px minmax(0,1fr) 76px;min-width:0;height:83px}
+.dji-gia__fila[data-oportunidad="periodica"],.dji-gia__fila[data-oportunidad="periodico"]{--stage:#ff7b00;--stage-dark:#d65100;--stage-ink:#ea6b00}
+.dji-gia__fila[data-oportunidad="cese"]{--stage:#e00000;--stage-dark:#a60000;--stage-ink:#d10000}
+.dji-gia__oportunidad{display:flex;align-items:center;justify-content:center;min-width:0;height:82px;overflow:hidden;border:1px solid var(--stage-dark);border-radius:0 7px 7px 0;color:#fff;background:linear-gradient(90deg,var(--stage-dark),var(--stage) 22%,var(--stage) 78%,var(--stage-dark));box-shadow:1px 2px 4px rgba(0,0,0,.34),inset 2px 0 2px rgba(255,255,255,.55),inset -3px 0 4px rgba(0,0,0,.25);font:400 15px/1 Arial,sans-serif;writing-mode:vertical-rl;transform:rotate(180deg);text-shadow:1px 1px 1px rgba(0,0,0,.3)}
+.dji-gia__botones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;min-width:0;height:83px;padding:5px 2px 2px;border:2px solid var(--stage);background:#fff}
+.dji-gia .dji-btn{position:static!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex:initial;gap:0;min-width:0;width:100%;height:72px;min-height:0;padding:0;background:transparent;border:0;border-radius:4px;text-decoration:none!important;cursor:pointer;color:#111}
+.dji-gia .dji-btn.dji-btn--deshabilitado{cursor:default;pointer-events:none;opacity:.52}
+.dji-gia .dji-btn .dji-pdf{position:static!important;display:block;flex:none;width:35px;height:47px;max-width:100%;filter:drop-shadow(1px 1px 1px rgba(0,0,0,.15));transition:transform .14s}
+.dji-gia .dji-btn:not(.dji-btn--deshabilitado):hover .dji-pdf{transform:translateY(-2px)}
+.dji-gia .dji-btn__rotulo{position:static!important;display:block;min-width:0;max-width:100%;width:auto;height:auto;margin-top:1px;color:#111;font:400 12px/17px "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;text-align:center;white-space:nowrap}
+.dji-gia .dji-btn__rotulo--isci{color:#0067b5;font-weight:600}
+.dji-gia__report-na,.dji-gia__report-empty{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;min-width:0;height:72px;font:400 11px/17px Arial,sans-serif;color:#81949d}
+.dji-gia__report-na-icon{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:35px;height:47px;border:2px solid #aebdc9;border-radius:5px;background:linear-gradient(#fefefe,#e9f0f4);color:#627b8b;font-size:11px;margin-bottom:2px;box-shadow:inset 0 1px 1px #fff,1px 1px 2px rgba(0,0,0,.09)}
+.dji-gia__report-na-pdf{position:absolute;top:3px;left:-3px;background:#c84040;color:#fff;border-radius:2px;padding:0 3px;font:bold 8px/11px Arial,sans-serif}
+.dji-gia__report-na-code{font:400 11px/1.1 Arial,sans-serif;color:#7994a5}
+.dji-gia__report-na{opacity:.78;cursor:default}
+.dji-gia__gauge{display:grid;place-items:center;isolation:isolate;min-width:0;height:82px;padding:4px;border:1px solid #d6d6d6;border-radius:0 18px 18px 0;background:linear-gradient(135deg,rgba(237,248,253,.90) 0%,rgba(255,255,255,.74) 40%,rgba(223,239,247,.78) 100%);box-shadow:0 3px 4px rgba(0,0,0,.17),inset 0 1px 1px rgba(255,255,255,.65)}
+.dji-gia .dji-gauge__svg{position:static!important;display:block;width:65px;height:65px;max-width:100%;overflow:visible}
+.dji-gia__gauge .dji-gauge__svg{filter:drop-shadow(0 1px 1px rgba(12,42,60,.23))}
+.dji-gia__vacio{margin:0;padding:24px;text-align:center;color:#486a80;flex:1 1 100%}
+@media(max-width:1500px){.dji-gia__institucion{grid-template-columns:minmax(220px,1fr) minmax(345px,1.50fr) minmax(190px,.94fr) 56px minmax(145px,.58fr);gap:8px;padding:10px}.dji-gia__dato{grid-template-columns:133px minmax(0,1fr)}.dji-gia__escudo img{max-width:175px}}
+@media(max-width:1080px){.dji-gia__institucion{grid-template-columns:minmax(240px,1fr) minmax(340px,1.4fr)}.dji-gia__identidad{padding:8px}.dji-gia__accesos{grid-column:1;grid-row:3;flex-direction:row}.dji-gia__escudo{grid-column:2;grid-row:2}}
+@media(max-width:630px){.dji-gia{padding:6px}.dji-gia__institucion{grid-template-columns:1fr;gap:8px;padding:9px}.dji-gia__identidad{padding:6px}.dji-gia__accesos{grid-column:auto;grid-row:auto;flex-direction:row}.dji-gia__escudo{grid-column:auto;grid-row:auto}.dji-gia__chart{min-height:150px}.dji-gia__funcional{padding:7px 4px}.dji-gia__anios{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.dji-gia .dji-btn .dji-pdf{transition:none}}
+
+/* DJI: dos accesos PNG verticales entre los gráficos y el logo; sin tocar reglas del escudo. */
+.dji-gia__accesos{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-width:0;min-height:0;align-self:stretch}
+.dji-gia__acceso{display:grid;place-items:center;width:52px;height:62px;padding:4px;border:1px solid transparent;border-radius:8px;cursor:pointer;transition:border-color .15s,background-color .15s,transform .15s}
+.dji-gia__acceso img{display:block;width:48px;height:52px;object-fit:contain}
+.dji-gia__acceso:hover{border-color:#94cde4;background:rgba(9,138,186,.08);transform:translateY(-1px)}
+.dji-gia__acceso:focus-visible{outline:3px solid #087bad;outline-offset:2px}
+@media(max-width:1500px){.dji-gia__acceso{width:48px;height:58px}.dji-gia__acceso img{width:44px;height:48px}}
+@media(prefers-reduced-motion:reduce){.dji-gia__acceso{transition:none}}
+
+/* V3.4: segundo segmento embebido para Data y Dashboard; no altera cabecera, gráficos ni escudo. */
+.dji-gia--modulo{display:block;width:100%;max-width:100%;}
+.dji-gia__funcional--contenido{display:block;position:relative;width:100%;max-width:100%;min-height:500px;overflow:visible;padding:12px 12px 14px;}
+.dji-gia__funcional--contenido .dji-card{display:none!important;}
+.dji-gia__funcional--contenido .dji-pantalla{position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;box-sizing:border-box;width:100%!important;max-width:100%!important;height:auto!important;min-height:520px;margin:0!important;padding:8px 10px 14px!important;overflow:visible!important;}
+.dji-gia__funcional--contenido .dji-pantalla__cuerpo{min-height:340px;max-width:100%;overflow:auto;}
+.dji-gia__funcional--contenido .dji-data-toolbar{max-width:100%;}
+.dji-gia__funcional--contenido .dji-tabla-scroll{max-width:100%;overflow-x:auto;}
+.dji-gia__funcional--contenido .dji-pantalla .dji-tabla{max-width:100%;}
+@media(max-width:800px){.dji-gia__funcional--contenido{padding:6px}.dji-gia__funcional--contenido .dji-pantalla{padding:5px!important;}}
+
+/* Monitoreo en área central: una sola capa, solo para el piloto. */
+.dji-gia__anios[hidden],.dji-monitoreo-host[hidden]{display:none!important}
+.dji-monitoreo-host{width:100%;min-width:0;background:#fff;border:1px solid #c5dce9;border-radius:12px;overflow:hidden}
+.dji-monitoreo-host__toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:linear-gradient(180deg,#f8fcfe,#eaf4f9);padding:12px 16px;border-bottom:1px solid #d4e5ed;font-family:Arial,sans-serif;color:#10445f}
+.dji-monitoreo-host__toolbar>div:first-child{display:flex;flex-direction:column;gap:4px}
+.dji-monitoreo-host__toolbar strong{font-size:14px;font-weight:500}
+.dji-monitoreo-host__eyebrow{font-size:9px;letter-spacing:1.3px;color:#66899a}
+.dji-monitoreo-host__actions{display:flex;gap:8px;flex-wrap:wrap}
+.dji-monitoreo-host__actions button,.dji-monitoreo-host__actions a{font:400 12px Arial,sans-serif;line-height:20px;padding:7px 13px;border-radius:8px;text-decoration:none;cursor:pointer;border:1px solid #9fc4d5;background:#fff;color:#075985}
+.dji-monitoreo-host__actions a{background:#08628c;border-color:#08628c;color:#fff}
+.dji-monitoreo-host iframe{display:block;width:100%;height:min(78vh,920px);min-height:520px;border:0;background:#fff}
+@media(max-width:680px){.dji-monitoreo-host__toolbar{align-items:stretch;flex-direction:column}.dji-monitoreo-host__actions>*{flex:1;text-align:center}.dji-monitoreo-host iframe{height:75vh;min-height:460px}}
+
+/* V12 - acciones y titulos premium, exclusivamente en la vista Monitoreo. */
+.dji-monitoreo-host__toolbar {
+  background: linear-gradient(180deg,#fafeff 0%,#eaf4fa 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+}
+.dji-monitoreo-host__toolbar strong {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .1px;
+  color: #07517d;
+}
+.dji-monitoreo-host__eyebrow { font-weight: 700; letter-spacing: 1.25px; }
+.dji-monitoreo-host__actions button,
+.dji-monitoreo-host__actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 35px;
+  font: 700 12px/1.1 Arial, sans-serif;
+  border-radius: 9px;
+  padding: 9px 15px;
+  transition: box-shadow .18s ease, border-color .18s ease, background-color .18s ease;
+  box-shadow: 0 2px 5px rgba(15,73,105,.12), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.dji-monitoreo-host__actions button {
+  color: #07517d;
+  background: linear-gradient(180deg,#ffffff,#eff8fc);
+  border-color: #a3c4d8;
+}
+.dji-monitoreo-host__actions a {
+  color: #fff;
+  background: linear-gradient(180deg,#147aab,#075a87);
+  border-color: #09618b;
+}
+.dji-monitoreo-host__actions button:hover,
+.dji-monitoreo-host__actions a:hover {
+  box-shadow: 0 3px 10px rgba(7,73,115,.2), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.dji-monitoreo-host__actions :is(button,a):focus-visible {
+  outline: 2px solid #1685c0;
+  outline-offset: 2px;
+}

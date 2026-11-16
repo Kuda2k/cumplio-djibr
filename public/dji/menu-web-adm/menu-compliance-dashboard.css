@@ -1,0 +1,4157 @@
+/*
+|--------------------------------------------------------------------------
+| Menú 2 - Compliance | Administración visual
+| Ruta destino: public/compliance/menu-web-adm/menu-compliance-dashboard.css
+|--------------------------------------------------------------------------
+| Estilos aislados para MENU_COMPLIANCE_WEB_V1.
+*/
+
+.compliance-admin-wrap {
+    --cmp-bg: #061b2a;
+    --cmp-panel: #eef3f6;
+    --cmp-panel-soft: #f8fbfd;
+    --cmp-ink: #07314f;
+    --cmp-muted: #45677d;
+    --cmp-line: rgba(7, 49, 79, .18);
+    --cmp-cyan: #22d3ee;
+    --cmp-blue: #0b5f8a;
+    --cmp-blue-2: #0ea5e9;
+    --cmp-navy: #063956;
+    --cmp-shadow: 0 22px 48px rgba(0, 0, 0, .34);
+    width: min(1510px, calc(100vw - 48px));
+    margin: 34px auto 44px;
+    color: #eaf9ff;
+}
+
+.compliance-admin-wrap * { box-sizing: border-box; }
+
+.compliance-admin-hero {
+    min-height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 20px 28px;
+    border: 1px solid rgba(56, 189, 248, .25);
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(13, 87, 124, .96), rgba(8, 61, 93, .94));
+    box-shadow: var(--cmp-shadow), inset 0 1px 0 rgba(255,255,255,.13);
+}
+
+.compliance-admin-kicker {
+    margin: 0 0 8px;
+    color: #d7fbff;
+    font-size: 15px;
+    line-height: 1;
+    letter-spacing: .34em;
+    font-weight: 950;
+    text-transform: uppercase;
+}
+
+.compliance-admin-hero h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(25px, 2.15vw, 36px);
+    line-height: 1.08;
+    font-weight: 950;
+    letter-spacing: -.045em;
+    text-shadow: 0 4px 0 rgba(0,0,0,.22);
+}
+
+.compliance-admin-hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.compliance-admin-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 16px;
+    border-radius: 999px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 900;
+    white-space: nowrap;
+    text-decoration: none;
+    border: 1px solid rgba(125, 211, 252, .48);
+    box-shadow: 0 10px 24px rgba(2,132,199,.20), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -10px 18px rgba(3,49,77,.35);
+}
+
+.compliance-admin-pill--blue { background: linear-gradient(180deg, #38bdf8 0%, #0b6fa4 58%, #074464 100%); }
+.compliance-admin-pill--cyan { background: linear-gradient(180deg, #67e8f9 0%, #0ea5e9 58%, #075985 100%); }
+
+.compliance-admin-shell {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+    align-items: start;
+}
+
+.compliance-admin-sidebar {
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid rgba(56,189,248,.25);
+    background: #071d2d;
+    box-shadow: 0 18px 44px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.compliance-admin-sidebar-head {
+    min-height: 70px;
+    padding: 18px 18px 14px;
+    background: linear-gradient(180deg, #0d5a82 0%, #0d94ca 50%, #063752 100%);
+    color: #ffffff;
+    border-bottom: 1px solid rgba(14,165,233,.30);
+    box-shadow: inset 0 -18px 22px rgba(3,35,55,.35);
+}
+
+.compliance-admin-sidebar-head strong { display: block; font-size: 17px; font-weight: 950; letter-spacing: -.02em; }
+.compliance-admin-sidebar-head span { display: block; margin-top: 6px; color: #d7f7ff; font-size: 11px; font-weight: 750; }
+
+.compliance-admin-nav { display: grid; gap: 10px; padding: 16px; }
+
+.compliance-admin-nav button {
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 14px;
+    border: 1px solid rgba(125,211,252,.18);
+    border-radius: 12px;
+    background: rgba(255,255,255,.055);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.compliance-admin-nav button:hover,
+.compliance-admin-nav button.is-active {
+    transform: translateY(-1px);
+    border-color: rgba(34,211,238,.62);
+    background: rgba(14,116,144,.30);
+    box-shadow: 0 10px 20px rgba(8,145,178,.13);
+}
+
+.compliance-admin-panel {
+    overflow: hidden;
+    border-radius: 20px 20px 0 0;
+    border: 1px solid rgba(125,211,252,.55);
+    background: #e7eef2;
+    color: var(--cmp-ink);
+    box-shadow: 0 24px 52px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.65);
+}
+
+.compliance-panel-header {
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 18px;
+    background: linear-gradient(180deg, #0b5f8a 0%, #05a8df 46%, #063956 100%);
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 -18px 24px rgba(3,38,62,.42);
+}
+
+.compliance-panel-header h2 { margin: 0; font-size: 22px; line-height: 1.1; font-weight: 950; letter-spacing: -.035em; }
+.compliance-panel-header p { margin: 6px 0 0; color: #e8fbff; font-size: 12px; font-weight: 750; }
+
+.compliance-form-row {
+    display: grid;
+    grid-template-columns: minmax(190px, .9fr) minmax(230px, 1.35fr) minmax(260px, 1.7fr) 42px;
+    gap: 12px;
+    padding: 18px 16px 12px;
+    background: #e7eef2;
+}
+
+.compliance-form-row label { min-width: 0; }
+.compliance-form-row span { display: block; margin-bottom: 7px; color: #395d73; font-size: 10px; font-weight: 950; letter-spacing: .18em; text-transform: uppercase; }
+.compliance-form-row input { width: 100%; height: 38px; border-radius: 10px; border: 1px solid rgba(7,49,79,.16); background: #fff; color: #07314f; font-size: 12px; font-weight: 900; padding: 0 12px; outline: none; }
+.compliance-edit-btn { align-self: end; width: 42px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 12px; color: #fff; background: linear-gradient(180deg, #0ea5e9, #075985); box-shadow: 0 10px 20px rgba(2,132,199,.24), inset 0 1px 0 rgba(255,255,255,.22); cursor: pointer; }
+
+.compliance-admin-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    padding: 0 16px 16px;
+    background: #e7eef2;
+}
+
+.compliance-admin-kpis article {
+    min-height: 118px;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    border-radius: 18px;
+    border: 1px solid rgba(7,49,79,.11);
+    background: radial-gradient(circle at 50% 5%, #fff, #f1f7fa 48%, #e6eff4);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.96), 0 12px 24px rgba(3,27,44,.10);
+}
+.compliance-admin-kpis article span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(180deg, #38bdf8, #0b5f8a); box-shadow: 0 12px 22px rgba(2,132,199,.25); font-size: 22px; }
+.compliance-admin-kpis article strong { margin-top: 9px; color: #07314f; font-size: 34px; line-height: .92; font-weight: 950; letter-spacing: -.05em; }
+.compliance-admin-kpis article small { margin-top: 8px; color: #31596f; font-size: 10px; font-weight: 950; letter-spacing: .20em; text-transform: uppercase; }
+
+.compliance-panel-view[hidden] { display: none !important; }
+
+.compliance-pki-stage {
+    display: grid;
+    gap: 16px;
+    padding: 18px 16px 20px;
+    background: #e7eef2;
+}
+
+.compliance-pki-score {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+    min-height: 172px;
+    padding: 18px;
+    border: 1px solid rgba(7,49,79,.12);
+    border-radius: 18px;
+    background: linear-gradient(180deg, #ffffff 0%, #f3f8fb 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 14px 28px rgba(3,27,44,.10);
+}
+
+.compliance-pki-score__ring {
+    width: 140px;
+    height: 140px;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 50% 50%, #ffffff 0 49%, transparent 50%),
+        conic-gradient(#0ea5e9 calc(var(--pki-score) * 1%), #d9e7ee 0);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.92), 0 16px 30px rgba(2,132,199,.18);
+}
+
+.compliance-pki-score__ring strong {
+    color: #07314f;
+    font-size: 42px;
+    line-height: .92;
+    font-weight: 950;
+    letter-spacing: -.05em;
+}
+
+.compliance-pki-score__ring span {
+    margin-top: 7px;
+    color: #0b5f8a;
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .22em;
+}
+
+.compliance-pki-score h3 {
+    margin: 0;
+    color: #07314f;
+    font-size: 25px;
+    line-height: 1.1;
+    font-weight: 950;
+}
+
+.compliance-pki-score p,
+.compliance-pki-panels p {
+    margin: 8px 0 0;
+    color: #45677d;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.compliance-pki-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.compliance-pki-grid article,
+.compliance-pki-panels article {
+    border: 1px solid rgba(7,49,79,.11);
+    border-radius: 16px;
+    background: radial-gradient(circle at 50% 5%, #fff, #f1f7fa 52%, #e6eff4);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.96), 0 12px 24px rgba(3,27,44,.09);
+}
+
+.compliance-pki-grid article {
+    min-height: 116px;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    padding: 14px;
+}
+
+.compliance-pki-grid span {
+    color: #31596f;
+    font-size: 10px;
+    font-weight: 950;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+.compliance-pki-grid strong {
+    margin-top: 8px;
+    color: #07314f;
+    font-size: 34px;
+    line-height: .95;
+    font-weight: 950;
+    letter-spacing: -.045em;
+}
+
+.compliance-pki-grid small {
+    margin-top: 7px;
+    color: #45677d;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.compliance-pki-panels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.compliance-pki-panels article {
+    min-height: 150px;
+    padding: 16px;
+}
+
+.compliance-pki-panels h3 {
+    margin: 0;
+    color: #07314f;
+    font-size: 17px;
+    line-height: 1.15;
+    font-weight: 950;
+}
+
+.compliance-pki-meter {
+    height: 10px;
+    margin-top: 14px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #d8e6ed;
+    box-shadow: inset 0 1px 2px rgba(3,27,44,.12);
+}
+
+.compliance-pki-meter span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #0b5f8a, #22d3ee);
+}
+
+.compliance-model-stage {
+    display: grid;
+    gap: 14px;
+    padding: 18px 16px 22px;
+    background: #e7eef2;
+}
+
+.compliance-model-block {
+    overflow: hidden;
+    border: 1px solid rgba(7,49,79,.12);
+    border-radius: 16px;
+    background: #f8fbfd;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.92), 0 12px 24px rgba(3,27,44,.09);
+}
+
+.compliance-model-block__head {
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 16px;
+    border-bottom: 1px solid rgba(7,49,79,.10);
+    background: linear-gradient(180deg, #ffffff 0%, #eef6fa 100%);
+}
+
+.compliance-model-block__head p {
+    margin: 0 0 5px;
+    color: #0b5f8a;
+    font-size: 10px;
+    font-weight: 950;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+.compliance-model-block__head h3 {
+    margin: 0;
+    color: #07314f;
+    font-size: 18px;
+    line-height: 1.15;
+    font-weight: 950;
+}
+
+.compliance-model-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 16px;
+}
+
+.compliance-model-form-grid label,
+.compliance-model-norm-row label,
+.compliance-model-year,
+.compliance-model-month {
+    min-width: 0;
+}
+
+.compliance-model-form-grid label,
+.compliance-model-norm-row label:not(.compliance-model-switch),
+.compliance-model-year {
+    display: grid;
+    gap: 7px;
+}
+
+.compliance-model-form-grid label.is-wide {
+    grid-column: 1 / -1;
+}
+
+.compliance-model-form-grid span,
+.compliance-model-norm-head span,
+.compliance-model-norm-row span,
+.compliance-model-year span,
+.compliance-model-month em {
+    color: #31596f;
+    font-size: 10px;
+    font-weight: 950;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.compliance-model-form-grid input,
+.compliance-model-form-grid select,
+.compliance-model-norm-row input,
+.compliance-model-norm-row select,
+.compliance-model-year select,
+.compliance-model-month input[type="number"] {
+    width: 100%;
+    height: 40px;
+    border: 1px solid rgba(7,49,79,.15);
+    border-radius: 11px;
+    background: #ffffff;
+    color: #07314f;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 0 11px;
+    outline: 0;
+}
+
+.compliance-model-form-grid input[readonly] {
+    background: #edf5f8;
+    color: #45677d;
+}
+
+.compliance-model-form-grid small {
+    color: #0b5f8a;
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.compliance-model-light-btn {
+    min-height: 34px;
+    border: 1px solid rgba(7,49,79,.14);
+    border-radius: 999px;
+    padding: 0 14px;
+    color: #075985;
+    background: #ffffff;
+    font-size: 12px;
+    font-weight: 950;
+    cursor: pointer;
+}
+
+.compliance-model-norm-table {
+    padding: 16px;
+}
+
+.compliance-model-norm-head,
+.compliance-model-norm-row {
+    display: grid;
+    grid-template-columns: minmax(250px, 1.5fr) 132px 150px 120px minmax(180px, 1fr);
+    gap: 10px;
+    align-items: center;
+}
+
+.compliance-model-norm-head {
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: 12px 12px 0 0;
+    background: #eaf2f6;
+}
+
+.compliance-model-norm-row {
+    padding: 12px 10px;
+    border: 1px solid rgba(7,49,79,.09);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+    background: #ffffff;
+}
+
+.compliance-model-switch {
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    background: #e9f8ef;
+    border: 1px solid rgba(22,163,74,.16);
+}
+
+.compliance-model-switch input {
+    width: 17px;
+    height: 17px;
+    accent-color: #16a34a;
+}
+
+.compliance-model-switch.is-disabled {
+    background: #fff1f2;
+    border-color: rgba(225,29,72,.16);
+}
+
+.compliance-model-switch.is-disabled input {
+    accent-color: #e11d48;
+}
+
+.compliance-model-year {
+    grid-template-columns: 42px 110px;
+    align-items: center;
+}
+
+.compliance-model-months {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    padding: 16px;
+}
+
+.compliance-model-month {
+    min-height: 118px;
+    display: grid;
+    gap: 7px;
+    padding: 12px;
+    border: 1px solid rgba(7,49,79,.12);
+    border-radius: 14px;
+    background: #eef4f7;
+    color: #07314f;
+}
+
+.compliance-model-month.is-active {
+    border-color: rgba(14,165,233,.32);
+    background: #ffffff;
+    box-shadow: 0 10px 20px rgba(2,132,199,.10);
+}
+
+.compliance-model-month span {
+    font-size: 16px;
+    font-weight: 950;
+    color: #07314f;
+}
+
+.compliance-model-month input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #0ea5e9;
+}
+
+.compliance-model-month input[type="number"]:disabled {
+    opacity: .52;
+    background: #dfeaf0;
+}
+
+.compliance-builder-grid {
+    display: grid;
+    grid-template-columns: 1.42fr 1.1fr 1.1fr .92fr;
+    gap: 10px;
+    padding: 0 16px 0;
+    background: #e7eef2;
+}
+
+.compliance-builder-card {
+    min-height: 230px;
+    overflow: hidden;
+    border-radius: 10px 10px 0 0;
+    border: 1px solid rgba(7,49,79,.20);
+    background: #f7fafc;
+    box-shadow: 0 10px 18px rgba(3,27,44,.08);
+}
+
+.compliance-builder-title {
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 12px;
+    color: #fff;
+    background: linear-gradient(180deg, #0b5f8a 0%, #05a8df 45%, #063956 100%);
+    box-shadow: inset 0 -10px 18px rgba(3,38,62,.35);
+}
+.compliance-builder-title strong { min-width: 0; color: #fff; font-size: 11px; font-weight: 950; line-height: 1.1; }
+
+.compliance-visible-pill {
+    flex: 0 0 auto;
+    min-height: 23px;
+    border: 1px solid rgba(255,255,255,.42);
+    border-radius: 999px;
+    padding: 0 11px 0 24px;
+    position: relative;
+    background: linear-gradient(180deg, #67e8f9, #0ea5e9 56%, #075985);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 950;
+    text-transform: uppercase;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.30), 0 6px 12px rgba(2,132,199,.20);
+    cursor: pointer;
+}
+.compliance-visible-pill::before { content: '✓'; position: absolute; left: 8px; top: 50%; transform: translateY(-50%); font-size: 11px; line-height: 1; }
+
+.compliance-base-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px 14px 12px;
+}
+
+.compliance-base-table,
+.compliance-base-controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+}
+
+.compliance-base-table div,
+.compliance-control-row {
+    display: grid;
+    grid-template-columns: 142px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    min-height: 24px;
+    color: #07314f;
+    font-size: 12px;
+}
+
+.compliance-base-table span,
+.compliance-control-row span {
+    position: relative;
+    padding-left: 17px;
+    color: #07314f;
+    font-weight: 900;
+    white-space: nowrap;
+}
+.compliance-base-table span::before,
+.compliance-control-row span::before { content: '::'; position: absolute; left: 0; top: 0; color: #0b5f8a; letter-spacing: .08em; }
+
+.compliance-base-table strong,
+.compliance-control-row strong {
+    color: #45677d;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.compliance-base-controls {
+    margin-top: 2px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.50);
+    border: 1px solid rgba(7,49,79,.06);
+}
+
+.compliance-control-row select {
+    width: 108px;
+    height: 30px;
+    border-radius: 999px;
+    border: 1px solid rgba(7,49,79,.14);
+    background: #ffffff;
+    color: #07314f;
+    font-size: 12px;
+    font-weight: 700;
+    padding-left: 16px;
+    outline: none;
+}
+
+.compliance-builder-card--chart,
+.compliance-builder-card--status,
+.compliance-builder-card--image { display: flex; flex-direction: column; }
+
+.compliance-mini-donut {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    background: #f7fafc;
+}
+.compliance-mini-donut__ring {
+    --value: 56;
+    width: 158px;
+    height: 158px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: radial-gradient(circle at center, #fff 0 35%, transparent 36%), conic-gradient(#34d399 0 calc(var(--value) * 1%), #ff8a2a 0 78%, #e4eef3 0);
+    box-shadow: inset 0 0 0 18px #f1f7fa, 0 16px 28px rgba(3,27,44,.16);
+}
+.compliance-mini-donut__ring strong { color: #ff6b1a; font-size: 42px; font-weight: 950; letter-spacing: -.05em; }
+
+.compliance-status-box {
+    margin: 10px;
+    padding: 13px 12px;
+    min-height: 176px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid rgba(7,49,79,.12);
+    color: #07314f;
+}
+.compliance-status-box h3 { margin: 0 0 12px; color: #0b5f8a; font-size: 11px; font-weight: 950; letter-spacing: .20em; text-transform: uppercase; }
+.compliance-status-box > div { min-height: 42px; display: grid; grid-template-columns: 22px 36px 1fr; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 9px; border: 1px solid rgba(7,49,79,.12); background: #f7fafc; }
+.compliance-status-box > div + div { margin-top: 8px; }
+.compliance-status-box strong { color: #07314f; font-size: 26px; font-weight: 950; }
+.compliance-status-box span { color: #07314f; font-size: 12px; font-weight: 950; line-height: 1.1; }
+.compliance-status-box small { display: block; margin-top: 4px; color: #45677d; font-size: 9px; font-weight: 700; }
+.dot { width: 12px; height: 12px; border-radius: 999px; box-shadow: 0 0 0 6px rgba(7,49,79,.06); }
+.dot--red { background: #fb7185; }
+.dot--yellow { background: #facc15; }
+.dot--green { background: #34d399; }
+
+.compliance-builder-card--image { align-items: center; }
+.compliance-image-placeholder { width: 88px; height: 120px; margin-top: 36px; display: grid; place-items: center; border-radius: 14px; background: #e8eef2; color: #07314f; font-size: 18px; font-weight: 950; }
+.compliance-image-actions { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+.compliance-image-actions button { min-height: 31px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(7,49,79,.12); background: #fff; color: #0b5f8a; font-size: 11px; font-weight: 950; box-shadow: 0 8px 18px rgba(3,27,44,.08); cursor: pointer; }
+
+.compliance-modules-stage {
+    margin: 0 16px 0;
+    padding: 18px 8px 14px;
+    border-top: 14px solid #063956;
+    background: #e7eef2;
+}
+.compliance-modules-grid { display: grid; grid-template-columns: repeat(8, minmax(118px, 1fr)); gap: 12px; }
+
+.compliance-module-card {
+    --module-top: #0ea5e9;
+    --module-mid: #2563eb;
+    --module-bottom: #1e3a8a;
+    min-height: 210px;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid rgba(3,27,44,.28);
+    background: linear-gradient(180deg, var(--module-top) 0%, var(--module-mid) 55%, var(--module-bottom) 100%);
+    color: #fff;
+    box-shadow: 0 12px 22px rgba(3,27,44,.22), inset 0 1px 0 rgba(255,255,255,.24);
+}
+.compliance-module-statusbar { min-height: 25px; display: grid; place-items: center; font-size: 10px; font-weight: 950; color: #fff; background: rgba(0,0,0,.14); }
+.compliance-module-statusbar.status-concluido { background: linear-gradient(180deg, #10b981, #047857); }
+.compliance-module-statusbar.status-en_proceso { background: linear-gradient(180deg, #facc15, #f59e0b); }
+.compliance-module-statusbar.status-pendiente { background: linear-gradient(180deg, #fb7185, #dc2626); }
+.compliance-module-meta-top { min-height: 38px; padding: 8px 10px 5px; display: grid; grid-template-columns: 1fr 20px; align-items: center; color: #eaf9ff; font-size: 10px; font-weight: 800; background: rgba(3,27,44,.52); }
+.compliance-module-meta-top i { width: 16px; height: 16px; border-radius: 6px; background: #14b8a6; box-shadow: 0 0 14px rgba(20,184,166,.6); }
+.compliance-module-progress { height: 12px; margin: 0 8px; border-radius: 999px; overflow: hidden; background: rgba(3,27,44,.52); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10); }
+.compliance-module-progress span { display: block; height: 100%; min-width: 14px; border-radius: inherit; text-align: center; color: #fff; font-size: 8px; font-weight: 950; line-height: 12px; background: linear-gradient(90deg, rgba(255,255,255,.72), rgba(255,255,255,.28)); }
+.compliance-module-body { min-height: 86px; padding: 14px 10px 10px; text-align: center; display: grid; align-content: center; gap: 8px; }
+.compliance-module-icon { font-size: 18px; }
+.compliance-module-card h3 { margin: 0; color: #fff; font-size: 11px; line-height: 1.13; font-weight: 900; }
+.compliance-module-action-row { display: grid; grid-template-columns: 32px 1fr 22px; align-items: center; min-height: 28px; padding: 0 8px; background: rgba(255,255,255,.10); color: #fff; font-size: 10px; font-weight: 900; }
+.compliance-module-action-row a { color: #fff; text-align: center; text-decoration: none; }
+.compliance-module-card footer { min-height: 25px; display: grid; place-items: center; color: #fff; font-size: 9px; font-weight: 800; background: rgba(0,0,0,.22); }
+.theme-rojo { --module-top: #ef4444; --module-mid: #dc2626; --module-bottom: #b91c1c; }
+.theme-fucsia { --module-top: #db2777; --module-mid: #c026d3; --module-bottom: #9d174d; }
+.theme-morado { --module-top: #8b5cf6; --module-mid: #7c3aed; --module-bottom: #581c87; }
+.theme-indigo { --module-top: #3b82f6; --module-mid: #2563eb; --module-bottom: #1e3a8a; }
+.theme-azul { --module-top: #0ea5e9; --module-mid: #2563eb; --module-bottom: #075985; }
+.theme-verde_azul { --module-top: #14b8a6; --module-mid: #0f766e; --module-bottom: #115e59; }
+.theme-verde { --module-top: #10b981; --module-mid: #16a34a; --module-bottom: #166534; }
+.theme-naranja { --module-top: #fb923c; --module-mid: #f97316; --module-bottom: #9a3412; }
+.theme-gris_azul { --module-top: #64748b; --module-mid: #334155; --module-bottom: #1e293b; }
+
+@media (max-width: 1400px) {
+    .compliance-builder-grid { grid-template-columns: 1fr 1fr; }
+    .compliance-modules-grid { grid-template-columns: repeat(5, minmax(130px, 1fr)); }
+}
+@media (max-width: 980px) {
+    .compliance-admin-shell { grid-template-columns: 1fr; }
+    .compliance-form-row, .compliance-admin-kpis, .compliance-builder-grid, .compliance-pki-score, .compliance-pki-grid, .compliance-pki-panels, .compliance-model-form-grid, .compliance-model-norm-head, .compliance-model-norm-row, .compliance-model-months { grid-template-columns: 1fr; }
+    .compliance-modules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Ajustes de alineación Menú 2 - Compliance | v1.0.4
+|--------------------------------------------------------------------------
+*/
+.compliance-admin-nav {
+    gap: 9px;
+}
+
+.compliance-admin-nav button span {
+    min-width: 30px;
+    height: 20px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1px solid rgba(125, 211, 252, .28);
+    background: rgba(14, 165, 233, .12);
+    color: #d7fbff;
+    font-size: 10px;
+    font-weight: 950;
+    line-height: 1;
+}
+
+.compliance-builder-grid {
+    gap: 8px;
+    align-items: stretch;
+}
+
+.compliance-builder-card {
+    min-height: 218px;
+    background: #f7fafc;
+}
+
+.compliance-builder-title {
+    min-height: 32px;
+    padding: 0 10px;
+    background:
+        linear-gradient(180deg, rgba(103,232,249,.95) 0%, rgba(2,132,199,.96) 38%, rgba(8,69,103,.98) 100%);
+    border-bottom: 1px solid rgba(7,49,79,.18);
+}
+
+.compliance-builder-title strong {
+    font-size: 10.5px;
+    letter-spacing: -.01em;
+}
+
+.compliance-visible-pill {
+    min-height: 22px;
+    padding: 0 10px 0 25px;
+    border-color: rgba(255,255,255,.58);
+    background: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 46%, #075985 100%);
+    font-size: 8.5px;
+    letter-spacing: .035em;
+}
+
+.compliance-visible-pill::before {
+    width: 15px;
+    height: 15px;
+    display: grid;
+    place-items: center;
+    left: 6px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.22);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+}
+
+.compliance-base-content {
+    padding: 9px 12px 10px;
+}
+
+.compliance-base-table {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+}
+
+.compliance-base-table div,
+.compliance-control-row {
+    grid-template-columns: 144px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 22px;
+    font-size: 11.5px;
+}
+
+.compliance-base-table span,
+.compliance-control-row span {
+    padding-left: 16px;
+    font-weight: 900;
+    line-height: 1.15;
+}
+
+.compliance-base-table strong,
+.compliance-control-row strong {
+    color: #31596f;
+    font-size: 11.5px;
+    font-weight: 650;
+    line-height: 1.18;
+}
+
+.compliance-base-table .compliance-control-row {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.compliance-base-controls {
+    margin-top: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.compliance-control-row select {
+    width: 106px;
+    height: 27px;
+    padding-left: 14px;
+    color: #07314f;
+    font-size: 11.5px;
+    font-weight: 650;
+}
+
+.compliance-mini-donut {
+    padding: 6px;
+    background: #f7fafc;
+}
+
+.compliance-mini-donut__ring {
+    width: 182px;
+    height: 182px;
+    background:
+        radial-gradient(circle at center, #ffffff 0 34%, transparent 35%),
+        conic-gradient(#34d399 0 56%, #ff8a2a 56% 78%, #e7eef2 78% 100%);
+    box-shadow:
+        inset 0 0 0 18px #f0f6f9,
+        0 18px 32px rgba(3,27,44,.16);
+}
+
+.compliance-mini-donut__ring strong {
+    font-size: 48px;
+}
+
+.compliance-status-box {
+    margin: 9px 10px 0;
+    padding: 0;
+    min-height: auto;
+    border: 0;
+    background: transparent;
+}
+
+.compliance-status-box h3 {
+    margin: 0 0 10px;
+    color: #0b5f8a;
+}
+
+.compliance-status-box > div {
+    min-height: 45px;
+    grid-template-columns: 22px 34px 1fr;
+    padding: 7px 9px;
+    border: 1px solid rgba(7,49,79,.13);
+    background: #ffffff;
+    box-shadow: 0 6px 12px rgba(3,27,44,.05);
+}
+
+.compliance-status-box > div + div {
+    margin-top: 7px;
+}
+
+.compliance-status-box strong {
+    font-size: 25px;
+}
+
+.compliance-status-box span {
+    font-size: 11.5px;
+}
+
+.compliance-status-box small {
+    font-size: 8.5px;
+}
+
+.compliance-modules-stage {
+    border-top: 0 !important;
+    margin-top: 0;
+    padding-top: 14px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Corrección UX Menú 2 - Compliance | v1.0.5
+|--------------------------------------------------------------------------
+| Ajustes solicitados:
+| 1. Menú lateral funcional sin segunda columna de íconos.
+| 2. Se elimina fila PKI/KPI superior del cuerpo central desde Blade.
+| 3. Botón editar con estado visual tipo Menú 1.
+| 4. Se compacta el bloque central después de quitar KPI.
+*/
+.compliance-admin-nav button {
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+}
+
+.compliance-admin-nav button::after {
+    content: '';
+    margin-left: auto;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(125, 211, 252, .24);
+    background: rgba(14, 165, 233, .08);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.compliance-admin-nav button.is-active::after {
+    border-color: rgba(34, 211, 238, .70);
+    background: radial-gradient(circle at center, rgba(34,211,238,.95) 0 32%, rgba(14,116,144,.22) 36% 100%);
+}
+
+.compliance-admin-nav button span {
+    display: none !important;
+}
+
+.compliance-form-row {
+    padding-bottom: 14px !important;
+}
+
+.compliance-builder-grid {
+    padding-top: 0 !important;
+}
+
+.compliance-edit-btn {
+    transition: transform .16s ease, filter .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+.compliance-edit-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+}
+
+.compliance-edit-btn.is-editing {
+    background: linear-gradient(180deg, #22c55e, #15803d) !important;
+    box-shadow: 0 10px 20px rgba(34,197,94,.25), inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+
+.compliance-form-row input[data-compliance-editable] {
+    transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.compliance-form-row input[data-compliance-editable]:not([readonly]) {
+    background: #ffffff !important;
+    border-color: rgba(14, 165, 233, .55) !important;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, .10) !important;
+}
+
+.compliance-form-row input[data-compliance-editable].is-dirty {
+    border-color: rgba(245, 158, 11, .72) !important;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, .10) !important;
+}
+
+.compliance-master-anchor {
+    display: none;
+}
+
+@media (max-width: 980px) {
+    .compliance-admin-nav button::after {
+        display: none;
+    }
+}
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Ajuste solicitado | v1.0.7
+|--------------------------------------------------------------------------
+| 1. Botón editar abre modal, no edición en línea.
+| 2. Menú lateral sin íconos/píldoras a la derecha.
+| 3. Al seleccionar opciones laterales, no se desplaza la maqueta.
+*/
+.compliance-admin-nav {
+    display: grid !important;
+    gap: 10px !important;
+    padding: 16px !important;
+}
+
+.compliance-admin-nav button,
+.compliance-admin-nav button:hover,
+.compliance-admin-nav button.is-active {
+    width: 100% !important;
+    min-height: 42px !important;
+    height: 42px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    padding: 0 16px !important;
+    transform: none !important;
+    line-height: 1 !important;
+}
+
+.compliance-admin-nav button::after,
+.compliance-admin-nav button.is-active::after,
+.compliance-admin-nav button:hover::after {
+    content: none !important;
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.compliance-edit-btn {
+    width: 44px !important;
+    height: 40px !important;
+    border-radius: 14px !important;
+}
+
+.compliance-edit-btn.is-editing {
+    background: linear-gradient(180deg, #06b6d4, #0369a1) !important;
+}
+
+.compliance-modal-lock {
+    overflow: hidden !important;
+}
+
+.compliance-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.compliance-modal.is-open {
+    display: flex;
+}
+
+.compliance-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 10, 18, .74);
+    backdrop-filter: blur(10px);
+}
+
+.compliance-modal-panel {
+    position: relative;
+    width: min(980px, calc(100vw - 48px));
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+    border: 1px solid rgba(125, 211, 252, .26);
+    border-radius: 28px;
+    background: #edf2f5;
+    color: #06314c;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, .45);
+}
+
+.compliance-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 18px;
+    color: #ffffff;
+    background:
+        linear-gradient(90deg, rgba(14, 165, 233, .24), rgba(14, 165, 233, .02)),
+        linear-gradient(180deg, #02172b 0%, #06365d 24%, #137fb7 54%, #06446b 78%, #02172b 100%);
+}
+
+.compliance-modal-head p {
+    margin: 0 0 4px;
+    color: #7dd3fc;
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.compliance-modal-head h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 950;
+    letter-spacing: -.02em;
+}
+
+.compliance-modal-close {
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 999px;
+    padding: 8px 14px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, .10);
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.compliance-modal-body {
+    padding: 18px;
+}
+
+.compliance-modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.compliance-modal-grid label {
+    display: grid;
+    gap: 7px;
+}
+
+.compliance-modal-grid label.is-wide {
+    grid-column: 1 / -1;
+}
+
+.compliance-modal-grid span {
+    color: #0b4a68;
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .10em;
+    text-transform: uppercase;
+}
+
+.compliance-modal-grid input {
+    width: 100%;
+    height: 42px;
+    border: 1px solid rgba(12, 74, 110, .18);
+    border-radius: 12px;
+    background: #ffffff;
+    color: #062f48;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 850;
+    outline: none;
+}
+
+.compliance-modal-grid input:focus {
+    border-color: rgba(14, 165, 233, .64);
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, .12);
+}
+
+.compliance-modal-note {
+    margin-top: 14px;
+    border: 1px dashed rgba(14, 116, 144, .28);
+    border-radius: 16px;
+    background: rgba(224, 242, 254, .55);
+    color: #0f4d68;
+    padding: 12px 14px;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.45;
+}
+
+.compliance-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 18px 18px;
+}
+
+.compliance-btn {
+    min-width: 120px;
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 950;
+    cursor: pointer;
+}
+
+.compliance-btn.is-cancel {
+    background: #ffffff;
+    color: #075985;
+    box-shadow: inset 0 0 0 1px rgba(12, 74, 110, .14);
+}
+
+.compliance-btn.is-primary {
+    color: #ffffff;
+    background: linear-gradient(180deg, #0ea5e9, #075985);
+    box-shadow: 0 10px 22px rgba(2, 132, 199, .22), inset 0 1px 0 rgba(255,255,255,.22);
+}
+
+@media (max-width: 760px) {
+    .compliance-modal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Ajuste controlado de ancho Menú 2 - Compliance | v1.0.8
+|--------------------------------------------------------------------------
+| Objetivo: igualar el ancho estructural del Menú 1 - Web General sin tocar
+| tarjetas Compliance, grillas internas, barras de avance ni colores.
+|
+| Referencia Menú 1:
+| .scp-admin-page  { width:100%; padding:18px 28px 36px; }
+| .scp-admin-shell { max-width:1680px; margin:0 auto; gap:16px; }
+| .scp-admin-main  { grid-template-columns:250px minmax(0,1fr); gap:14px; }
+|--------------------------------------------------------------------------
+*/
+.compliance-admin-wrap {
+    width: min(1680px, calc(100vw - 56px)) !important;
+    max-width: 1680px !important;
+    min-height: calc(100vh - 92px) !important;
+    margin: 18px auto 36px !important;
+    padding: 0 !important;
+    color: #eaf9ff !important;
+}
+
+.compliance-admin-hero {
+    width: 100% !important;
+    margin: 0 0 16px 0 !important;
+    min-height: 96px !important;
+    border-radius: 24px !important;
+}
+
+.compliance-admin-shell {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 250px minmax(0, 1fr) !important;
+    gap: 14px !important;
+    margin: 14px 0 0 0 !important;
+    align-items: start !important;
+}
+
+.compliance-admin-sidebar {
+    width: 250px !important;
+    min-width: 250px !important;
+    max-width: 250px !important;
+}
+
+.compliance-admin-panel {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.compliance-user-web-preview {
+    display: grid;
+    gap: 14px;
+    padding: 16px;
+    background: #e7eef2;
+}
+
+.compliance-user-web-preview .compliance-builder-grid {
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.compliance-user-web-preview .compliance-builder-card {
+    min-height: auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+
+.compliance-user-web-preview .compliance-base-content,
+.compliance-user-web-preview .compliance-mini-donut,
+.compliance-user-web-preview .compliance-status-box,
+.compliance-user-web-preview .compliance-image-placeholder {
+    border-radius: 14px !important;
+    border: 1px solid rgba(7,49,79,.12) !important;
+    background: #f7fafc !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.74), 0 12px 24px rgba(3,27,44,.07) !important;
+}
+
+.compliance-user-web-preview .compliance-base-content {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.compliance-user-web-preview .compliance-mini-donut {
+    min-height: 224px !important;
+    overflow: visible !important;
+}
+
+.compliance-user-web-preview .compliance-status-box {
+    min-height: 224px !important;
+}
+
+.compliance-user-web-preview .compliance-builder-card--image {
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.compliance-user-web-preview .compliance-builder-card--image .compliance-image-placeholder {
+    width: 150px !important;
+    height: 150px !important;
+    margin: 0 auto !important;
+    border: 0 !important;
+    background-color: transparent !important;
+    background-position: center !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    box-shadow: none !important;
+}
+
+.compliance-user-web-preview .compliance-builder-card--image .compliance-image-placeholder.has-image {
+    color: transparent !important;
+    background-color: transparent !important;
+}
+
+.compliance-user-web-preview .compliance-builder-card--image .compliance-image-placeholder.has-image::before,
+.compliance-user-web-preview .compliance-builder-card--image .compliance-image-placeholder.has-image::after {
+    content: none !important;
+    display: none !important;
+}
+
+.compliance-user-web-preview .compliance-image-actions {
+    display: none !important;
+}
+
+.compliance-user-web-preview .compliance-master-anchor {
+    margin: 0;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.compliance-user-web-preview__empty {
+    min-height: 180px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    color: #31596f;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 850;
+}
+
+/* Mantener comportamiento lateral sin iconos ni desplazamiento. */
+.compliance-admin-nav button,
+.compliance-admin-nav button:hover,
+.compliance-admin-nav button.is-active {
+    transform: none !important;
+}
+
+.compliance-admin-nav button::after,
+.compliance-admin-nav button.is-active::after,
+.compliance-admin-nav button:hover::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Responsive equivalente: debajo de este ancho se prioriza estabilidad. */
+@media (max-width: 1360px) {
+    .compliance-admin-wrap {
+        width: min(1240px, calc(100vw - 40px)) !important;
+    }
+
+    .compliance-admin-shell {
+        grid-template-columns: 230px minmax(0, 1fr) !important;
+    }
+
+    .compliance-admin-sidebar {
+        width: 230px !important;
+        min-width: 230px !important;
+        max-width: 230px !important;
+    }
+}
+
+@media (max-width: 980px) {
+    .compliance-admin-wrap {
+        width: calc(100vw - 24px) !important;
+        margin-top: 12px !important;
+    }
+
+    .compliance-admin-shell {
+        grid-template-columns: 1fr !important;
+    }
+
+    .compliance-admin-sidebar {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        position: relative !important;
+        top: 0 !important;
+    }
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Ajuste aprobado superior Compliance | v1.0.9
+|--------------------------------------------------------------------------
+| Alcance controlado:
+| - No modifica backend, BD, rutas ni grilla inferior de módulos.
+| - Mantiene el CSS estable entregado por el usuario.
+| - Corrige solo: Visible/Oculto web, datos base compactos,
+|   gauge técnico semicircular y cumplimiento normativo tipo semáforo.
+|--------------------------------------------------------------------------
+*/
+
+/* 1. Visible web / Oculto web igual regla Menú 1 */
+.compliance-visible-pill {
+    min-width: 102px !important;
+    height: 23px !important;
+    min-height: 23px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    padding: 0 10px 0 25px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, .58) !important;
+    color: #ffffff !important;
+    font-size: 8.5px !important;
+    font-weight: 950 !important;
+    line-height: 1 !important;
+    letter-spacing: .035em !important;
+    text-transform: uppercase !important;
+    background: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 46%, #075985 100%) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.34),
+        inset 0 -8px 14px rgba(3,49,77,.32),
+        0 7px 14px rgba(2,132,199,.24) !important;
+    cursor: pointer !important;
+    transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease, filter .18s ease !important;
+}
+
+.compliance-visible-pill:hover {
+    filter: brightness(1.06) !important;
+}
+
+.compliance-visible-pill::before {
+    content: '✓' !important;
+    position: absolute !important;
+    left: 6px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 15px !important;
+    height: 15px !important;
+    display: grid !important;
+    place-items: center !important;
+    border-radius: 999px !important;
+    background: rgba(255,255,255,.22) !important;
+    color: #ffffff !important;
+    font-size: 11px !important;
+    font-weight: 950 !important;
+    line-height: 1 !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.28) !important;
+}
+
+.compliance-visible-pill[aria-pressed="false"] {
+    border-color: rgba(254, 202, 202, .72) !important;
+    background: linear-gradient(180deg, #fb7185 0%, #dc2626 54%, #7f1d1d 100%) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.25),
+        inset 0 -8px 14px rgba(69,10,10,.35),
+        0 7px 14px rgba(220,38,38,.22) !important;
+}
+
+.compliance-visible-pill[aria-pressed="false"]::before {
+    content: '×' !important;
+    background: rgba(255,255,255,.18) !important;
+}
+
+/* 2. Datos base compactos y tabulados */
+.compliance-base-content {
+    padding: 9px 12px 10px !important;
+}
+
+.compliance-base-table {
+    gap: 4px !important;
+}
+
+.compliance-base-table div,
+.compliance-control-row {
+    grid-template-columns: 140px minmax(0, 1fr) !important;
+    gap: 10px !important;
+    min-height: 20px !important;
+    font-size: 11px !important;
+}
+
+.compliance-base-table span,
+.compliance-control-row span {
+    padding-left: 15px !important;
+    font-size: 11px !important;
+    line-height: 1.12 !important;
+}
+
+.compliance-base-table strong,
+.compliance-control-row strong {
+    font-size: 11px !important;
+    font-weight: 650 !important;
+    line-height: 1.18 !important;
+    color: #31596f !important;
+}
+
+.compliance-control-row select {
+    width: 98px !important;
+    height: 25px !important;
+    min-height: 25px !important;
+    padding: 0 22px 0 12px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(7,49,79,.13) !important;
+    background: #ffffff !important;
+    color: #07314f !important;
+    font-size: 10.5px !important;
+    font-weight: 650 !important;
+    box-shadow: 0 4px 10px rgba(3,27,44,.04) !important;
+}
+
+/* 3. Segmento 2: Gauge técnico semicircular aprobado */
+.compliance-mini-donut {
+    position: relative !important;
+    flex: 1 !important;
+    min-height: 194px !important;
+    display: grid !important;
+    place-items: center !important;
+    padding: 10px 8px 8px !important;
+    background: #f7fafc !important;
+    overflow: hidden !important;
+}
+
+.compliance-mini-donut__ring {
+    --value: 56;
+    --needle-angle: calc(-90deg + (var(--value) * 1.8deg));
+    position: relative !important;
+    width: 198px !important;
+    height: 118px !important;
+    display: grid !important;
+    place-items: end center !important;
+    border-radius: 198px 198px 18px 18px !important;
+    background:
+        radial-gradient(circle at 50% 100%, #f7fafc 0 47px, transparent 48px),
+        conic-gradient(from 270deg at 50% 100%,
+            #dc2626 0deg 36deg,
+            #fb923c 36deg 72deg,
+            #facc15 72deg 108deg,
+            #a3e635 108deg 144deg,
+            #16a34a 144deg 180deg,
+            transparent 180deg 360deg) !important;
+    box-shadow: none !important;
+    isolation: isolate !important;
+}
+
+.compliance-mini-donut__ring::before {
+    content: '' !important;
+    position: absolute !important;
+    left: 17px !important;
+    right: 17px !important;
+    bottom: 0 !important;
+    height: 82px !important;
+    border-radius: 150px 150px 0 0 !important;
+    background:
+        radial-gradient(circle at 50% 100%, #f7fafc 0 45px, transparent 46px),
+        conic-gradient(from 270deg at 50% 100%,
+            #ef4444 0deg 36deg,
+            #ff8a2a 36deg 72deg,
+            #facc15 72deg 108deg,
+            #a3d635 108deg 144deg,
+            #22c55e 144deg 180deg,
+            transparent 180deg 360deg) !important;
+    border: 3px solid rgba(255,255,255,.95) !important;
+    border-bottom: 0 !important;
+    filter: drop-shadow(0 8px 14px rgba(3,27,44,.12)) !important;
+    z-index: 1 !important;
+}
+
+.compliance-mini-donut__ring::after {
+    content: '' !important;
+    position: absolute !important;
+    left: calc(50% - 4px) !important;
+    bottom: 12px !important;
+    width: 8px !important;
+    height: 76px !important;
+    border-radius: 999px 999px 8px 8px !important;
+    background: linear-gradient(180deg, #0f2740 0%, #020617 100%) !important;
+    transform-origin: 50% calc(100% - 4px) !important;
+    transform: rotate(var(--needle-angle)) !important;
+    box-shadow: 0 3px 8px rgba(3,27,44,.25) !important;
+    z-index: 3 !important;
+}
+
+.compliance-mini-donut__ring strong {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: -3px !important;
+    transform: translateX(-50%) !important;
+    min-width: 70px !important;
+    text-align: center !important;
+    color: #07314f !important;
+    font-size: 42px !important;
+    font-weight: 950 !important;
+    line-height: .9 !important;
+    letter-spacing: -.055em !important;
+    text-shadow: 0 4px 10px rgba(3,27,44,.12) !important;
+    z-index: 4 !important;
+}
+
+.compliance-mini-donut::before {
+    content: '0      20      40      60      80      100' !important;
+    position: absolute !important;
+    top: 18px !important;
+    left: 50% !important;
+    width: 212px !important;
+    transform: translateX(-50%) !important;
+    color: #163b58 !important;
+    font-size: 9px !important;
+    font-weight: 850 !important;
+    letter-spacing: .025em !important;
+    white-space: pre !important;
+    opacity: .88 !important;
+    pointer-events: none !important;
+}
+
+.compliance-mini-donut::after {
+    content: 'Efectividad Compliance' !important;
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 9px !important;
+    transform: translateX(-50%) !important;
+    color: #45677d !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+    pointer-events: none !important;
+}
+
+/* 4. Segmento 3: cumplimiento normativo aprobado */
+.compliance-status-box {
+    margin: 8px 9px 9px !important;
+    padding: 0 !important;
+    min-height: auto !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #07314f !important;
+}
+
+.compliance-status-box h3 {
+    min-height: 42px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 78px !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 0 8px !important;
+    padding: 0 12px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(7,49,79,.10) !important;
+    background: #ffffff !important;
+    box-shadow: 0 7px 14px rgba(3,27,44,.055) !important;
+    color: #07314f !important;
+    font-size: 15px !important;
+    font-weight: 950 !important;
+    letter-spacing: .16em !important;
+    text-transform: uppercase !important;
+    text-align: center !important;
+}
+
+.compliance-status-box h3::after {
+    content: attr(data-total) !important;
+    display: grid !important;
+    place-items: center !important;
+    min-height: 34px !important;
+    border-left: 1px solid rgba(7,49,79,.14) !important;
+    color: #07314f !important;
+    font-size: 36px !important;
+    line-height: .9 !important;
+    font-weight: 950 !important;
+    letter-spacing: -.05em !important;
+}
+
+.compliance-status-box > div {
+    position: relative !important;
+    min-height: 43px !important;
+    display: grid !important;
+    grid-template-columns: 46px 32px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 6px 9px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(7,49,79,.11) !important;
+    background: #ffffff !important;
+    box-shadow: 0 7px 14px rgba(3,27,44,.055) !important;
+}
+
+.compliance-status-box > div + div {
+    margin-top: 7px !important;
+}
+
+.compliance-status-box > div .dot,
+.compliance-status-box > div i.dot {
+    width: 33px !important;
+    height: 33px !important;
+    display: block !important;
+    justify-self: center !important;
+    border-radius: 999px !important;
+    border: 0 !important;
+    box-shadow:
+        inset 0 3px 5px rgba(255,255,255,.42),
+        inset 0 -5px 8px rgba(0,0,0,.26),
+        0 0 0 9px #111827,
+        0 8px 14px rgba(0,0,0,.30) !important;
+}
+
+.compliance-status-box > div strong {
+    color: #07314f !important;
+    font-size: 24px !important;
+    font-weight: 950 !important;
+    line-height: 1 !important;
+    letter-spacing: -.04em !important;
+}
+
+.compliance-status-box > div span {
+    color: #07314f !important;
+    font-size: 11px !important;
+    font-weight: 950 !important;
+    line-height: 1.12 !important;
+}
+
+.compliance-status-box > div small {
+    display: block !important;
+    margin-top: 3px !important;
+    color: #45677d !important;
+    font-size: 8.3px !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+}
+
+.compliance-status-box .dot--red {
+    background: radial-gradient(circle at 35% 28%, #fecaca 0 10%, #ef4444 24%, #dc2626 62%, #7f1d1d 100%) !important;
+}
+
+.compliance-status-box .dot--yellow {
+    background: radial-gradient(circle at 35% 28%, #fef9c3 0 10%, #fde047 24%, #eab308 64%, #854d0e 100%) !important;
+}
+
+.compliance-status-box .dot--green {
+    background: radial-gradient(circle at 35% 28%, #bbf7d0 0 10%, #22c55e 24%, #16a34a 64%, #14532d 100%) !important;
+}
+
+.compliance-status-box > div:has(.dot--red) strong,
+.compliance-status-box > div:has(.dot--red) span {
+    color: #dc2626 !important;
+}
+
+.compliance-status-box > div:has(.dot--yellow) strong,
+.compliance-status-box > div:has(.dot--yellow) span {
+    color: #d6a300 !important;
+}
+
+.compliance-status-box > div:has(.dot--green) strong,
+.compliance-status-box > div:has(.dot--green) span {
+    color: #16a34a !important;
+}
+
+
+/* ========================================================================== 
+   AJUSTE CONTROLADO v1.1.2
+   Alcance: solo Segmento 2, Segmento 3 y Segmento 4 (subida de imagen)
+   Base: respetar CSS estable y no mover la grilla inferior ni los anchos.
+   ========================================================================== */
+
+/* Segmento 2 - gráfico aprobado */
+.compliance-builder-card--chart .compliance-mini-donut {
+    min-height: 214px !important;
+    display: grid !important;
+    place-items: center !important;
+    padding: 10px 8px 12px !important;
+    background: #f7fafc !important;
+    overflow: hidden !important;
+}
+
+.compliance-builder-card--chart .compliance-mini-donut__ring {
+    --value: 56;
+    --needle-angle: calc(-90deg + (var(--value) * 1.8deg));
+    position: relative !important;
+    width: 194px !important;
+    height: 116px !important;
+    display: grid !important;
+    place-items: end center !important;
+    border-radius: 194px 194px 20px 20px !important;
+    background:
+        radial-gradient(circle at 50% 100%, #f7fafc 0 47px, transparent 48px),
+        conic-gradient(from 270deg at 50% 100%,
+            #dc2626 0deg 36deg,
+            #fb923c 36deg 72deg,
+            #facc15 72deg 108deg,
+            #a3e635 108deg 144deg,
+            #16a34a 144deg 180deg,
+            transparent 180deg 360deg) !important;
+    box-shadow: none !important;
+    isolation: isolate !important;
+}
+
+.compliance-builder-card--chart .compliance-mini-donut__ring::before {
+    content: '' !important;
+    position: absolute !important;
+    left: 16px !important;
+    right: 16px !important;
+    bottom: 0 !important;
+    height: 80px !important;
+    border-radius: 150px 150px 0 0 !important;
+    background:
+        radial-gradient(circle at 50% 100%, #f7fafc 0 46px, transparent 47px),
+        conic-gradient(from 270deg at 50% 100%,
+            #ef4444 0deg 36deg,
+            #ff8a2a 36deg 72deg,
+            #facc15 72deg 108deg,
+            #a3d635 108deg 144deg,
+            #22c55e 144deg 180deg,
+            transparent 180deg 360deg) !important;
+    border: 3px solid rgba(255,255,255,.98) !important;
+    border-bottom: 0 !important;
+    box-shadow: 0 10px 16px rgba(3,27,44,.10) !important;
+    z-index: 1 !important;
+}
+
+.compliance-builder-card--chart .compliance-mini-donut__ring::after {
+    content: '' !important;
+    position: absolute !important;
+    left: calc(50% - 4px) !important;
+    bottom: 12px !important;
+    width: 8px !important;
+    height: 78px !important;
+    border-radius: 999px 999px 8px 8px !important;
+    background: linear-gradient(180deg, #0f2740 0%, #031320 100%) !important;
+    transform-origin: 50% calc(100% - 4px) !important;
+    transform: rotate(var(--needle-angle)) !important;
+    box-shadow: 0 3px 8px rgba(3,27,44,.22) !important;
+    z-index: 3 !important;
+}
+
+.compliance-builder-card--chart .compliance-mini-donut__ring strong {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: -4px !important;
+    transform: translateX(-50%) !important;
+    min-width: 70px !important;
+    text-align: center !important;
+    color: #07314f !important;
+    font-size: 43px !important;
+    font-weight: 950 !important;
+    line-height: .92 !important;
+    letter-spacing: -.055em !important;
+    z-index: 4 !important;
+}
+
+.compliance-builder-card--chart .compliance-mini-donut::before {
+    content: '0      20      40      60      80      100' !important;
+    position: absolute !important;
+    top: 14px !important;
+    left: 50% !important;
+    width: 214px !important;
+    transform: translateX(-50%) !important;
+    color: #163b58 !important;
+    font-size: 9px !important;
+    font-weight: 850 !important;
+    letter-spacing: .01em !important;
+    white-space: pre !important;
+    opacity: .9 !important;
+    pointer-events: none !important;
+}
+
+.compliance-builder-card--chart .compliance-mini-donut::after {
+    content: 'Efectividad Compliance' !important;
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 8px !important;
+    transform: translateX(-50%) !important;
+    color: #45677d !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+    pointer-events: none !important;
+}
+
+/* Segmento 3 - cumplimiento normativo aprobado */
+.compliance-builder-card--status .compliance-status-box {
+    margin: 8px 10px 10px !important;
+    padding: 0 !important;
+    min-height: auto !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #07314f !important;
+}
+
+.compliance-builder-card--status .compliance-status-box h3 {
+    min-height: 42px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 64px !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 0 8px !important;
+    padding: 0 10px 0 12px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(7,49,79,.10) !important;
+    background: #ffffff !important;
+    box-shadow: 0 7px 14px rgba(3,27,44,.055) !important;
+    color: #0b3b61 !important;
+    font-size: 11px !important;
+    font-weight: 950 !important;
+    letter-spacing: .20em !important;
+    text-transform: uppercase !important;
+    line-height: 1.1 !important;
+    text-align: center !important;
+}
+
+.compliance-builder-card--status .compliance-status-box h3::after {
+    content: attr(data-total) !important;
+    display: grid !important;
+    place-items: center !important;
+    min-height: 34px !important;
+    border-left: 1px solid rgba(7,49,79,.14) !important;
+    color: #07314f !important;
+    font-size: 28px !important;
+    line-height: .9 !important;
+    font-weight: 950 !important;
+    letter-spacing: -.05em !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div {
+    position: relative !important;
+    min-height: 44px !important;
+    display: grid !important;
+    grid-template-columns: 50px 34px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 6px 10px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(7,49,79,.10) !important;
+    background: #ffffff !important;
+    box-shadow: 0 7px 14px rgba(3,27,44,.055) !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div + div {
+    margin-top: 8px !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div .dot,
+.compliance-builder-card--status .compliance-status-box > div i.dot {
+    position: relative !important;
+    width: 38px !important;
+    height: 38px !important;
+    display: block !important;
+    justify-self: center !important;
+    border-radius: 12px !important;
+    background: linear-gradient(180deg, #2b3037, #0f141a) !important;
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.10),
+        inset 0 -1px 1px rgba(0,0,0,.35),
+        0 6px 12px rgba(0,0,0,.18) !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div .dot::after,
+.compliance-builder-card--status .compliance-status-box > div i.dot::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: 6px !important;
+    border-radius: 999px !important;
+    box-shadow:
+        inset 0 4px 6px rgba(255,255,255,.32),
+        inset 0 -7px 9px rgba(0,0,0,.28),
+        0 0 8px rgba(0,0,0,.14) !important;
+}
+
+.compliance-builder-card--status .compliance-status-box .dot--red::after {
+    background: radial-gradient(circle at 35% 28%, #fecaca 0 10%, #ef4444 26%, #dc2626 64%, #7f1d1d 100%) !important;
+}
+
+.compliance-builder-card--status .compliance-status-box .dot--yellow::after {
+    background: radial-gradient(circle at 35% 28%, #fef9c3 0 10%, #fde047 24%, #eab308 64%, #854d0e 100%) !important;
+}
+
+.compliance-builder-card--status .compliance-status-box .dot--green::after {
+    background: radial-gradient(circle at 35% 28%, #bbf7d0 0 10%, #22c55e 24%, #16a34a 64%, #14532d 100%) !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div strong {
+    color: #07314f !important;
+    font-size: 18px !important;
+    font-weight: 950 !important;
+    line-height: 1 !important;
+    letter-spacing: -.03em !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div span {
+    color: #07314f !important;
+    font-size: 11px !important;
+    font-weight: 950 !important;
+    line-height: 1.08 !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div small {
+    display: block !important;
+    margin-top: 3px !important;
+    color: #45677d !important;
+    font-size: 8.1px !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div:has(.dot--red) strong,
+.compliance-builder-card--status .compliance-status-box > div:has(.dot--red) span {
+    color: #dc2626 !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div:has(.dot--yellow) strong,
+.compliance-builder-card--status .compliance-status-box > div:has(.dot--yellow) span {
+    color: #d6a300 !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div:has(.dot--green) strong,
+.compliance-builder-card--status .compliance-status-box > div:has(.dot--green) span {
+    color: #16a34a !important;
+}
+
+/* Segmento 4 - subida de imagen funcional */
+.compliance-builder-card--image .compliance-image-placeholder {
+    position: relative !important;
+    overflow: hidden !important;
+    width: 92px !important;
+    height: 126px !important;
+    margin-top: 30px !important;
+    display: grid !important;
+    place-items: center !important;
+    border-radius: 14px !important;
+    border: 1px solid rgba(7,49,79,.08) !important;
+    background-color: #e8eef2 !important;
+    background-position: center !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    color: #07314f !important;
+    font-size: 18px !important;
+    font-weight: 950 !important;
+}
+
+.compliance-builder-card--image .compliance-image-placeholder.has-image {
+    color: transparent !important;
+}
+
+.compliance-builder-card--image .compliance-image-placeholder.has-image::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: inherit !important;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.35) !important;
+}
+
+.compliance-builder-card--image .compliance-image-actions button {
+    transition: transform .18s ease, box-shadow .18s ease !important;
+}
+
+.compliance-builder-card--image .compliance-image-actions button:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 10px 18px rgba(3,27,44,.12) !important;
+}
+
+
+/* ========================================================================== 
+   AJUSTE CONTROLADO | Menú 2 Compliance | v1.1.4
+   Alcance: Segmento 1, Segmento 2, Segmento 3 y Segmento 4.
+   No modifica rutas, BD, Menú 1 ni tarjetas inferiores.
+   ========================================================================== */
+
+/* Visible / Oculto web: misma regla visual del Menú 1 */
+.compliance-visible-pill {
+    position: relative !important;
+    min-height: 23px !important;
+    padding: 0 10px 0 27px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255,255,255,.55) !important;
+    background: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 46%, #075985 100%) !important;
+    color: #ffffff !important;
+    font-size: 8.5px !important;
+    font-weight: 950 !important;
+    letter-spacing: .035em !important;
+    text-transform: uppercase !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.26), 0 6px 12px rgba(2,132,199,.18) !important;
+}
+
+.compliance-visible-pill::before {
+    content: '✓' !important;
+    position: absolute !important;
+    left: 6px !important;
+    top: 50% !important;
+    width: 16px !important;
+    height: 16px !important;
+    transform: translateY(-50%) !important;
+    display: grid !important;
+    place-items: center !important;
+    border-radius: 999px !important;
+    color: #ffffff !important;
+    background: rgba(255,255,255,.22) !important;
+    font-size: 10px !important;
+    line-height: 1 !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+
+.compliance-visible-pill.is-off,
+.compliance-visible-pill[aria-pressed="false"] {
+    background: linear-gradient(180deg, #fb7185 0%, #dc2626 58%, #991b1b 100%) !important;
+    border-color: rgba(255,255,255,.45) !important;
+}
+
+.compliance-visible-pill.is-off::before,
+.compliance-visible-pill[aria-pressed="false"]::before {
+    content: '' !important;
+    background: rgba(255,255,255,.28) !important;
+}
+
+/* Segmento 1: :: etiqueta : valor, sin negrita */
+.compliance-base-content {
+    padding: 8px 11px 9px !important;
+}
+
+.compliance-base-table {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 4px !important;
+}
+
+.compliance-base-table > div,
+.compliance-base-row,
+.compliance-control-row {
+    display: grid !important;
+    grid-template-columns: 144px 12px minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 4px !important;
+    min-height: 19px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.compliance-base-table span,
+.compliance-base-label,
+.compliance-base-separator,
+.compliance-base-value,
+.compliance-base-table strong,
+.compliance-control-row strong,
+.compliance-control-row select {
+    color: #31596f !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    line-height: 1.18 !important;
+}
+
+.compliance-base-label,
+.compliance-base-table > div > span:first-child,
+.compliance-control-row > span:first-child {
+    position: relative !important;
+    padding-left: 16px !important;
+    color: #07314f !important;
+    font-weight: 650 !important;
+    white-space: nowrap !important;
+}
+
+.compliance-base-label::before,
+.compliance-base-table > div > span:first-child::before,
+.compliance-control-row > span:first-child::before {
+    content: '::' !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    color: #0b5f8a !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: .04em !important;
+}
+
+.compliance-base-table > div > span:first-child::after,
+.compliance-control-row > span:first-child::after {
+    content: ':' !important;
+    position: absolute !important;
+    right: -12px !important;
+    top: 0 !important;
+    color: #45677d !important;
+    font-weight: 500 !important;
+}
+
+.compliance-base-separator {
+    display: grid !important;
+    place-items: start center !important;
+    color: #45677d !important;
+}
+
+.compliance-base-value {
+    color: #31596f !important;
+    font-weight: 500 !important;
+}
+
+.compliance-base-table strong,
+.compliance-control-row strong {
+    font-weight: 500 !important;
+}
+
+.compliance-control-row select {
+    width: 94px !important;
+    height: 25px !important;
+    padding: 0 24px 0 12px !important;
+    border: 1px solid rgba(7,49,79,.14) !important;
+    border-radius: 999px !important;
+    background: #ffffff !important;
+    outline: none !important;
+    box-shadow: 0 2px 4px rgba(3,27,44,.05) !important;
+}
+
+/* Segmento 2: gauge semicircular aprobado */
+.compliance-builder-card--chart .compliance-mini-donut {
+    position: relative !important;
+    min-height: 212px !important;
+    padding: 8px 8px 22px !important;
+    display: grid !important;
+    place-items: center !important;
+    background: #f7fafc !important;
+    overflow: hidden !important;
+}
+
+.compliance-builder-card--chart .compliance-mini-donut::after {
+    content: 'Efectividad Compliance' !important;
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 8px !important;
+    transform: translateX(-50%) !important;
+    color: #45677d !important;
+    font-size: 10px !important;
+    font-weight: 650 !important;
+    white-space: nowrap !important;
+}
+
+.compliance-builder-card--chart .compliance-mini-donut__ring {
+    --value: 56;
+    --needle-angle: calc(-90deg + (var(--value) * 1.8deg));
+    position: relative !important;
+    width: 256px !important;
+    height: 154px !important;
+    margin-top: 4px !important;
+    display: block !important;
+    overflow: visible !important;
+    border-radius: 256px 256px 18px 18px !important;
+    background:
+        radial-gradient(circle at 50% 100%, #ffffff 0 69px, transparent 70px),
+        conic-gradient(from 270deg at 50% 100%,
+            #dc2626 0deg 36deg,
+            #fb923c 36deg 72deg,
+            #facc15 72deg 108deg,
+            #a3e635 108deg 144deg,
+            #22c55e 144deg 180deg,
+            transparent 180deg 360deg) !important;
+    box-shadow: none !important;
+    isolation: isolate !important;
+}
+
+.compliance-builder-card--chart .compliance-mini-donut__ring::before {
+    content: '' !important;
+    position: absolute !important;
+    left: 24px !important;
+    right: 24px !important;
+    bottom: 0 !important;
+    height: 96px !important;
+    border-radius: 210px 210px 0 0 !important;
+    background:
+        radial-gradient(circle at 50% 100%, #ffffff 0 62px, transparent 63px),
+        repeating-conic-gradient(from 270deg at 50% 100%, rgba(7,49,79,.45) 0deg 1deg, transparent 1deg 9deg) !important;
+    opacity: .9 !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+}
+
+.compliance-builder-card--chart .compliance-mini-donut__ring::after {
+    content: '' !important;
+    position: absolute !important;
+    left: calc(50% - 4px) !important;
+    bottom: 8px !important;
+    width: 8px !important;
+    height: 104px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(180deg, #173763 0%, #071c3c 100%) !important;
+    transform-origin: 50% calc(100% - 7px) !important;
+    transform: rotate(var(--needle-angle)) !important;
+    box-shadow: 0 4px 9px rgba(3,27,44,.20) !important;
+    z-index: 4 !important;
+    pointer-events: none !important;
+}
+
+.compliance-gauge-tick {
+    position: absolute !important;
+    z-index: 5 !important;
+    color: #1b3958 !important;
+    font-size: 10px !important;
+    font-weight: 750 !important;
+    line-height: 1 !important;
+    pointer-events: none !important;
+}
+
+.compliance-gauge-tick--0 { left: 5px; bottom: 10px; }
+.compliance-gauge-tick--20 { left: 28px; top: 83px; }
+.compliance-gauge-tick--40 { left: 73px; top: 27px; }
+.compliance-gauge-tick--60 { right: 73px; top: 27px; }
+.compliance-gauge-tick--80 { right: 28px; top: 83px; }
+.compliance-gauge-tick--100 { right: 0; bottom: 10px; }
+
+.compliance-builder-card--chart .compliance-mini-donut__ring strong {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: -8px !important;
+    transform: translateX(-50%) !important;
+    min-width: 76px !important;
+    z-index: 6 !important;
+    color: #072f59 !important;
+    font-size: 52px !important;
+    font-weight: 900 !important;
+    line-height: .9 !important;
+    letter-spacing: -.055em !important;
+    text-align: center !important;
+}
+
+/* Segmento 3: cumplimiento normativo aprobado */
+.compliance-builder-card--status .compliance-status-box {
+    margin: 8px 8px 8px !important;
+    padding: 0 !important;
+    min-height: auto !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #07314f !important;
+}
+
+.compliance-builder-card--status .compliance-status-box h3 {
+    min-height: 42px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 74px !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 0 8px !important;
+    padding: 0 10px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(7,49,79,.10) !important;
+    background: #ffffff !important;
+    box-shadow: 0 7px 14px rgba(3,27,44,.055) !important;
+    text-align: center !important;
+}
+
+.compliance-status-heading-text {
+    color: #072f59 !important;
+    font-size: 11px !important;
+    font-weight: 900 !important;
+    letter-spacing: .18em !important;
+    line-height: 1.15 !important;
+    text-transform: uppercase !important;
+}
+
+.compliance-status-heading-total {
+    min-height: 34px !important;
+    display: grid !important;
+    place-items: center !important;
+    align-content: center !important;
+    border-left: 1px solid rgba(7,49,79,.15) !important;
+    color: #072f59 !important;
+}
+
+.compliance-status-heading-total small {
+    display: block !important;
+    margin: 0 0 1px !important;
+    color: #45677d !important;
+    font-size: 8px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: .10em !important;
+    text-transform: uppercase !important;
+}
+
+.compliance-status-heading-total strong {
+    color: #072f59 !important;
+    font-size: 28px !important;
+    font-weight: 900 !important;
+    line-height: .9 !important;
+    letter-spacing: -.05em !important;
+}
+
+.compliance-builder-card--status .compliance-status-box h3::after {
+    content: none !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div {
+    position: relative !important;
+    min-height: 43px !important;
+    display: grid !important;
+    grid-template-columns: 44px 27px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 6px 9px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(7,49,79,.10) !important;
+    background: #ffffff !important;
+    box-shadow: 0 7px 14px rgba(3,27,44,.055) !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div + div {
+    margin-top: 7px !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div .dot,
+.compliance-builder-card--status .compliance-status-box > div i.dot {
+    position: relative !important;
+    width: 33px !important;
+    height: 33px !important;
+    display: block !important;
+    justify-self: center !important;
+    border-radius: 10px !important;
+    background: linear-gradient(180deg, #2b3037, #0f141a) !important;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.10), inset 0 -1px 1px rgba(0,0,0,.35), 0 5px 10px rgba(0,0,0,.16) !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div .dot::after,
+.compliance-builder-card--status .compliance-status-box > div i.dot::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: 5px !important;
+    border-radius: 999px !important;
+    box-shadow: inset 0 4px 6px rgba(255,255,255,.32), inset 0 -6px 8px rgba(0,0,0,.26), 0 0 7px rgba(0,0,0,.12) !important;
+}
+
+.compliance-builder-card--status .compliance-status-box .dot--red::after {
+    background: radial-gradient(circle at 35% 28%, #fecaca 0 10%, #ef4444 26%, #dc2626 64%, #7f1d1d 100%) !important;
+}
+
+.compliance-builder-card--status .compliance-status-box .dot--yellow::after {
+    background: radial-gradient(circle at 35% 28%, #fef9c3 0 10%, #fde047 24%, #eab308 64%, #854d0e 100%) !important;
+}
+
+.compliance-builder-card--status .compliance-status-box .dot--green::after {
+    background: radial-gradient(circle at 35% 28%, #bbf7d0 0 10%, #22c55e 24%, #16a34a 64%, #14532d 100%) !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div strong {
+    color: #07314f !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: -.03em !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div span {
+    color: #07314f !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.08 !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div small {
+    display: block !important;
+    margin-top: 2px !important;
+    color: #45677d !important;
+    font-size: 7.7px !important;
+    font-weight: 600 !important;
+    line-height: 1.12 !important;
+}
+
+.compliance-builder-card--status .compliance-status-box > div:has(.dot--red) strong,
+.compliance-builder-card--status .compliance-status-box > div:has(.dot--red) span { color: #dc2626 !important; }
+.compliance-builder-card--status .compliance-status-box > div:has(.dot--yellow) strong,
+.compliance-builder-card--status .compliance-status-box > div:has(.dot--yellow) span { color: #d6a300 !important; }
+.compliance-builder-card--status .compliance-status-box > div:has(.dot--green) strong,
+.compliance-builder-card--status .compliance-status-box > div:has(.dot--green) span { color: #16a34a !important; }
+
+/* Segmento 4: subir imagen funcional */
+.compliance-builder-card--image .compliance-image-placeholder {
+    position: relative !important;
+    overflow: hidden !important;
+    width: 88px !important;
+    height: 118px !important;
+    margin-top: 28px !important;
+    display: grid !important;
+    place-items: center !important;
+    border-radius: 14px !important;
+    border: 1px solid rgba(7,49,79,.08) !important;
+    background-color: #e8eef2 !important;
+    background-position: center !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    color: #07314f !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+}
+
+.compliance-builder-card--image .compliance-image-placeholder.has-image {
+    color: transparent !important;
+}
+
+.compliance-builder-card--image .compliance-image-placeholder.has-image::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: inherit !important;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.35) !important;
+}
+
+.compliance-builder-card--image .compliance-image-actions {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    margin-top: 15px !important;
+}
+
+.compliance-builder-card--image .compliance-image-actions button {
+    min-height: 29px !important;
+    padding: 0 13px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(7,49,79,.12) !important;
+    background: #ffffff !important;
+    color: #0b5f8a !important;
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 8px 18px rgba(3,27,44,.08) !important;
+    cursor: pointer !important;
+}
+
+.compliance-builder-card--image .compliance-image-actions button:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 10px 18px rgba(3,27,44,.12) !important;
+}
+
+/*
+|--------------------------------------------------------------------------
+| AJUSTE CONTROLADO SOLO SEGMENTO 1 - Datos base | v1.1.5
+|--------------------------------------------------------------------------
+| Objetivo:
+| - Mantener el CSS completo original.
+| - Corregir únicamente el formato del Segmento 1.
+| - Resultado visual: :: Entidad : Nombre entidad
+| - Elimina :: duplicados en columnas de separador/valor.
+| - Reduce la tabulación hacia la derecha.
+| - Quita negrita en valores.
+|--------------------------------------------------------------------------
+*/
+.compliance-builder-card--base .compliance-base-content {
+    padding: 8px 10px 9px !important;
+}
+
+.compliance-builder-card--base .compliance-base-table {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 4px !important;
+}
+
+.compliance-builder-card--base .compliance-base-table > div,
+.compliance-builder-card--base .compliance-base-row,
+.compliance-builder-card--base .compliance-control-row {
+    display: grid !important;
+    grid-template-columns: 126px 10px minmax(0, 1fr) !important;
+    align-items: start !important;
+    column-gap: 3px !important;
+    row-gap: 0 !important;
+    min-height: 20px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #31596f !important;
+    font-size: 11px !important;
+    line-height: 1.18 !important;
+}
+
+.compliance-builder-card--base .compliance-base-table > div > span,
+.compliance-builder-card--base .compliance-base-table > div > strong,
+.compliance-builder-card--base .compliance-base-table > div > select,
+.compliance-builder-card--base .compliance-base-label,
+.compliance-builder-card--base .compliance-base-separator,
+.compliance-builder-card--base .compliance-base-value,
+.compliance-builder-card--base .compliance-control-row > span,
+.compliance-builder-card--base .compliance-control-row > strong,
+.compliance-builder-card--base .compliance-control-row > select {
+    margin: 0 !important;
+    color: #31596f !important;
+    font-size: 11px !important;
+    line-height: 1.18 !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+.compliance-builder-card--base .compliance-base-table > div > span:first-child,
+.compliance-builder-card--base .compliance-base-label,
+.compliance-builder-card--base .compliance-control-row > span:first-child {
+    position: relative !important;
+    grid-column: 1 !important;
+    padding: 0 12px 0 16px !important;
+    color: #07314f !important;
+    font-weight: 650 !important;
+    white-space: nowrap !important;
+}
+
+.compliance-builder-card--base .compliance-base-table > div > span:first-child::before,
+.compliance-builder-card--base .compliance-base-label::before,
+.compliance-builder-card--base .compliance-control-row > span:first-child::before {
+    content: '::' !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    color: #0b5f8a !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: .03em !important;
+}
+
+.compliance-builder-card--base .compliance-base-table > div > span:first-child::after,
+.compliance-builder-card--base .compliance-base-label::after,
+.compliance-builder-card--base .compliance-control-row > span:first-child::after {
+    content: ':' !important;
+    position: absolute !important;
+    right: 0 !important;
+    top: 0 !important;
+    color: #45677d !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+}
+
+.compliance-builder-card--base .compliance-base-table > div:has(.compliance-base-separator) > span:first-child::after,
+.compliance-builder-card--base .compliance-base-table > div:has(.compliance-base-separator) > .compliance-base-label::after,
+.compliance-builder-card--base .compliance-control-row:has(.compliance-base-separator) > span:first-child::after,
+.compliance-builder-card--base .compliance-control-row:has(.compliance-base-separator) > .compliance-base-label::after {
+    content: none !important;
+}
+
+.compliance-builder-card--base .compliance-base-separator {
+    grid-column: 2 !important;
+    display: block !important;
+    width: 10px !important;
+    min-width: 10px !important;
+    padding: 0 !important;
+    text-align: center !important;
+    color: #45677d !important;
+    font-weight: 500 !important;
+}
+
+.compliance-builder-card--base .compliance-base-separator::before,
+.compliance-builder-card--base .compliance-base-separator::after,
+.compliance-builder-card--base .compliance-base-table > div > span:not(:first-child):not(.compliance-base-separator)::before,
+.compliance-builder-card--base .compliance-base-table > div > span:not(:first-child):not(.compliance-base-separator)::after,
+.compliance-builder-card--base .compliance-control-row > span:not(:first-child):not(.compliance-base-separator)::before,
+.compliance-builder-card--base .compliance-control-row > span:not(:first-child):not(.compliance-base-separator)::after,
+.compliance-builder-card--base .compliance-base-value::before,
+.compliance-builder-card--base .compliance-base-value::after {
+    content: none !important;
+    display: none !important;
+}
+
+.compliance-builder-card--base .compliance-base-value,
+.compliance-builder-card--base .compliance-base-table > div > strong,
+.compliance-builder-card--base .compliance-base-table > div > span:not(:first-child):not(.compliance-base-separator),
+.compliance-builder-card--base .compliance-control-row > strong,
+.compliance-builder-card--base .compliance-control-row > select,
+.compliance-builder-card--base .compliance-control-row > span:not(:first-child):not(.compliance-base-separator) {
+    grid-column: 3 !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    color: #31596f !important;
+    font-weight: 500 !important;
+    text-align: left !important;
+}
+
+.compliance-builder-card--base .compliance-control-row select,
+.compliance-builder-card--base .compliance-base-value select {
+    width: 86px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    padding: 0 22px 0 10px !important;
+    border: 1px solid rgba(7,49,79,.14) !important;
+    border-radius: 999px !important;
+    background: #ffffff !important;
+    color: #31596f !important;
+    font-size: 10.5px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    outline: none !important;
+    box-shadow: 0 2px 4px rgba(3,27,44,.05) !important;
+}
+
+/*
+|--------------------------------------------------------------------------
+| AJUSTE CONTROLADO SOLO SEGMENTO 4 - Imagen del sistema | v1.1.6
+|--------------------------------------------------------------------------
+| Objetivo:
+| - Mantener completo el CSS estable recibido.
+| - Corregir únicamente la visualización de la imagen cargada.
+| - Permitir PNG/SVG/WebP con fondo transparente.
+| - Bajar los botones al máximo posible dentro del segmento.
+| - No tocar Segmento 1, 2, 3, tarjetas, menú lateral ni modal.
+|--------------------------------------------------------------------------
+*/
+.compliance-builder-card--image {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+.compliance-builder-card--image .compliance-image-placeholder {
+    position: relative !important;
+    overflow: hidden !important;
+    width: 102px !important;
+    height: 124px !important;
+    margin-top: 20px !important;
+    display: grid !important;
+    place-items: center !important;
+    border-radius: 14px !important;
+    border: 1px solid rgba(7,49,79,.12) !important;
+    background-color: #e8eef2 !important;
+    background-position: center !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    color: #07314f !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+}
+
+.compliance-builder-card--image .compliance-image-placeholder.has-image {
+    color: transparent !important;
+    background-color: transparent !important;
+    background-position: center !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+}
+
+.compliance-builder-card--image .compliance-image-placeholder.has-image::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: inherit !important;
+    pointer-events: none !important;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.28) !important;
+}
+
+.compliance-builder-card--image .compliance-image-actions {
+    width: 100% !important;
+    margin-top: auto !important;
+    margin-bottom: 10px !important;
+    padding: 0 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+}
+
+.compliance-builder-card--image .compliance-image-actions button {
+    min-height: 29px !important;
+    padding: 0 13px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(7,49,79,.12) !important;
+    background: #ffffff !important;
+    color: #0b5f8a !important;
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 8px 18px rgba(3,27,44,.08) !important;
+    cursor: pointer !important;
+}
+
+.compliance-builder-card--image .compliance-image-actions button:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 10px 18px rgba(3,27,44,.12) !important;
+}
+
+/*
+|--------------------------------------------------------------------------
+| AJUSTE CONTROLADO SOLO SEGMENTO 4 - Imagen del sistema | v1.1.7
+|--------------------------------------------------------------------------
+| Base: archivo estable recibido por el usuario.
+| Alcance estricto: agrandar área de vista previa de imagen y quitar marco.
+| No toca Segmento 1, 2, 3, tarjetas inferiores, menú lateral, modal ni JS.
+|--------------------------------------------------------------------------
+*/
+.compliance-builder-card--image {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+.compliance-builder-card--image .compliance-image-placeholder {
+    position: relative !important;
+    overflow: hidden !important;
+    width: calc(100% - 18px) !important;
+    max-width: none !important;
+    height: 162px !important;
+    min-height: 162px !important;
+    margin: 10px 9px 0 !important;
+    display: grid !important;
+    place-items: center !important;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    background-position: center center !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    color: #07314f !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+}
+
+.compliance-builder-card--image .compliance-image-placeholder.has-image {
+    color: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    background-position: center center !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+}
+
+.compliance-builder-card--image .compliance-image-placeholder.has-image::before,
+.compliance-builder-card--image .compliance-image-placeholder.has-image::after {
+    content: none !important;
+    display: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.compliance-builder-card--image .compliance-image-actions {
+    width: 100% !important;
+    margin-top: auto !important;
+    margin-bottom: 8px !important;
+    padding: 0 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+}
+
+.compliance-builder-card--image .compliance-image-actions button {
+    min-height: 29px !important;
+    padding: 0 13px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(7,49,79,.12) !important;
+    background: #ffffff !important;
+    color: #0b5f8a !important;
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 8px 18px rgba(3,27,44,.08) !important;
+    cursor: pointer !important;
+}
+
+/*
+|--------------------------------------------------------------------------
+| AJUSTE CONTROLADO TARJETAS COMPLIANCE | v1.2.0
+|--------------------------------------------------------------------------
+| Alcance estricto: solo tarjetas/bloques inferiores de Compliance.
+| No modifica Segmento 1, 2, 3, 4, encabezado, menú lateral, modal,
+| rutas, BD ni Menú 1 - Web General.
+|--------------------------------------------------------------------------
+*/
+.compliance-modules-stage {
+    padding: 12px 8px 14px !important;
+    border-top: 0 !important;
+    background: #e7eef2 !important;
+}
+
+.compliance-modules-grid {
+    display: grid !important;
+    grid-template-columns: repeat(8, minmax(118px, 1fr)) !important;
+    gap: 8px !important;
+    align-items: stretch !important;
+}
+
+.compliance-module-card.compliance-module-card--premium {
+    position: relative !important;
+    min-height: 224px !important;
+    display: grid !important;
+    grid-template-rows: 28px 36px 18px minmax(82px, 1fr) 32px 28px !important;
+    gap: 5px !important;
+    padding: 7px !important;
+    overflow: hidden !important;
+    border-radius: 13px !important;
+    border: 1px solid rgba(125, 211, 252, .22) !important;
+    background:
+        radial-gradient(circle at 50% -18%, rgba(56,189,248,.22), transparent 35%),
+        linear-gradient(180deg, #06253b 0%, #061726 100%) !important;
+    color: #ffffff !important;
+    box-shadow:
+        0 10px 18px rgba(3, 27, 44, .20),
+        inset 0 1px 0 rgba(255,255,255,.18),
+        inset 0 -20px 30px rgba(0,0,0,.16) !important;
+}
+
+.compliance-module-card.compliance-module-card--premium::before {
+    content: '' !important;
+    position: absolute !important;
+    inset: 1px !important;
+    border-radius: 12px !important;
+    pointer-events: none !important;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.05) !important;
+}
+
+.compliance-module-card.compliance-module-card--premium.status-concluido {
+    border-color: rgba(34, 197, 94, .62) !important;
+    box-shadow: 0 10px 18px rgba(3, 27, 44, .20), 0 0 0 1px rgba(34,197,94,.18), inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+
+.compliance-module-card.compliance-module-card--premium.status-en_proceso {
+    border-color: rgba(234, 179, 8, .70) !important;
+    box-shadow: 0 10px 18px rgba(3, 27, 44, .20), 0 0 0 1px rgba(234,179,8,.18), inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+
+.compliance-module-card.compliance-module-card--premium.status-pendiente {
+    border-color: rgba(239, 68, 68, .70) !important;
+    box-shadow: 0 10px 18px rgba(3, 27, 44, .20), 0 0 0 1px rgba(239,68,68,.18), inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+
+.compliance-module-card--premium .compliance-module-statusbar {
+    position: relative !important;
+    min-height: 28px !important;
+    height: 28px !important;
+    display: grid !important;
+    grid-template-columns: 22px 1fr 18px !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 0 7px !important;
+    border-radius: 10px 10px 6px 6px !important;
+    color: #ffffff !important;
+    font-size: 10px !important;
+    font-weight: 950 !important;
+    line-height: 1 !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,.38) !important;
+    border: 1px solid rgba(255,255,255,.30) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.50),
+        inset 0 -9px 14px rgba(0,0,0,.20),
+        0 5px 9px rgba(0,0,0,.20) !important;
+}
+
+.compliance-module-card--premium .compliance-module-statusbar.status-concluido {
+    background: linear-gradient(180deg, #3cf7a4 0%, #0fb96c 47%, #047844 100%) !important;
+}
+
+.compliance-module-card--premium .compliance-module-statusbar.status-en_proceso {
+    background: linear-gradient(180deg, #fff27a 0%, #f4c400 42%, #b87900 100%) !important;
+}
+
+.compliance-module-card--premium .compliance-module-statusbar.status-pendiente {
+    background: linear-gradient(180deg, #ff7676 0%, #ef1515 45%, #8b0000 100%) !important;
+}
+
+.compliance-module-card--premium .compliance-module-lock {
+    display: grid !important;
+    place-items: center !important;
+    width: 18px !important;
+    height: 18px !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,.20)) !important;
+}
+
+.compliance-module-card--premium .compliance-module-lock--right {
+    justify-self: end !important;
+    font-size: 10px !important;
+    opacity: .96 !important;
+}
+
+.compliance-module-card--premium .compliance-module-status-text {
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    text-align: left !important;
+}
+
+.compliance-module-card--premium .compliance-module-meta-top {
+    position: relative !important;
+    min-height: 36px !important;
+    height: 36px !important;
+    display: grid !important;
+    grid-template-columns: 1fr 30px !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 0 5px 0 10px !important;
+    border-radius: 9px !important;
+    background: linear-gradient(180deg, #ffffff 0%, #eef3f6 48%, #dce5eb 100%) !important;
+    border: 1px solid rgba(7, 49, 79, .18) !important;
+    color: #081f34 !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.94),
+        inset 0 -9px 14px rgba(7,49,79,.08),
+        0 4px 8px rgba(3,27,44,.12) !important;
+}
+
+.compliance-module-card--premium .compliance-module-meta-label {
+    display: block !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    color: #081f34 !important;
+    font-size: 10.5px !important;
+    font-weight: 750 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.compliance-module-card--premium .compliance-module-meta-top i {
+    position: relative !important;
+    width: 26px !important;
+    height: 26px !important;
+    display: block !important;
+    justify-self: end !important;
+    border-radius: 7px !important;
+    background: linear-gradient(180deg, #222a31, #06090d) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.20),
+        inset 0 -1px 0 rgba(0,0,0,.45),
+        0 4px 8px rgba(0,0,0,.22) !important;
+}
+
+.compliance-module-card--premium .compliance-module-meta-top i::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: 5px !important;
+    border-radius: 999px !important;
+    box-shadow:
+        inset 0 3px 5px rgba(255,255,255,.36),
+        inset 0 -5px 7px rgba(0,0,0,.28),
+        0 0 8px rgba(0,0,0,.14) !important;
+}
+
+.compliance-module-card--premium.meta-done .compliance-module-meta-top i::after {
+    background: radial-gradient(circle at 34% 25%, #bbf7d0 0 12%, #22c55e 28%, #16a34a 66%, #14532d 100%) !important;
+}
+
+.compliance-module-card--premium.meta-process .compliance-module-meta-top i::after {
+    background: radial-gradient(circle at 34% 25%, #fef9c3 0 12%, #fde047 28%, #eab308 66%, #854d0e 100%) !important;
+}
+
+.compliance-module-card--premium.meta-pending .compliance-module-meta-top i::after,
+.compliance-module-card--premium.meta-empty .compliance-module-meta-top i::after {
+    background: radial-gradient(circle at 34% 25%, #fecaca 0 12%, #ef4444 28%, #dc2626 66%, #7f1d1d 100%) !important;
+}
+
+.compliance-module-card--premium .compliance-module-progress {
+    position: relative !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    border-radius: 7px !important;
+    background: linear-gradient(180deg, #ffffff 0%, #e9edf0 45%, #c8d0d6 100%) !important;
+    border: 1px solid rgba(7,49,79,.18) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.95),
+        inset 0 -7px 10px rgba(7,49,79,.12),
+        0 3px 7px rgba(3,27,44,.12) !important;
+}
+
+.compliance-module-card--premium .compliance-module-progress span {
+    position: relative !important;
+    min-width: 26px !important;
+    height: 100% !important;
+    display: block !important;
+    border-radius: 6px 2px 2px 6px !important;
+    color: #ffffff !important;
+    font-size: 9px !important;
+    font-weight: 950 !important;
+    line-height: 16px !important;
+    text-align: center !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.60),
+        inset 0 -8px 12px rgba(0,0,0,.20),
+        6px 0 0 rgba(255,255,255,.35) !important;
+}
+
+.compliance-module-card--premium.status-concluido .compliance-module-progress span {
+    background: linear-gradient(180deg, #5fffc0 0%, #10d984 44%, #05884f 100%) !important;
+}
+
+.compliance-module-card--premium.status-en_proceso .compliance-module-progress span {
+    background: linear-gradient(180deg, #fff178 0%, #f3c400 44%, #b37a00 100%) !important;
+}
+
+.compliance-module-card--premium.status-pendiente .compliance-module-progress span {
+    background: linear-gradient(180deg, #ff7373 0%, #ef1515 44%, #970606 100%) !important;
+}
+
+.compliance-module-card--premium .compliance-module-body {
+    min-height: 82px !important;
+    display: grid !important;
+    grid-template-columns: 38px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 10px !important;
+    border-radius: 10px 10px 4px 4px !important;
+    text-align: left !important;
+    background:
+        linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.03) 32%, rgba(0,0,0,.18) 100%),
+        linear-gradient(180deg, var(--module-top) 0%, var(--module-mid) 54%, var(--module-bottom) 100%) !important;
+    border: 1px solid rgba(255,255,255,.20) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.32),
+        inset 0 -18px 26px rgba(0,0,0,.20) !important;
+}
+
+.compliance-module-card--premium .compliance-module-icon {
+    width: 36px !important;
+    height: 50px !important;
+    display: grid !important;
+    place-items: center !important;
+    color: #ffffff !important;
+    font-size: 26px !important;
+    line-height: 1 !important;
+    text-shadow: 0 2px 5px rgba(0,0,0,.25) !important;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,.22)) !important;
+}
+
+.compliance-module-card--premium h3 {
+    margin: 0 !important;
+    color: #ffffff !important;
+    font-size: 10.8px !important;
+    line-height: 1.12 !important;
+    font-weight: 850 !important;
+    letter-spacing: -.01em !important;
+    text-align: center !important;
+    text-shadow: 0 2px 3px rgba(0,0,0,.30) !important;
+}
+
+.compliance-module-card--premium .compliance-module-action-row {
+    min-height: 32px !important;
+    display: grid !important;
+    grid-template-columns: 32px minmax(0, 1fr) 26px !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 0 6px !important;
+    border-radius: 4px 4px 9px 9px !important;
+    background:
+        linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.20)),
+        linear-gradient(180deg, var(--module-mid), var(--module-bottom)) !important;
+    border: 1px solid rgba(255,255,255,.16) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+
+.compliance-module-card--premium .compliance-module-action-row strong {
+    min-height: 24px !important;
+    display: grid !important;
+    place-items: center !important;
+    border-radius: 7px !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    background: rgba(255,255,255,.12) !important;
+    border: 1px solid rgba(255,255,255,.18) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+
+.compliance-module-card--premium .compliance-module-action-row a {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+.compliance-module-card--premium .compliance-module-registry-link {
+    display: block !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,.30) !important;
+}
+
+.compliance-module-card--premium .compliance-module-cloud {
+    display: grid !important;
+    place-items: center !important;
+    width: 22px !important;
+    height: 22px !important;
+    font-size: 15px !important;
+    line-height: 1 !important;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.28)) !important;
+}
+
+.compliance-module-card--premium .compliance-module-arrows {
+    display: block !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 950 !important;
+    line-height: 1 !important;
+    letter-spacing: -.05em !important;
+    text-align: right !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
+}
+
+.compliance-module-card--premium footer {
+    min-height: 28px !important;
+    display: grid !important;
+    place-items: center !important;
+    padding: 0 8px !important;
+    border-radius: 8px !important;
+    color: #ffffff !important;
+    text-align: center !important;
+    background:
+        linear-gradient(180deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,.04) 36%, rgba(0,0,0,.24) 100%),
+        linear-gradient(180deg, var(--module-mid), var(--module-bottom)) !important;
+    border: 1px solid rgba(255,255,255,.22) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.35),
+        0 4px 7px rgba(3,27,44,.14) !important;
+}
+
+.compliance-module-card--premium footer span {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    color: #ffffff !important;
+    font-size: 9px !important;
+    font-weight: 850 !important;
+    line-height: 1.05 !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
+}
+
+@media (max-width: 1400px) {
+    .compliance-modules-grid {
+        grid-template-columns: repeat(5, minmax(130px, 1fr)) !important;
+    }
+}
+
+@media (max-width: 980px) {
+    .compliance-modules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| AJUSTE CONTROLADO TARJETAS COMPLIANCE | v1.2.2
+|--------------------------------------------------------------------------
+| Alcance estricto: solo tarjetas/bloques inferiores.
+| Objetivo:
+| - Centralizar configuración visual de las 5 partes (a, b, c, d, e).
+| - Reducir márgenes internos.
+| - Quitar fondo azul oscuro del contenedor externo.
+| - Ajustar barra de avance más ancha.
+| - Unir bloque d: cuerpo + acción.
+| - Número cristal, nube con flecha y flechas estilo premium.
+|--------------------------------------------------------------------------
+*/
+
+/* Bloque único de configuración general de tarjetas Compliance */
+.compliance-admin-wrap {
+    --cmp-card-gap: 3px;
+    --cmp-card-padding: 4px;
+    --cmp-card-radius: 12px;
+    --cmp-card-border-width: 2px;
+
+    /* Parte a: estado + candado */
+    --cmp-card-a-height: 29px;
+    --cmp-card-a-radius: 5px;
+    --cmp-card-a-font-size: 15px;
+    --cmp-card-a-font-weight: 400;
+    --cmp-card-a-lock-size: 20px;
+
+    /* Parte b: mes + meta + semáforo */
+    --cmp-card-b-height: 35px;
+    --cmp-card-b-radius: 5px;
+    --cmp-card-b-font-size: 13px;
+    --cmp-card-b-font-weight: 400;
+    --cmp-card-b-light-box: 25px;
+    --cmp-card-b-orb-inset: 5px;
+
+    /* Parte c: avance */
+    --cmp-card-c-height: 25px;
+    --cmp-card-c-radius: 2px;
+    --cmp-card-c-font-size: 14px;
+    --cmp-card-c-font-weight: 400;
+    --cmp-card-c-align: center;
+
+    /* Parte d: cajón principal + acción */
+    --cmp-card-d-radius: 5px;
+    --cmp-card-d-body-padding-top: 9px;
+    --cmp-card-d-body-padding-right: 15px;
+    --cmp-card-d-body-padding-bottom: 7px;
+    --cmp-card-d-body-padding-left: 2px;
+    --cmp-card-d-body-gap: 5px;
+    --cmp-card-d-icon-column: 34px;
+    --cmp-card-d-icon-box-width: 34px;
+    --cmp-card-d-icon-box-height: 48px;
+    --cmp-card-d-icon-size: 32px;
+    --cmp-card-d-title-size: 12px;
+    --cmp-card-d-title-weight: 400;
+    --cmp-card-d-title-align: center;
+    --cmp-card-d-title-padding-right: 4px;
+
+    --cmp-card-d-number-width: 30px;
+    --cmp-card-d-number-size: 17px;
+    --cmp-card-d-number-radius: 5px;
+
+    --cmp-card-d-link-size: 12px;
+    --cmp-card-d-link-weight: 400;
+    --cmp-card-d-link-align: center;
+
+    --cmp-card-d-cloud-box: 28px;
+    --cmp-card-d-cloud-size: 20px;
+    --cmp-card-d-cloud-align: center;
+
+    --cmp-card-d-action-grid: var(--cmp-card-d-number-width) minmax(0, 1fr) var(--cmp-card-d-cloud-box);
+    
+    /* Parte e: responsable */
+    --cmp-card-e-height: 27px;
+    --cmp-card-e-radius: 5px;
+    --cmp-card-e-font-size: 12px;
+    --cmp-card-e-font-weight: 400;
+}
+
+.compliance-modules-stage {
+    padding: 10px 8px 14px !important;
+    border-top: 0 !important;
+    background: #e7eef2 !important;
+}
+
+.compliance-modules-grid {
+    gap: 6px !important;
+}
+
+.compliance-module-card.compliance-module-card--premium {
+    min-height: 226px !important;
+    display: grid !important;
+    grid-template-rows:
+        var(--cmp-card-a-height)
+        var(--cmp-card-b-height)
+        var(--cmp-card-c-height)
+        minmax(82px, 1fr)
+        31px
+        var(--cmp-card-e-height) !important;
+    gap: var(--cmp-card-gap) !important;
+    padding: var(--cmp-card-padding) !important;
+    border-radius: var(--cmp-card-radius) !important;
+    border-width: var(--cmp-card-border-width) !important;
+    background: transparent !important;
+    box-shadow: 0 8px 17px rgba(3,27,44,.08) !important;
+}
+
+.compliance-module-card.compliance-module-card--premium::before {
+    inset: 0 !important;
+    border-radius: calc(var(--cmp-card-radius) - 2px) !important;
+    box-shadow: inset 0 0 0 1px rgba(8,53,83,.16) !important;
+}
+
+/* a = barra de estado + un solo candado */
+.compliance-module-card--premium .compliance-module-statusbar {
+    min-height: var(--cmp-card-a-height) !important;
+    height: var(--cmp-card-a-height) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 9px 0 31px !important;
+    border-radius: var(--cmp-card-a-radius) !important;
+    font-size: var(--cmp-card-a-font-size) !important;
+    font-weight: var(--cmp-card-a-font-weight) !important;
+    line-height: 1 !important;
+    text-align: center !important;
+}
+
+.compliance-module-card--premium .compliance-module-lock {
+    position: absolute !important;
+    left: 9px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: var(--cmp-card-a-lock-size) !important;
+    height: var(--cmp-card-a-lock-size) !important;
+    display: grid !important;
+    place-items: center !important;
+    font-size: var(--cmp-card-a-lock-size) !important;
+    line-height: 1 !important;
+}
+
+.compliance-module-card--premium .compliance-module-lock--right {
+    display: none !important;
+}
+
+.compliance-module-card--premium .compliance-module-status-text {
+    width: 100% !important;
+    text-align: center !important;
+}
+
+/* b = mes + meta + semáforo pequeño */
+.compliance-module-card--premium .compliance-module-meta-top {
+    min-height: var(--cmp-card-b-height) !important;
+    height: var(--cmp-card-b-height) !important;
+    grid-template-columns: minmax(0, 1fr) var(--cmp-card-b-light-box) !important;
+    gap: 5px !important;
+    padding: 0 6px 0 8px !important;
+    border-radius: var(--cmp-card-b-radius) !important;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f3f5 50%, #dde3e8 100%) !important;
+}
+
+.compliance-module-card--premium .compliance-module-meta-label {
+    font-size: var(--cmp-card-b-font-size) !important;
+    font-weight: var(--cmp-card-b-font-weight) !important;
+    line-height: 1 !important;
+    text-align: center !important;
+}
+
+.compliance-module-card--premium .compliance-module-meta-top i {
+    width: var(--cmp-card-b-light-box) !important;
+    height: calc(var(--cmp-card-b-light-box) - 1px) !important;
+    border-radius: 6px !important;
+}
+
+.compliance-module-card--premium .compliance-module-meta-top i::after {
+    inset: var(--cmp-card-b-orb-inset) !important;
+}
+
+/* c = barra de avance premium */
+.compliance-module-card--premium .compliance-module-progress {
+    height: var(--cmp-card-c-height) !important;
+    min-height: var(--cmp-card-c-height) !important;
+    margin: 0 !important;
+    border-radius: var(--cmp-card-c-radius) !important;
+}
+
+.compliance-module-card--premium .compliance-module-progress span {
+    min-width: 32px !important;
+    height: 100% !important;
+    border-radius: calc(var(--cmp-card-c-radius) - 1px) 2px 2px calc(var(--cmp-card-c-radius) - 1px) !important;
+    font-size: var(--cmp-card-c-font-size) !important;
+    font-weight: var(--cmp-card-c-font-weight) !important;
+    line-height: calc(var(--cmp-card-c-height) - 1px) !important;
+    text-align: var(--cmp-card-c-align) !important;
+}
+
+/* d = cajón principal: icono + nombre + acción unida */
+.compliance-module-card--premium .compliance-module-body {
+    min-height: 82px !important;
+    grid-template-columns: var(--cmp-card-d-icon-column) minmax(0, 1fr) !important;
+    gap: var(--cmp-card-d-body-gap) !important;
+    padding:
+        var(--cmp-card-d-body-padding-top)
+        var(--cmp-card-d-body-padding-right)
+        var(--cmp-card-d-body-padding-bottom)
+        var(--cmp-card-d-body-padding-left) !important;
+    border-radius: var(--cmp-card-d-radius) var(--cmp-card-d-radius) 0 0 !important;
+    margin-bottom: calc(var(--cmp-card-gap) * -1) !important;
+}
+
+.compliance-module-card--premium .compliance-module-icon {
+    width: var(--cmp-card-d-icon-box-width) !important;
+    height: var(--cmp-card-d-icon-box-height) !important;
+    font-size: var(--cmp-card-d-icon-size) !important;
+}
+
+.compliance-module-card--premium h3 {
+    font-size: var(--cmp-card-d-title-size) !important;
+    font-weight: var(--cmp-card-d-title-weight) !important;
+    line-height: 1.14 !important;
+    text-align: var(--cmp-card-d-title-align) !important;
+    padding-right: var(--cmp-card-d-title-padding-right) !important;
+}
+
+.compliance-module-card--premium .compliance-module-action-row {
+    min-height: 31px !important;
+    grid-template-columns: var(--cmp-card-d-action-grid) !important;
+    gap: 4px !important;
+    padding: 0 5px !important;
+    border-radius: 0 0 var(--cmp-card-d-radius) var(--cmp-card-d-radius) !important;
+    margin-top: 0 !important;
+}
+
+.compliance-module-card--premium .compliance-module-action-row strong {
+    width: var(--cmp-card-d-number-width) !important;
+    min-width: var(--cmp-card-d-number-width) !important;
+    min-height: 24px !important;
+    border-radius: var(--cmp-card-d-number-radius) !important;
+    font-size: var(--cmp-card-d-number-size) !important;
+    font-weight: 850 !important;
+    background:
+        linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.04) 38%, rgba(0,0,0,.18)),
+        rgba(255,255,255,.12) !important;
+    border: 1px solid rgba(255,255,255,.24) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.38),
+        inset 0 -6px 10px rgba(0,0,0,.18),
+        0 2px 5px rgba(0,0,0,.14) !important;
+}
+
+.compliance-module-card--premium .compliance-module-registry-link {
+    font-size: var(--cmp-card-d-link-size) !important;
+    font-weight: var(--cmp-card-d-link-weight) !important;
+    text-align: var(--cmp-card-d-link-align) !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: nowrap !important;
+}
+
+/* Nube simple, sin flecha y sin cambiar Blade */
+.compliance-module-card--premium .compliance-module-cloud {
+    position: relative !important;
+    width: var(--cmp-card-d-cloud-box) !important;
+    height: var(--cmp-card-d-cloud-box) !important;
+    display: grid !important;
+    place-items: center !important;
+    justify-self: var(--cmp-card-d-cloud-align) !important;
+    color: transparent !important;
+    font-size: 0 !important;
+}
+
+.compliance-module-card--premium .compliance-module-cloud::before {
+    content: '☁' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    display: grid !important;
+    place-items: center !important;
+    color: #ffffff !important;
+    font-size: var(--cmp-card-d-cloud-size) !important;
+    line-height: 1 !important;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.28)) !important;
+}
+
+.compliance-module-card--premium .compliance-module-cloud::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Flechas retiradas: la acción queda como número + texto + nube */
+.compliance-module-card--premium .compliance-module-arrows {
+    display: none !important;
+}
+
+.compliance-module-card--premium .compliance-module-arrows::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* e = responsable */
+.compliance-module-card--premium footer {
+    min-height: var(--cmp-card-e-height) !important;
+    height: var(--cmp-card-e-height) !important;
+    border-radius: var(--cmp-card-e-radius) !important;
+}
+
+.compliance-module-card--premium footer span {
+    font-size: var(--cmp-card-e-font-size) !important;
+    font-weight: var(--cmp-card-e-font-weight) !important;
+    line-height: 1.05 !important;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Ajuste candado por estado | v1.2.2.a
+|--------------------------------------------------------------------------
+| Sin tocar Blade:
+| - En proceso: candado abierto.
+| - Concluido/Pendiente: candado cerrado.
+|--------------------------------------------------------------------------
+*/
+.compliance-module-card--premium .compliance-module-lock {
+    color: transparent !important;
+    font-size: 0 !important;
+}
+
+.compliance-module-card--premium .compliance-module-lock::before {
+    display: grid !important;
+    place-items: center !important;
+    width: var(--cmp-card-a-lock-size) !important;
+    height: var(--cmp-card-a-lock-size) !important;
+    color: #ffffff !important;
+    font-size: var(--cmp-card-a-lock-size) !important;
+    line-height: 1 !important;
+}
+
+.compliance-module-card--premium.status-en_proceso .compliance-module-lock::before {
+    content: 'ðŸ”“' !important;
+}
+
+.compliance-module-card--premium.status-concluido .compliance-module-lock::before,
+.compliance-module-card--premium.status-pendiente .compliance-module-lock::before {
+    content: 'ðŸ”’' !important;
+}
+
+/*
+|--------------------------------------------------------------------------
+| CONFIGURACIÓN ORDENADA TARJETAS COMPLIANCE | v1.2.3
+|--------------------------------------------------------------------------
+| Base: archivo estable correcto entregado por el usuario.
+| Alcance: ordenar controles de tarjetas inferiores y mejorar barra de avance.
+| No altera Blade, JS, rutas, BD, Segmento 1, 2, 3, 4, header, sidebar ni modal.
+| Mantiene la configuración previa y centraliza las variables que la gobiernan.
+|--------------------------------------------------------------------------
+*/
+
+/* Bloque único de configuración general de tarjetas Compliance */
+.compliance-admin-wrap {
+    /* Parte c: barra de avance premium gloss/cristal */
+    --cmp-card-c-track-border: 1px solid rgba(7,49,79,.22);
+    --cmp-card-c-track-bg: linear-gradient(180deg, #ffffff 0%, #f3f5f7 38%, #d7dde2 100%);
+    --cmp-card-c-track-shadow: inset 0 1px 0 rgba(255,255,255,.98), inset 0 -5px 8px rgba(7,49,79,.10), 0 2px 5px rgba(3,27,44,.10);
+    --cmp-card-c-track-gloss-height: 50%;
+    --cmp-card-c-track-gloss-bg: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.16));
+    --cmp-card-c-fill-min-width: 0px;
+    --cmp-card-c-fill-radius-left: calc(var(--cmp-card-c-radius) - 1px);
+    --cmp-card-c-fill-radius-right: 2px;
+    --cmp-card-c-fill-gloss-height: 54%;
+    --cmp-card-c-fill-gloss-bg: linear-gradient(180deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.12) 48%, rgba(255,255,255,.04) 100%);
+    --cmp-card-c-fill-shadow: inset 0 1px 0 rgba(255,255,255,.42), inset 0 -6px 9px rgba(0,0,0,.14), 1px 0 0 rgba(255,255,255,.28);
+    --cmp-card-c-fill-overlay: linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(255,255,255,.10) 48%, rgba(0,0,0,.16) 100%);
+
+    /* Parte d: acción número + texto + nube */
+    --cmp-card-d-number-weight: 400;
+    --cmp-card-d-number-height: 24px;
+    --cmp-card-d-number-radius: 5px;
+    --cmp-card-d-number-glass-bg: linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.04) 38%, rgba(0,0,0,.18)), rgba(255,255,255,.12);
+    --cmp-card-d-number-glass-border: 1px solid rgba(255,255,255,.24);
+    --cmp-card-d-number-glass-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -6px 10px rgba(0,0,0,.18), 0 2px 5px rgba(0,0,0,.14);
+    --cmp-card-d-action-grid: var(--cmp-card-d-number-width) minmax(0, 1fr) var(--cmp-card-d-cloud-box);
+    --cmp-card-d-action-gap: 4px;
+    --cmp-card-d-action-padding-x: 5px;
+    --cmp-card-d-link-align: center;
+    --cmp-card-d-cloud-align: center;
+    --cmp-card-d-arrows-display: none;
+}
+
+/* c = barra premium configurable */
+.compliance-module-card--premium .compliance-module-progress {
+    position: relative !important;
+    overflow: hidden !important;
+    border: var(--cmp-card-c-track-border) !important;
+    background: var(--cmp-card-c-track-bg) !important;
+    box-shadow: var(--cmp-card-c-track-shadow) !important;
+}
+
+.compliance-module-card--premium .compliance-module-progress::before {
+    content: '' !important;
+    position: absolute !important;
+    left: 1px !important;
+    right: 1px !important;
+    top: 1px !important;
+    height: var(--cmp-card-c-track-gloss-height) !important;
+    border-radius: inherit !important;
+    background: var(--cmp-card-c-track-gloss-bg) !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+.compliance-module-card--premium .compliance-module-progress span {
+    position: relative !important;
+    min-width: var(--cmp-card-c-fill-min-width) !important;
+    overflow: hidden !important;
+    border-radius: var(--cmp-card-c-fill-radius-left) var(--cmp-card-c-fill-radius-right) var(--cmp-card-c-fill-radius-right) var(--cmp-card-c-fill-radius-left) !important;
+    background:
+        var(--cmp-card-c-fill-overlay),
+        linear-gradient(180deg, var(--module-top) 0%, var(--module-mid) 52%, var(--module-bottom) 100%) !important;
+    box-shadow: var(--cmp-card-c-fill-shadow) !important;
+    z-index: 2 !important;
+}
+
+
+
+.compliance-module-card--premium.status-concluido .compliance-module-progress span,
+.compliance-module-card--premium.status-en_proceso .compliance-module-progress span,
+.compliance-module-card--premium.status-pendiente .compliance-module-progress span {
+    background:
+        var(--cmp-card-c-fill-overlay),
+        linear-gradient(180deg, var(--module-top) 0%, var(--module-mid) 52%, var(--module-bottom) 100%) !important;
+}
+
+.compliance-module-card--premium .compliance-module-progress span::before {
+    content: '' !important;
+    position: absolute !important;
+    left: 1px !important;
+    right: 1px !important;
+    top: 1px !important;
+    height: var(--cmp-card-c-fill-gloss-height) !important;
+    border-radius: inherit !important;
+    background: var(--cmp-card-c-fill-gloss-bg) !important;
+    pointer-events: none !important;
+}
+
+ 
+/* d = número cristal configurable */
+.compliance-module-card--premium .compliance-module-action-row {
+    grid-template-columns: var(--cmp-card-d-action-grid) !important;
+    gap: var(--cmp-card-d-action-gap) !important;
+    padding-left: var(--cmp-card-d-action-padding-x) !important;
+    padding-right: var(--cmp-card-d-action-padding-x) !important;
+}
+
+.compliance-module-card--premium .compliance-module-action-row strong {
+    height: var(--cmp-card-d-number-height) !important;
+    min-height: var(--cmp-card-d-number-height) !important;
+    border-radius: var(--cmp-card-d-number-radius) !important;
+    font-weight: var(--cmp-card-d-number-weight) !important;
+    background: var(--cmp-card-d-number-glass-bg) !important;
+    border: var(--cmp-card-d-number-glass-border) !important;
+    box-shadow: var(--cmp-card-d-number-glass-shadow) !important;
+}
+
+.compliance-module-card--premium .compliance-module-registry-link {
+    text-align: var(--cmp-card-d-link-align) !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: nowrap !important;
+}
+
+.compliance-module-card--premium .compliance-module-cloud {
+    width: var(--cmp-card-d-cloud-box) !important;
+    height: var(--cmp-card-d-cloud-box) !important;
+    justify-self: var(--cmp-card-d-cloud-align) !important;
+}
+
+.compliance-module-card--premium .compliance-module-arrows {
+    display: var(--cmp-card-d-arrows-display) !important;
+}
+
+.compliance-module-card--premium .compliance-module-arrows::before {
+    content: none !important;
+    display: none !important;
+}
+
+.compliance-module-card--premium .compliance-module-cloud::after {
+    content: none !important;
+    display: none !important;
+}
+
+/*
+|--------------------------------------------------------------------------
+| PALETA PREMIUM TARJETAS COMPLIANCE | v1.2.4
+|--------------------------------------------------------------------------
+| Alcance: solo color de partes c, d y e en tarjetas inferiores.
+| No modifica estructura, estados, encabezados, Segmentos 1-4, rutas, BD ni JS.
+|--------------------------------------------------------------------------
+*/
+.compliance-admin-wrap {
+    --cmp-card-premium-gloss: linear-gradient(135deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.12) 23%, rgba(255,255,255,0) 24% 61%, rgba(255,255,255,.10) 62%, rgba(255,255,255,0) 78%);
+    --cmp-card-premium-depth: linear-gradient(180deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,.04) 36%, rgba(0,0,0,.18) 100%);
+    --cmp-card-premium-stroke: rgba(255,255,255,.28);
+}
+
+.compliance-modules-grid > .compliance-module-card--premium:nth-child(1)  { --module-top: #ff3b30; --module-mid: #d90416; --module-bottom: #8f0010; }
+.compliance-modules-grid > .compliance-module-card--premium:nth-child(2)  { --module-top: #ff5a1f; --module-mid: #e01812; --module-bottom: #99130d; }
+.compliance-modules-grid > .compliance-module-card--premium:nth-child(3)  { --module-top: #ff2aa3; --module-mid: #d10073; --module-bottom: #7b0047; }
+.compliance-modules-grid > .compliance-module-card--premium:nth-child(4)  { --module-top: #7d8cff; --module-mid: #4457ff; --module-bottom: #1b238f; }
+.compliance-modules-grid > .compliance-module-card--premium:nth-child(5)  { --module-top: #7c2dff; --module-mid: #4b00c8; --module-bottom: #26006d; }
+.compliance-modules-grid > .compliance-module-card--premium:nth-child(6)  { --module-top: #b02cff; --module-mid: #7112b8; --module-bottom: #38005f; }
+.compliance-modules-grid > .compliance-module-card--premium:nth-child(7)  { --module-top: #00a8ff; --module-mid: #006edb; --module-bottom: #003c8f; }
+.compliance-modules-grid > .compliance-module-card--premium:nth-child(8)  { --module-top: #00d4e8; --module-mid: #008ea3; --module-bottom: #005064; }
+.compliance-modules-grid > .compliance-module-card--premium:nth-child(9)  { --module-top: #1f6fd6; --module-mid: #064894; --module-bottom: #03275a; }
+.compliance-modules-grid > .compliance-module-card--premium:nth-child(10) { --module-top: #19b8ff; --module-mid: #0078d7; --module-bottom: #00407a; }
+.compliance-modules-grid > .compliance-module-card--premium:nth-child(11) { --module-top: #00c6b8; --module-mid: #008c7d; --module-bottom: #004c48; }
+.compliance-modules-grid > .compliance-module-card--premium:nth-child(12) { --module-top: #22d56f; --module-mid: #0b9442; --module-bottom: #035324; }
+.compliance-modules-grid > .compliance-module-card--premium:nth-child(13) { --module-top: #b8e600; --module-mid: #7fa800; --module-bottom: #465f00; }
+.compliance-modules-grid > .compliance-module-card--premium:nth-child(14) { --module-top: #ff8a00; --module-mid: #e05200; --module-bottom: #852700; }
+.compliance-modules-grid > .compliance-module-card--premium:nth-child(15) { --module-top: #9b4a12; --module-mid: #68300a; --module-bottom: #351604; }
+
+.compliance-module-card--premium .compliance-module-progress span,
+.compliance-module-card--premium.status-concluido .compliance-module-progress span,
+.compliance-module-card--premium.status-en_proceso .compliance-module-progress span,
+.compliance-module-card--premium.status-pendiente .compliance-module-progress span {
+    background:
+        linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 38%, rgba(0,0,0,.18) 100%),
+        linear-gradient(180deg, var(--module-top) 0%, var(--module-mid) 54%, var(--module-bottom) 100%) !important;
+}
+
+.compliance-module-card--premium .compliance-module-body {
+    background:
+        var(--cmp-card-premium-gloss),
+        var(--cmp-card-premium-depth),
+        linear-gradient(180deg, var(--module-top) 0%, var(--module-mid) 52%, var(--module-bottom) 100%) !important;
+    border-color: var(--cmp-card-premium-stroke) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.40),
+        inset 0 -18px 24px rgba(0,0,0,.20),
+        0 5px 10px rgba(3,27,44,.13) !important;
+}
+
+.compliance-module-card--premium .compliance-module-action-row,
+.compliance-module-card--premium footer {
+    background:
+        linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 35%, rgba(0,0,0,.22) 100%),
+        linear-gradient(180deg, var(--module-mid) 0%, var(--module-bottom) 100%) !important;
+    border-color: rgba(255,255,255,.24) !important;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Vista Menú Web Usuario | v1.2.5
+|--------------------------------------------------------------------------
+| Refuerza que el usuario vea el mismo contenido publicado desde el adm.,
+| sin botones internos ni doble marco en el gráfico.
+|--------------------------------------------------------------------------
+*/
+.compliance-user-web-preview .compliance-builder-grid {
+    display: grid !important;
+    grid-template-columns: minmax(260px, 1.35fr) minmax(260px, .95fr) minmax(260px, .95fr) minmax(180px, .72fr) !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.compliance-user-web-preview .compliance-builder-card {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+
+.compliance-user-web-preview .compliance-builder-card--chart .compliance-mini-donut,
+.compliance-user-web-preview .compliance-mini-donut {
+    min-height: 224px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+
+.compliance-user-web-preview .compliance-builder-card--chart .compliance-gauge-v4,
+.compliance-user-web-preview .compliance-gauge-v4 {
+    width: 100% !important;
+    max-width: 290px !important;
+    min-height: 224px !important;
+    margin: 0 auto !important;
+    border-radius: 14px !important;
+}
+
+.compliance-user-web-preview .compliance-builder-card--image {
+    min-height: 224px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.compliance-user-web-preview .compliance-builder-card--image .compliance-image-placeholder {
+    width: 100% !important;
+    max-width: 190px !important;
+    height: 190px !important;
+    min-height: 190px !important;
+    margin: 0 auto !important;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    background-position: center center !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    box-shadow: none !important;
+}
+
+.compliance-user-web-preview .compliance-builder-card--image .compliance-image-placeholder.has-image {
+    color: transparent !important;
+    background-color: transparent !important;
+}
+
+.compliance-user-web-preview .compliance-builder-card--image .compliance-image-placeholder.has-image::before,
+.compliance-user-web-preview .compliance-builder-card--image .compliance-image-placeholder.has-image::after {
+    content: none !important;
+    display: none !important;
+}
+
+.compliance-user-web-preview .compliance-image-actions {
+    display: none !important;
+}
+
+
+/* v58 | correcciones UTF-8 seguras y logo en vista previa */
+.compliance-module-card--premium .compliance-module-cloud::before {
+    content: "\2601" !important;
+}
+.compliance-module-card--premium.status-en_proceso .compliance-module-lock::before {
+    content: "\1F513" !important;
+}
+.compliance-module-card--premium.status-concluido .compliance-module-lock::before,
+.compliance-module-card--premium.status-pendiente .compliance-module-lock::before {
+    content: "\1F512" !important;
+}
+.compliance-user-web-preview .compliance-image-placeholder.has-image,
+.compliance-builder-card--image .compliance-image-placeholder.has-image {
+    color: transparent !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: contain !important;
+}
+.compliance-user-web-preview .compliance-image-placeholder.has-image::before,
+.compliance-user-web-preview .compliance-image-placeholder.has-image::after,
+.compliance-builder-card--image .compliance-image-placeholder.has-image::before,
+.compliance-builder-card--image .compliance-image-placeholder.has-image::after {
+    display: none !important;
+    content: none !important;
+}
+
+
+/* v59 | Botón Regresar estándar + refuerzo visual de logo en Menú Web Usuario */
+.compliance-preview-return-btn {
+    min-width: 118px !important;
+    min-height: 36px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 22px !important;
+    border: 1px solid rgba(125, 211, 252, .48) !important;
+    border-radius: 999px !important;
+    background: linear-gradient(180deg, #38bdf8 0%, #0b6fa4 58%, #074464 100%) !important;
+    color: #ffffff !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 950 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    box-shadow:
+        0 10px 24px rgba(2,132,199,.22),
+        inset 0 1px 0 rgba(255,255,255,.34),
+        inset 0 -10px 18px rgba(3,49,77,.35) !important;
+}
+
+.compliance-preview-return-btn:hover {
+    filter: brightness(1.07) !important;
+    transform: translateY(-1px) !important;
+}
+
+.compliance-preview-return-btn:active {
+    transform: translateY(0) !important;
+}
+
+.compliance-user-web-preview .compliance-builder-card--image,
+[data-compliance-panel="menu-web-usuario"] .compliance-builder-card--image {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.compliance-user-web-preview .compliance-image-placeholder,
+[data-compliance-panel="menu-web-usuario"] .compliance-image-placeholder {
+    min-width: 160px !important;
+    min-height: 150px !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-size: contain !important;
+}
+
+.compliance-user-web-preview .compliance-image-placeholder.has-image,
+[data-compliance-panel="menu-web-usuario"] .compliance-image-placeholder.has-image {
+    color: transparent !important;
+    background-color: transparent !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-size: contain !important;
+}
+
+.compliance-user-web-preview .compliance-image-placeholder.has-image::before,
+.compliance-user-web-preview .compliance-image-placeholder.has-image::after,
+[data-compliance-panel="menu-web-usuario"] .compliance-image-placeholder.has-image::before,
+[data-compliance-panel="menu-web-usuario"] .compliance-image-placeholder.has-image::after {
+    content: none !important;
+    display: none !important;
+}
+
+
+/* v60 | Usuario Web limpio: reusa estética aprobada del Menú Web Usuario */
+.compliance-admin-wrap.compliance-user-web-shell {
+    width: min(1510px, calc(100vw - 48px)) !important;
+    margin: 18px auto 28px !important;
+}
+
+.compliance-user-web-shell .compliance-admin-panel {
+    border-radius: 20px 20px 0 0 !important;
+    border: 1px solid rgba(125,211,252,.55) !important;
+    background: #e7eef2 !important;
+    color: var(--cmp-ink) !important;
+    box-shadow: 0 24px 52px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.65) !important;
+}
+
+.compliance-user-web-shell .compliance-panel-header {
+    border-radius: 20px 20px 0 0 !important;
+}
+
+.compliance-user-web-shell .compliance-user-web-preview {
+    padding: 0 16px 18px !important;
+    background: #e7eef2 !important;
+}
+
+.compliance-user-web-shell .compliance-builder-grid {
+    padding: 16px 0 0 !important;
+}
+
+.compliance-user-web-shell .compliance-modules-stage {
+    padding: 12px 0 18px !important;
+    background: #e7eef2 !important;
+}
+
+.compliance-user-web-shell .compliance-modules-grid {
+    grid-template-columns: repeat(8, minmax(128px, 1fr)) !important;
+    gap: 8px !important;
+    align-items: start !important;
+}
+
+.compliance-user-web-shell .compliance-module-card.compliance-module-card--premium {
+    min-height: 214px !important;
+}
+
+.compliance-module-card--premium .compliance-module-cloud::before {
+    content: "\2601" !important;
+    font-family: "Segoe UI Symbol", "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif !important;
+}
+
+.compliance-module-card--premium.status-en_proceso .compliance-module-lock::before {
+    content: "\1F513" !important;
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif !important;
+}
+
+.compliance-module-card--premium.status-concluido .compliance-module-lock::before,
+.compliance-module-card--premium.status-pendiente .compliance-module-lock::before {
+    content: "\1F512" !important;
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif !important;
+}
+
+.compliance-visible-pill::before {
+    content: "\2713" !important;
+}
+
+.compliance-user-web-shell .compliance-builder-card--image .compliance-image-placeholder.has-image,
+.compliance-user-web-shell .compliance-image-placeholder.has-image {
+    color: transparent !important;
+    background-color: transparent !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-size: contain !important;
+}
+
+.compliance-user-web-shell .compliance-image-placeholder.has-image::before,
+.compliance-user-web-shell .compliance-image-placeholder.has-image::after {
+    content: none !important;
+    display: none !important;
+}
+
+@media (max-width: 1360px) {
+    .compliance-admin-wrap.compliance-user-web-shell {
+        width: min(1240px, calc(100vw - 40px)) !important;
+    }
+
+    .compliance-user-web-shell .compliance-modules-grid {
+        grid-template-columns: repeat(5, minmax(132px, 1fr)) !important;
+    }
+}
+
+@media (max-width: 980px) {
+    .compliance-admin-wrap.compliance-user-web-shell {
+        width: calc(100vw - 24px) !important;
+        margin-top: 12px !important;
+    }
+
+    .compliance-user-web-shell .compliance-modules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}

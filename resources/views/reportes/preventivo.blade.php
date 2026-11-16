@@ -1,0 +1,81 @@
+@extends('reportes.layout-pdf')
+@section('contenido')
+    @php
+        $mesesPrev = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic'];
+        $estadosPrev = [
+            'DENTRO_DEL_PLAZO' => 'Dentro del plazo',
+            'PRESENTADO' => 'Presentado',
+            'PRESENTACION_TARDIA' => 'Presentación tardía',
+            'NO_PRESENTADO' => 'No presentado',
+        ];
+        $seleccionEstados = $estadoFiltro ?? [];
+        $sinDniActivo = (bool) ($sinDni ?? false);
+        // Preservar filtros al cambiar de pestaña; la representación de DNI se resuelve en servidor.
+        $filtrosBase = array_filter([
+            'mes_cumple' => $mesCumple,
+            'mes_presenta' => $mesPresenta,
+            'estado_dji' => $seleccionEstados === [] ? null : $seleccionEstados,
+        ], fn ($v) => $v !== null);
+        $urlConDni = request()->url().($filtrosBase === [] ? '' : '?'.http_build_query($filtrosBase));
+        $urlSinDni = request()->url().'?'.http_build_query($filtrosBase + ['sin_dni' => 1]);
+    @endphp
+    <section class="preventivo-periodica-web-cabecera"><h1>{{ $titulo }}</h1></section>
+    <div class="preventivo-filtros-panel" aria-label="Filtros del reporte preventivo">
+        <div class="preventivo-filtros-grid">
+            <form class="preventivo-filtros" method="get" action="{{ request()->url() }}" aria-label="Mes cumple año">
+                <fieldset>
+                    <legend>Mes cumple año</legend>
+                    @if ($mesPresenta !== null)<input type="hidden" name="mes_presenta" value="{{ $mesPresenta }}">@endif
+                    @foreach ($seleccionEstados as $estadoSeleccionado)<input type="hidden" name="estado_dji[]" value="{{ $estadoSeleccionado }}">@endforeach
+                    @if ($sinDniActivo)<input type="hidden" name="sin_dni" value="1">@endif
+                    <div class="preventivo-meses">
+                        @foreach ($mesesPrev as $i => $nombreMes)
+                            <button type="submit" name="mes_cumple" value="{{ $mesCumple === $i + 1 ? '' : $i + 1 }}" class="{{ $mesCumple === $i + 1 ? 'activo' : '' }}" aria-pressed="{{ $mesCumple === $i + 1 ? 'true' : 'false' }}">{{ $nombreMes }}</button>
+                        @endforeach
+                    </div>
+                </fieldset>
+            </form>
+            <form class="preventivo-filtros" method="get" action="{{ request()->url() }}" aria-label="Mes debe presentar">
+                <fieldset>
+                    <legend>Mes debe presentar</legend>
+                    @if ($mesCumple !== null)<input type="hidden" name="mes_cumple" value="{{ $mesCumple }}">@endif
+                    @foreach ($seleccionEstados as $estadoSeleccionado)<input type="hidden" name="estado_dji[]" value="{{ $estadoSeleccionado }}">@endforeach
+                    @if ($sinDniActivo)<input type="hidden" name="sin_dni" value="1">@endif
+                    <div class="preventivo-meses">
+                        @foreach ($mesesPrev as $i => $nombreMes)
+                            <button type="submit" name="mes_presenta" value="{{ $mesPresenta === $i + 1 ? '' : $i + 1 }}" class="{{ $mesPresenta === $i + 1 ? 'activo' : '' }}" aria-pressed="{{ $mesPresenta === $i + 1 ? 'true' : 'false' }}">{{ $nombreMes }}</button>
+                        @endforeach
+                    </div>
+                </fieldset>
+            </form>
+            <form class="preventivo-filtros preventivo-filtros-estados" method="get" action="{{ request()->url() }}" aria-label="Estado DJI, seleccion multiple">
+                <fieldset>
+                    <legend>Estado DJI</legend>
+                    @if ($mesCumple !== null)<input type="hidden" name="mes_cumple" value="{{ $mesCumple }}">@endif
+                    @if ($mesPresenta !== null)<input type="hidden" name="mes_presenta" value="{{ $mesPresenta }}">@endif
+                    @foreach ($seleccionEstados as $estadoSeleccionado)<input type="hidden" name="estado_dji[]" value="{{ $estadoSeleccionado }}">@endforeach
+                    @if ($sinDniActivo)<input type="hidden" name="sin_dni" value="1">@endif
+                    <div class="preventivo-estados-opciones">
+                        @foreach ($estadosPrev as $codigo => $texto)
+                            <button type="submit" name="alternar_estado" value="{{ $codigo }}" class="prev-filtro-estado prev-filtro-estado--{{ strtolower($codigo) }} {{ in_array($codigo, $seleccionEstados, true) ? 'activo' : '' }}" aria-pressed="{{ in_array($codigo, $seleccionEstados, true) ? 'true' : 'false' }}">{{ $texto }}</button>
+                        @endforeach
+                    </div>
+                </fieldset>
+            </form>
+            <div class="preventivo-filtros-limpiar">
+                <div class="preventivo-contador" role="status" aria-live="polite" aria-label="Registros encontrados: {{ count($filas) }}">
+                    <span class="preventivo-contador__texto">Registros encontrados</span>
+                    <strong class="preventivo-contador__valor">{{ count($filas) }}</strong>
+                </div>
+                <a class="preventivo-limpiar-premium" href="{{ $sinDniActivo ? request()->url().'?sin_dni=1' : request()->url() }}" aria-label="Limpiar todos los filtros">Limpiar filtros <span aria-hidden="true">×</span></a>
+            </div>
+        </div>
+    </div>
+    @if(request()->routeIs('reportes.preview'))
+    <nav class="preventivo-dni-pestanas" aria-label="Modalidad de visualización de documentos">
+        <a href="{{ $urlConDni }}" class="preventivo-dni-pestana {{ $sinDniActivo ? '' : 'activo' }}" aria-current="{{ $sinDniActivo ? 'false' : 'page' }}">Reporte con DNI</a>
+        <a href="{{ $urlSinDni }}" class="preventivo-dni-pestana {{ $sinDniActivo ? 'activo' : '' }}" aria-current="{{ $sinDniActivo ? 'page' : 'false' }}">Reporte sin DNI</a>
+    </nav>
+    @endif
+    @include('reportes.parciales.preventivo-periodica-tabla')
+@endsection

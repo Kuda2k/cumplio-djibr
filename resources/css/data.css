@@ -1,0 +1,1147 @@
+/* Pantallas Data y Dashboard: misma tarjeta (#e7eef2) y cabeceras grises que el Panel. */
+
+[x-cloak] {
+    display: none !important;
+}
+
+.dji-pantalla {
+    position: absolute;
+    top: 84px;
+    left: 160px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 1352px;
+    height: 810px;
+    padding: 18px 28px 22px;
+    overflow: hidden;
+    border-radius: 14px;
+    font-family: "Arimo", Arial, sans-serif;
+    font-size: 12px;
+    color: #1b2a38;
+}
+
+.dji-pantalla__cabecera {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.dji-pantalla__titulo {
+    margin: 0;
+    color: #0070c0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.dji-pantalla__extra {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.dji-pantalla__extra form {
+    margin: 0;
+}
+
+.dji-pantalla__actualizado {
+    color: #16779a;
+    font-size: 12px;
+}
+
+.dji-pantalla__extra select {
+    padding: 3px 8px;
+    border: 1px solid #c5d0d6;
+    border-radius: 10px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.dji-pantalla__cuerpo {
+    flex: 1;
+    min-height: 0;
+    padding: 14px 16px;
+    overflow: auto;
+    border-radius: 0 8px 8px;
+    background: #f7fafc;
+    box-shadow: inset 0 0 0 1px #d5dde2;
+}
+
+.dji-volver {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 4px;
+    background: linear-gradient(#2b93e0, #0a72c4);
+    box-shadow: 0 2px 0 #08497f;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ---- Pestañas ---- */
+
+.dji-anios {
+    display: flex;
+    flex: none;
+    gap: 6px;
+    margin-bottom: -1px;
+}
+
+.dji-anios__tab {
+    box-sizing: border-box;
+    min-width: 110px;
+    padding: 7px 22px;
+    border-radius: 8px 8px 0 0;
+    background: #cfd6db;
+    color: #333;
+    font-family: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.dji-anios__tab--activo {
+    border: 2px solid #141414;
+    border-bottom: 0;
+    background: linear-gradient(#9c9c9c 0%, #6e6e6e 14%, #5e5e5e 100%);
+    color: #fff;
+}
+
+.dji-subtabs {
+    display: flex;
+    flex: none;
+    gap: 4px;
+    padding: 10px 0 8px;
+}
+
+.dji-subtabs__tab {
+    padding: 5px 16px;
+    border-radius: 14px;
+    color: #16779a;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.dji-subtabs__tab--activo {
+    background: #16779a;
+    color: #fff;
+}
+
+/* ---- Tablas ---- */
+
+.dji-nota {
+    margin: 0 0 10px;
+    color: #3b5566;
+}
+
+.dji-nota--ok {
+    padding: 6px 12px;
+    border-radius: 4px;
+    background: #e6f7ee;
+    color: #0a6b34;
+}
+
+.dji-nota--error {
+    padding: 6px 12px;
+    border-radius: 4px;
+    background: #fdecea;
+    color: #a31515;
+}
+
+.dji-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 12px;
+}
+
+.dji-tabla th {
+    padding: 7px 10px;
+    background: #045fb4;
+    color: #fff;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.dji-tabla td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #e3e9ed;
+}
+
+.dji-tabla tbody tr:nth-child(even) {
+    background: #f3f6f9;
+}
+
+.dji-tabla__sub {
+    display: block;
+    color: #6a7a89;
+    font-size: 10px;
+}
+
+.dji-tabla__acciones {
+    white-space: nowrap;
+}
+
+.dji-tabla__vacio {
+    padding: 18px;
+    color: #6a7a89;
+    text-align: center;
+}
+
+.dji-tabla__total td {
+    font-weight: 700;
+}
+
+.dji-tabla--compacta {
+    font-size: 11px;
+}
+
+.dji-tabla--compacta th,
+.dji-tabla--compacta td {
+    padding: 4px 8px;
+}
+
+/* Data acumulada: la tarjeta no se ensancha. La tabla tiene su propio scroll en los dos ejes, con la cabecera fija
+   y las columnas NUMERAL (1.ª) y NOMBRE DEL DECLARANTE (4.ª) fijas a la izquierda. */
+.dji-pantalla__cuerpo--tabla {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.dji-pantalla__cuerpo--tabla > * {
+    flex: none;
+}
+
+.dji-pantalla__cuerpo--tabla > .dji-tabla-scroll {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.dji-tabla-scroll {
+    overflow: auto;
+    border: 1px solid #d5dde2;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.dji-tabla--ancha {
+    min-width: 1900px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 11px;
+}
+
+.dji-tabla--ancha td {
+    white-space: nowrap;
+}
+
+.dji-tabla--ancha thead th {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+}
+
+.dji-tabla--ancha tbody tr {
+    background: #fff;
+}
+
+.dji-tabla--ancha th:nth-child(1),
+.dji-tabla--ancha td:nth-child(1) {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    width: 78px;
+    min-width: 78px;
+    max-width: 78px;
+    background: inherit;
+}
+
+.dji-tabla--ancha th:nth-child(4),
+.dji-tabla--ancha td:nth-child(4) {
+    position: sticky;
+    left: 78px;
+    z-index: 2;
+    min-width: 230px;
+    border-right: 1px solid #c3ced6;
+    background: inherit;
+}
+
+.dji-tabla--ancha thead th:nth-child(1),
+.dji-tabla--ancha thead th:nth-child(4) {
+    z-index: 4;
+    background: #045fb4;
+}
+
+/* ---- Botones y formularios ---- */
+
+.dji-boton {
+    display: inline-block;
+    padding: 4px 12px;
+    border: 1px solid #b7c4cc;
+    border-radius: 4px;
+    background: #fff;
+    color: #1b2a38;
+    font-family: inherit;
+    font-size: 11px;
+    line-height: 16px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.dji-boton--primario {
+    border-color: #0a5ea8;
+    background: linear-gradient(#2b93e0, #0a72c4);
+    color: #fff;
+    font-weight: 700;
+}
+
+.dji-boton--peligro {
+    border-color: #d9a2a2;
+    color: #b00020;
+}
+
+.dji-boton:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.dji-en-linea {
+    display: inline;
+    margin: 0;
+}
+
+.dji-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.dji-filtros label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    color: #1b2a38;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.dji-filtros input,
+.dji-filtros select {
+    padding: 4px 8px;
+    border: 1px solid #c5d0d6;
+    border-radius: 4px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.dji-filtros--feriado {
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #eaf0f4;
+}
+
+.dji-paginas {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 12px;
+}
+
+.dji-paginas a {
+    padding: 3px 9px;
+    border: 1px solid #c5d0d6;
+    border-radius: 4px;
+    background: #fff;
+    color: #16779a;
+    text-decoration: none;
+}
+
+.dji-paginas .dji-paginas__actual {
+    border-color: #16779a;
+    background: #16779a;
+    color: #fff;
+}
+
+.dji-paginas__texto {
+    margin-left: 10px;
+    color: #6a7a89;
+}
+
+/* ---- Modal de carga (cubre la tarjeta) ---- */
+
+.dji-modal {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dji-modal__fondo {
+    position: absolute;
+    inset: 0;
+    background: rgb(10 30 45 / 45%);
+}
+
+.dji-modal__caja {
+    position: relative;
+    box-sizing: border-box;
+    width: 540px;
+    max-height: 92%;
+    padding: 22px 26px;
+    overflow: auto;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 35%);
+}
+
+.dji-modal__titulo {
+    margin: 0 0 14px;
+    color: #0070c0;
+    font-size: 16px;
+}
+
+.dji-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.dji-campo label {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.dji-campo input,
+.dji-campo select {
+    padding: 5px 8px;
+    border: 1px solid #c5d0d6;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.dji-campo input[readonly] {
+    background: #eef2f5;
+    color: #55606b;
+}
+
+.dji-ayuda {
+    margin: 2px 0 0;
+    color: #6a7a89;
+    font-size: 11px;
+}
+
+.dji-aviso {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border: 1px solid #f2750f;
+    border-radius: 6px;
+    background: #fff4e5;
+}
+
+.dji-aviso p {
+    margin: 0 0 6px;
+}
+
+.dji-aviso__confirmar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+}
+
+.dji-resultado {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.dji-resultado h3 {
+    margin: 0 0 6px;
+    font-size: 13px;
+}
+
+.dji-resultado ul {
+    margin: 4px 0;
+    padding-left: 18px;
+}
+
+.dji-resultado--ok {
+    border: 1px solid #05bc57;
+    background: #e6f7ee;
+}
+
+.dji-resultado--error {
+    border: 1px solid #e00000;
+    background: #fdecea;
+}
+
+.dji-resultado__advertencia {
+    margin: 4px 0 0;
+    color: #8a5a00;
+}
+
+.dji-modal__botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* ---- Dashboard (una unica definicion de sus componentes) ---- */
+.dji-dashboard { --dji-db-azul:#086aab; --dji-db-borde:#d4e3ef; --dji-db-sombra:0 5px 17px rgb(26 68 108 / 8%); color:#18344b; }
+.dji-dashboard .dji-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:18px; }
+.dji-dashboard .dji-kpi { display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:16px 18px; border:1px solid var(--dji-db-borde); border-radius:14px; background:linear-gradient(155deg,#fff 0%,#f5faff 100%); box-shadow:var(--dji-db-sombra); }
+.dji-dashboard .dji-kpi__titulo { color:#50687c; font-size:12px; font-weight:600; letter-spacing:.01em; }
+.dji-dashboard .dji-kpi__numero { margin-top:5px; font-size:clamp(27px,2.15vw,35px); font-weight:700; line-height:1.15; font-variant-numeric:tabular-nums; }
+.dji-dashboard .dji-kpi__numero--0 { color:#096aaf; }
+.dji-dashboard .dji-kpi__numero--1 { color:#078d4b; }
+.dji-dashboard .dji-kpi__numero--2 { color:#b9700a; }
+.dji-dashboard .dji-kpi__numero--3 { color:#d13d3d; }
+.dji-dashboard .dji-kpi__pct { margin-top:7px; font-size:12px; color:#516c7e; }
+.dji-dashboard .dji-seccion { margin-bottom:16px; padding:16px 18px 18px; border:1px solid var(--dji-db-borde); border-radius:14px; background:linear-gradient(160deg,#fff,#f9fcff); box-shadow:var(--dji-db-sombra); }
+.dji-dashboard .dji-seccion h2 { margin:0 0 12px; color:#075e9b; font-size:15px; line-height:1.35; font-weight:700; }
+.dji-dashboard .dji-seccion h3 { margin:12px 0 8px; color:#315c7c; font-size:12px; line-height:1.3; font-weight:700; }
+.dji-dashboard .dji-seccion__fila { display:grid; grid-template-columns:minmax(340px,1.35fr) minmax(250px,1.05fr) minmax(220px,.8fr); align-items:stretch; gap:15px; }
+.dji-dashboard .dji-seccion__col { min-width:0; }
+.dji-dashboard .dji-seccion__col--angosta { min-width:0; }
+.dji-dashboard .dji-grafico { position:relative; height:265px; }
+.dji-dashboard .dji-grafico--anual { height:365px; }
+.dji-dashboard .dji-tabla--compacta { width:100%; }
+.dji-dashboard .dji-tabla--compacta th { background:#e6f1fa; color:#205577; }
+.dji-dashboard .dji-tabla--compacta td { padding-block:7px; }
+.dji-dashboard .dji-nota { color:#587387; line-height:1.5; }
+.dji-dashboard .dji-isci { margin:0; padding:12px 14px; border-radius:10px; background:#eff6fc; line-height:1.9; }
+.dji-dashboard .dji-isci__resultado { color:#095e9e; font-weight:700; }
+.dji-dashboard .dji-seccion--observatorio .dji-seccion__fila { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); }
+@media (max-width:1170px) {
+  .dji-dashboard .dji-seccion__fila { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .dji-dashboard .dji-seccion--consolidado .dji-seccion__col:first-child { grid-column:1 / -1; }
+}
+@media (max-width:760px) {
+  .dji-dashboard .dji-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .dji-dashboard .dji-seccion__fila,.dji-dashboard .dji-seccion--observatorio .dji-seccion__fila { grid-template-columns:minmax(0,1fr); }
+  .dji-dashboard .dji-seccion--consolidado .dji-seccion__col:first-child { grid-column:auto; }
+  .dji-dashboard .dji-grafico--anual { height:320px; }
+}
+
+/* ---- Página sin sesión (401) ---- */
+
+.dji-mensaje {
+    position: absolute;
+    top: 300px;
+    left: 481px;
+    box-sizing: border-box;
+    width: 700px;
+    padding: 34px 40px;
+    border-radius: 14px;
+    background: #e7eef2;
+    box-shadow: 0 6px 10px rgb(0 0 0 / 18%);
+    font-family: "Arimo", Arial, sans-serif;
+    text-align: center;
+}
+
+.dji-mensaje__titulo {
+    margin: 0 0 12px;
+    color: #0070c0;
+    font-size: 22px;
+}
+
+.dji-mensaje__texto {
+    margin: 0 0 22px;
+    color: #3b5566;
+    font-size: 14px;
+}
+
+.dji-mensaje__boton {
+    padding: 8px 22px;
+    font-size: 13px;
+}
+
+/* Casilla «Global» del formulario de feriados (solo para quien edita feriados globales). */
+.dji-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+/* DATA V2 - navegación, filtros y tablas institucionales */
+.dji-data-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+.dji-data-toolbar .dji-anios{margin-bottom:0;flex-wrap:wrap}
+.dji-data-toolbar .dji-volver{margin-left:auto}
+.dji-tabla--cargas th{white-space:normal;text-align:center;vertical-align:middle;min-width:115px}
+.dji-tabla--cargas td{text-align:center;vertical-align:middle}
+.dji-tabla--cargas th:first-child{min-width:45px}
+.dji-icon-action{display:inline-flex;align-items:center;justify-content:center;min-width:27px;min-height:27px;margin:2px;padding:3px 5px;border:1px solid #b9d5ec;border-radius:5px;background:#f0f7fc;color:#075fa7;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.dji-icon-action:hover,.dji-icon-action:focus-visible{background:#dceefa;border-color:#158ccf}
+.dji-icon-action--danger{color:#b21c2e;background:#fff4f4;border-color:#efccd0}
+.dji-orden{color:#fff;margin-left:8px;font-size:16px;text-decoration:none}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.dji-tabla--ancha thead th{background:#045fb4}
+@media(max-width:900px){.dji-data-toolbar{align-items:flex-start}.dji-anios__tab{min-width:auto;padding-inline:12px}}
+
+/* DJI Data V3.3 — aislamiento: solo dentro de la pantalla Data.
+   Estilo institucional azul; no altera CORE, GIA ni el panel superior DJI. */
+[data-testid="pantalla-data"] .dji-tabla {
+  font-family: "Arimo", Arial, sans-serif;
+  color:#173e5a; font-size:12px; border-collapse:collapse;
+}
+[data-testid="pantalla-data"] .dji-tabla thead th {
+  background:#0862ac; color:#fff; font-weight:700; padding:8px 10px;
+  border-right:1px solid rgba(255,255,255,.14);
+}
+[data-testid="pantalla-data"] .dji-tabla tbody tr:nth-child(odd){background:#fff}
+[data-testid="pantalla-data"] .dji-tabla tbody tr:nth-child(even){background:#eaf2fa}
+[data-testid="pantalla-data"] .dji-tabla tbody tr:hover{background:#dcecf8}
+[data-testid="pantalla-data"] .dji-tabla tbody td{border-bottom:1px solid #d9e5ef;padding:6px 10px}
+[data-testid="pantalla-data"] .dji-tabla--cargas tbody td{height:31px;padding:4px 8px}
+[data-testid="pantalla-data"] .dji-icon-action {
+  width:29px;height:29px;min-width:29px;min-height:29px;
+  border-radius:4px;background:#eff7ff;border:1px solid #a8cde7;
+  color:#0862ac;vertical-align:middle;padding:4px;
+}
+[data-testid="pantalla-data"] .dji-icon-action svg{display:block;flex:none}
+[data-testid="pantalla-data"] .dji-icon-action--danger{color:#c73333;background:#fff6f6;border-color:#eac0c0}
+[data-testid="pantalla-data"] .dji-icon-action:hover{background:#daedfb}
+
+
+
+
+/* DJI Data V3.5 — estilos encapsulados, sin afectar panel ni CORE. */
+[data-testid="pantalla-data"] {
+ --dji-azul:#075a94; --dji-azul-claro:#0877b4; --dji-borde:#d4e5f0;
+ font-family:"Arimo",Arial,sans-serif; color:#173a54; font-size:12px;
+}
+[data-testid="pantalla-data"] .dji-anios__tab {font-family:inherit;font-weight:600;font-size:13px;min-width:92px;padding:8px 14px;background:linear-gradient(180deg,#edf5fa,#d9e8f2);color:#22516e;border:1px solid #c6d9e5;border-radius:9px 9px 0 0;box-shadow:none}
+[data-testid="pantalla-data"] .dji-anios__tab--activo{background:linear-gradient(180deg,#0b8ec2,#05547f);color:white;border-color:#116e9d}
+[data-testid="pantalla-data"] .dji-subtabs__tab{font:600 12px "Arimo",Arial,sans-serif;color:#165477;border-radius:20px;padding:7px 14px}
+[data-testid="pantalla-data"] .dji-subtabs__tab--activo{color:#fff;background:linear-gradient(120deg,#08658f,#13a1c1);box-shadow:0 2px 5px #17668c29}
+[data-testid="pantalla-data"] .dji-volver{border-radius:7px;background:linear-gradient(180deg,#0788c5,#075b9e);font:600 12px "Arimo",Arial,sans-serif}
+[data-testid="pantalla-data"] .dji-tabla{font:400 11.5px/1.35 "Arimo",Arial,sans-serif;width:100%;table-layout:auto}
+[data-testid="pantalla-data"] .dji-tabla th{font:700 11.5px/1.3 "Arimo",Arial,sans-serif;background:linear-gradient(180deg,#086eaf,#064e89);color:#fff;text-transform:none}
+[data-testid="pantalla-data"] .dji-tabla td{font:400 11.5px/1.3 "Arimo",Arial,sans-serif}
+[data-testid="pantalla-data"] .dji-tabla--cargas th:first-child,[data-testid="pantalla-data"] .dji-tabla--cargas td:first-child{width:52px;min-width:52px;max-width:52px;padding-inline:5px}
+[data-testid="pantalla-data"] .dji-tabla--cargas th{min-width:0}
+[data-testid="pantalla-data"] .dji-tabla__acciones{white-space:nowrap;text-align:center}
+[data-testid="pantalla-data"] .dji-icon-action{width:26px;height:26px;min-width:26px;min-height:26px;padding:4px;box-shadow:none}
+[data-testid="pantalla-data"] .dji-icon-action[disabled]{opacity:.48;cursor:not-allowed;filter:grayscale(1);background:#edf0f2;border-color:#c9ced2;color:#66727a}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[data-testid="pantalla-data"] .dji-tabla-scroll{width:100%;overflow:auto;scrollbar-width:thin}
+[data-testid="pantalla-data"] .dji-tabla--ancha{min-width:0;width:100%;table-layout:fixed;border-collapse:collapse;font-size:9px}
+[data-testid="pantalla-data"] .dji-tabla--ancha th,[data-testid="pantalla-data"] .dji-tabla--ancha td{position:static!important;left:auto!important;min-width:0!important;max-width:none!important;width:auto!important;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.25;font-size:9px;padding:4px 2px;text-align:center}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(4),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(4){width:11.7%!important;text-align:left}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(1),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(1){width:3%!important}
+[data-testid="pantalla-data"] .dji-tabla--ancha th{font-size:9px;padding:5px 2px;text-transform:none}
+@media(max-width:1200px){[data-testid="pantalla-data"] .dji-tabla--ancha{min-width:1150px}}
+
+/* DJI Data V3.6: ajustes encapsulados, sin tocar el panel institucional ni GIA */
+
+
+
+
+
+
+
+
+
+
+[data-testid="pantalla-data"] .dji-tabla--ancha{min-width:1900px;font-family:Arimo,Arial,sans-serif}
+[data-testid="pantalla-data"] .dji-tabla--ancha thead th{position:sticky;top:0;z-index:3;text-align:center;vertical-align:middle;text-transform:none;white-space:normal;line-height:1.25;font-size:11px;background:linear-gradient(180deg,#087da9 0%,#08598e 100%);color:#fff;border-right:1px solid rgb(255 255 255 / 18%);height:37px}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(1),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(1){position:static;left:auto;width:48px;min-width:48px;max-width:48px}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(4),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(4){position:static;left:auto;min-width:230px;border-right:0}
+[data-testid="pantalla-data"] .dji-tabla--ancha tbody tr:nth-child(even){background:#eaf2f9}
+[data-testid="pantalla-data"] .dji-tabla--ancha tbody td{background:transparent;border-right:1px solid #d8e3ed;vertical-align:middle}
+[data-testid="pantalla-data"] .dji-tabla-scroll{flex:1 1 auto;min-height:340px;height:calc(100dvh - 445px);max-height:calc(100dvh - 330px);overflow:auto;scrollbar-gutter:stable}
+[data-testid="pantalla-data"] .dji-pantalla__cuerpo--tabla{min-height:min(590px,calc(100dvh - 320px));height:auto;overflow:visible}
+[data-testid="pantalla-data"] .dji-paginas{margin-top:9px;gap:5px;justify-content:flex-end;flex-wrap:wrap}
+[data-testid="pantalla-data"] .dji-paginas a{padding:5px 11px;border:1px solid #b3d0e4;border-radius:5px;background:#fff;font-weight:600;color:#075d91}
+[data-testid="pantalla-data"] .dji-paginas .dji-paginas__actual{background:#0a779d;color:#fff}
+[data-testid="pantalla-data"] .dji-fecha-hora{display:inline-flex;flex-direction:column;gap:2px;align-items:center;white-space:nowrap;line-height:1.2;font-size:11px}
+[data-testid="pantalla-data"] .dji-tabla--cargas th,[data-testid="pantalla-data"] .dji-tabla--cargas td{text-align:center;vertical-align:middle}
+[data-testid="pantalla-data"] .dji-tabla--cargas th:first-child,[data-testid="pantalla-data"] .dji-tabla--cargas td:first-child{width:42px;min-width:42px;max-width:42px}
+[data-testid="pantalla-data"] .dji-validacion-overlay{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:rgb(8 28 48 / 63%);padding:20px}
+[data-testid="pantalla-data"] .dji-validacion-overlay:target{display:flex}
+[data-testid="pantalla-data"] .dji-validacion-panel{max-width:620px;width:min(100%,620px);max-height:85vh;overflow:auto;padding:22px 26px;border-radius:12px;background:white;color:#163c5c;text-align:left;box-shadow:0 25px 60px #102f5370}
+[data-testid="pantalla-data"] .dji-validacion-titulo{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #cce0ec;margin-bottom:14px}
+[data-testid="pantalla-data"] .dji-validacion-titulo h3{margin:0 0 10px;font-size:16px}
+[data-testid="pantalla-data"] .dji-validacion-titulo a{white-space:nowrap;color:#075b8c;font-weight:600}
+[data-testid="pantalla-data"] .dji-icon-action--validacion{color:#0b70aa}
+@media(max-width:1350px){}
+
+/* DJI Data V3.7 — alcance estrictamente encapsulado; no cambia cabecera institucional */
+[data-testid="pantalla-data"] .dji-volver{color:#fff!important;font-weight:700!important;text-shadow:0 1px 1px #003250;background:linear-gradient(180deg,#13a7d7 0%,#006a9f 50%,#034973 100%);border:1px solid #0577a9;box-shadow:0 2px 5px #053f6470, inset 0 1px 0 #ffffff80;padding:8px 18px}
+[data-testid="pantalla-data"] .dji-volver:hover{background:linear-gradient(180deg,#19b9e2,#075887);color:#fff!important}
+
+
+
+
+
+
+
+
+
+
+
+
+
+[data-testid="pantalla-data"] .dji-tabla-scroll{width:100%;max-width:100%;overflow-x:hidden!important;overflow-y:auto!important;max-height:calc(100dvh - 405px);min-height:340px}
+[data-testid="pantalla-data"] .dji-tabla--ancha{table-layout:fixed!important;width:100%!important;min-width:0!important;max-width:100%!important;border-collapse:separate;border-spacing:0}
+[data-testid="pantalla-data"] .dji-tabla--ancha th,[data-testid="pantalla-data"] .dji-tabla--ancha td{box-sizing:border-box;position:static;min-width:0!important;max-width:none!important;width:auto;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;padding:5px 3px;font:400 clamp(10px,.71vw,12px)/1.25 "Arimo",Arial,sans-serif;text-align:center;vertical-align:middle;border-right:1px solid #caddeb!important}
+[data-testid="pantalla-data"] .dji-tabla--ancha th{position:sticky!important;top:0!important;z-index:5;vertical-align:middle!important;text-align:center!important;font-weight:700!important;font-size:clamp(9px,.67vw,11.5px)!important;line-height:1.23!important;background:linear-gradient(180deg,#097cb0,#064f83)!important;color:#fff;box-shadow:0 2px 0 #bad7e5}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(1),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(1){width:3.8%!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(2),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(2){width:5.5%!important}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(3),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(3){width:6.5%!important}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(4),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(4){width:11.7%!important;text-align:left}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(4){text-align:center!important}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(5),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(5){width:11%!important}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(6),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(6){width:5%!important}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(7),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(7){width:6.5%!important}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(8),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(8){width:5%!important}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(9),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(9),[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(10),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(10),[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(11),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(11){width:6.5%!important}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(12),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(12){width:8%!important}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(13),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(13){width:8%!important}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(14),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(14){width:6%!important}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(15),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(15){width:4%!important}
+[data-testid="pantalla-data"] .dji-tabla--ancha th:nth-child(16),[data-testid="pantalla-data"] .dji-tabla--ancha td:nth-child(16){width:5%!important}
+
+
+
+
+[data-testid="pantalla-data"] .dji-tabla--feriados{width:100%;font:400 12px/1.45 "Arimo",Arial,sans-serif}
+[data-testid="pantalla-data"] .dji-tabla--feriados th,[data-testid="pantalla-data"] .dji-tabla--feriados td{text-align:center;vertical-align:middle;font:inherit;padding:8px 10px}
+[data-testid="pantalla-data"] .dji-tabla--feriados th{font-weight:700;color:#fff}
+[data-testid="pantalla-data"] .dji-orden-accion{color:#0b658f}
+@media(max-width:1200px){[data-testid="pantalla-data"] .dji-tabla--ancha th,[data-testid="pantalla-data"] .dji-tabla--ancha td{font-size:10px}}
+
+/* === DJI DATA ACUMULADA V2R7: DISTRIBUCION APROBADA ===
+   Única sección consolidada para la franja de filtros; sin cambios de lógica.
+   Fila superior: búsqueda (izq.) + oportunidad (centro-dcha) + resumen (dcha).
+   Fila inferior: años (4) + mes inicio + mes cese + mes presentación.
+   Estado DJI inmediatamente debajo de Oportunidad. Los indicadores ocupan
+   proporcionalmente la altura util del panel, sin desbordar los filtros. */
+[data-testid="pantalla-data"] .dji-acum-filtros {
+  display: grid;
+  grid-template-columns: 170px repeat(3, 210px) 202px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: start;
+  gap: 7px 6px;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 9px;
+  padding: 9px 11px;
+  border: 1px solid #c9deed;
+  border-radius: 10px;
+  background: #ecf5fa;
+}
+[data-testid="pantalla-data"] .dji-acum-buscar {
+  grid-column: 1 / 5;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  color: #064a7f;
+  font-size: 11px;
+  font-weight: 700;
+}
+[data-testid="pantalla-data"] .dji-acum-buscar input {
+  flex: 1 1 290px;
+  max-width: 440px;
+  min-width: 120px;
+  padding: 7px 10px;
+  border: 1px solid #a8c4d6;
+  border-radius: 5px;
+}
+[data-testid="pantalla-data"] .dji-buscar-submit {
+  flex: none;
+  padding: 7px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+[data-testid="pantalla-data"] .dji-limpiar-total {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  padding: 7px 11px;
+  border: 1px solid #a8c7dc;
+  border-radius: 6px;
+  background: #fff;
+  color: #07578b;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+}
+[data-testid="pantalla-data"] .dji-limpiar-total:hover {background: #dceef8}
+
+/* El wrapper solo distribuye los fieldsets ya existentes: no se crean controles. */
+[data-testid="pantalla-data"] .dji-acum-linea {display: contents}
+[data-testid="pantalla-data"] .dji-acum-linea > .dji-acum-grupo:nth-child(1) {
+  grid-column: 1;
+  grid-row: 2;
+}
+[data-testid="pantalla-data"] .dji-acum-linea > .dji-acum-grupo:nth-child(2) {
+  grid-column: 2;
+  grid-row: 2;
+}
+[data-testid="pantalla-data"] .dji-acum-linea > .dji-acum-grupo:nth-child(3) {
+  grid-column: 3;
+  grid-row: 2;
+}
+[data-testid="pantalla-data"] .dji-acum-linea > .dji-acum-grupo:nth-child(4) {
+  grid-column: 4;
+  grid-row: 2;
+}
+[data-testid="pantalla-data"] .dji-acum-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  box-sizing: border-box;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px 5px;
+  border: 1px solid #c7dce9;
+  border-radius: 7px;
+  background: #f7fbfe;
+}
+[data-testid="pantalla-data"] .dji-acum-grupo legend {
+  padding: 0 3px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #075b9c;
+}
+/* Año: exactamente 4 por fila. */
+[data-testid="pantalla-data"] .dji-acum-linea > .dji-acum-grupo:first-child {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(24px, auto);
+  gap: 2px;
+}
+[data-testid="pantalla-data"] .dji-acum-linea > .dji-acum-grupo:first-child .dji-chip {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+[data-testid="pantalla-data"] .dji-acum-linea > .dji-acum-grupo:first-child .dji-chip span {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 1px;
+  text-align: center;
+  font-size: 11px;
+  white-space: nowrap;
+}
+/* Meses: mismo ancho, letras y altura en los 3 grupos. */
+[data-testid="pantalla-data"] .dji-acum-grupo--meses {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: minmax(24px, auto);
+  column-gap: 2px;
+  row-gap: 3px;
+}
+[data-testid="pantalla-data"] .dji-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  cursor: pointer;
+}
+/* Casilla nativa dentro de label: todos los grupos comparten el mismo clic. */
+[data-testid="pantalla-data"] .dji-chip input[type="checkbox"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+[data-testid="pantalla-data"] .dji-chip span {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: 4px 6px;
+  border: 1px solid #b8cde3;
+  border-radius: 4px;
+  background: #e4edf6;
+  color: #164c77;
+  font-size: 11px;
+  user-select: none;
+}
+[data-testid="pantalla-data"] .dji-acum-grupo--meses .dji-chip {
+  display: block;
+  width: 100%;
+}
+[data-testid="pantalla-data"] .dji-acum-grupo--meses .dji-chip span {
+  display: block;
+  width: 100%;
+  padding: 4px 0;
+  text-align: center;
+  font-size: 11px;
+}
+[data-testid="pantalla-data"] .dji-chip input:checked + span {
+  border-color: #075487;
+  background: #076eae;
+  color: #fff;
+}
+[data-testid="pantalla-data"] .dji-chip input:focus-visible + span {
+  outline: 2px solid #ff9b22;
+  outline-offset: 1px;
+}
+[data-testid="pantalla-data"] .dji-chip--estado span {
+  font-size: 11px;
+  white-space: normal;
+  text-align: left;
+}
+/* Oportunidad sobre Estado DJI; ambos a la altura de la fila Buscar. */
+[data-testid="pantalla-data"] .dji-acum-filtros-derecha {
+  grid-column: 5;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 3px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+[data-testid="pantalla-data"] .dji-acum-filtros-derecha .dji-acum-grupo {
+  gap: 3px;
+  width: 100%;
+  padding: 3px 4px;
+}
+[data-testid="pantalla-data"] .dji-acum-filtros-derecha .dji-chip span {
+  padding: 4px 5px;
+  font-size: 11px;
+}
+[data-testid="pantalla-data"] .dji-acum-grupo--estados {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 3px;
+}
+[data-testid="pantalla-data"] .dji-acum-grupo--estados .dji-chip span {
+  padding: 4px 5px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* G1 + panel azul: anchura compacta, ALTURA proportional al lienzo. */
+[data-testid="pantalla-data"] .dji-acum-resumen {
+  grid-column: 6;
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: stretch;
+  justify-self: end;
+  gap: 7px;
+  box-sizing: border-box;
+  width: min(100%, 344px);
+  height: 100%;
+  min-height: 122px;
+  margin: 0;
+}
+[data-testid="pantalla-data"] .dji-acum-resumen .dji-acum-barras,
+[data-testid="pantalla-data"] .dji-acum-resumen .dji-acum-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 7px 5px;
+  overflow: hidden;
+  border-radius: 7px;
+  text-align: center;
+}
+[data-testid="pantalla-data"] .dji-acum-barras {
+  order: 1;
+  border: 1px solid #d4e5ed;
+  background: #fff;
+}
+[data-testid="pantalla-data"] .dji-acum-total {
+  order: 2;
+  color: #fff;
+  background: linear-gradient(125deg, #07548f, #0b8cc3);
+}
+[data-testid="pantalla-data"] .dji-acum-total strong {font-size: 25px}
+[data-testid="pantalla-data"] .dji-acum-total small {
+  opacity: .88;
+  font-size: 11px;
+  line-height: 1.3;
+}
+[data-testid="pantalla-data"] .dji-acum-barras__titulo {
+  font-size: 11px;
+  font-weight: 700;
+  color: #07598a;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+[data-testid="pantalla-data"] .dji-acum-barras__columnas {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 1px;
+  width: 100%;
+  min-width: 0;
+}
+[data-testid="pantalla-data"] .dji-acum-barra {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  color: #174d79;
+  font-size: 11px;
+}
+[data-testid="pantalla-data"] .dji-acum-barra-svg {
+  display: block;
+  flex: none;
+  width: 19px;
+  height: 38px;
+}
+[data-testid="pantalla-data"] .dji-acum-barra-svg__pista {fill: #e7eff6}
+[data-testid="pantalla-data"] .dji-acum-barra-svg__valor {fill: #0b78ab}
+/* Estados de la tabla: se mantienen sin alterar su semántica. */
+[data-testid="pantalla-data"] .dji-dato-estado-v38 {
+  display: inline-flex;
+  position: static;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 3px 5px;
+  border-radius: 5px;
+  font-size: inherit;
+  font-weight: 400 !important;
+  line-height: 1.3;
+  text-align: center;
+  vertical-align: middle;
+  white-space: normal;
+  word-break: normal;
+}
+[data-testid="pantalla-data"] .dji-dato-estado-v38--presentado {
+  border: 1px solid #94d4b1;
+  background: #d8f5e4;
+  color: #0b633c;
+}
+[data-testid="pantalla-data"] .dji-dato-estado-v38--tardia {
+  border: 1px solid #e8ca75;
+  background: #fff0bd;
+  color: #86510a;
+}
+[data-testid="pantalla-data"] .dji-dato-estado-v38--no-presentado {
+  border: 1px solid #f1adb4;
+  background: #ffe1e4;
+  color: #9f1b29;
+}
+/* Adaptación responsiva: sin afectar el diseño de escritorio aprobado. */
+@media (max-width: 1430px) {
+  [data-testid="pantalla-data"] .dji-acum-filtros {
+    grid-template-columns: 160px repeat(3, 196px) 198px minmax(0, 1fr);
+  }
+  [data-testid="pantalla-data"] .dji-acum-resumen {width: min(100%, 320px)}
+}
+@media (max-width: 1260px) {
+  [data-testid="pantalla-data"] .dji-acum-filtros {
+    grid-template-columns: 160px repeat(3, 196px) 198px;
+    grid-template-rows: auto auto auto;
+  }
+  [data-testid="pantalla-data"] .dji-acum-resumen {
+    grid-column: 4 / 6;
+    grid-row: 3;
+    justify-self: end;
+    width: 344px;
+    min-height: 112px;
+  }
+}
+@media (max-width: 1080px) {
+  [data-testid="pantalla-data"] .dji-acum-filtros {
+    grid-template-columns: 160px repeat(2, 196px);
+    grid-template-rows: auto auto auto auto;
+  }
+  [data-testid="pantalla-data"] .dji-acum-buscar {grid-column: 1 / 4;grid-row: 1;flex-wrap: wrap}
+  [data-testid="pantalla-data"] .dji-acum-linea > .dji-acum-grupo:nth-child(1) {grid-column: 1;grid-row: 2}
+  [data-testid="pantalla-data"] .dji-acum-linea > .dji-acum-grupo:nth-child(2) {grid-column: 2;grid-row: 2}
+  [data-testid="pantalla-data"] .dji-acum-linea > .dji-acum-grupo:nth-child(3) {grid-column: 3;grid-row: 2}
+  [data-testid="pantalla-data"] .dji-acum-linea > .dji-acum-grupo:nth-child(4) {grid-column: 2;grid-row: 3}
+  [data-testid="pantalla-data"] .dji-acum-filtros-derecha {grid-column: 3;grid-row: 3}
+  [data-testid="pantalla-data"] .dji-acum-resumen {grid-column: 2 / 4;grid-row: 4;width:344px}
+}
+@media (max-width: 650px) {
+  [data-testid="pantalla-data"] .dji-acum-filtros {display:flex;flex-direction:column;gap:8px}
+  [data-testid="pantalla-data"] .dji-acum-linea {display:flex;flex-wrap:wrap;gap:7px}
+  [data-testid="pantalla-data"] .dji-acum-buscar {width:100%}
+  [data-testid="pantalla-data"] .dji-acum-grupo,
+  [data-testid="pantalla-data"] .dji-acum-filtros-derecha {max-width:100%}
+  [data-testid="pantalla-data"] .dji-acum-resumen {width:min(100%,344px);height:auto}
+}

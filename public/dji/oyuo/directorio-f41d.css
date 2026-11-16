@@ -1,0 +1,96 @@
+/* F41D V6 — Estilos encapsulados del directorio, sin navegación ni botón Regresar. */
+.dji-oyuo {
+  --oyuo-blue:#0966a5; --oyuo-ink:#123047; --oyuo-line:#c9e1ee;
+  width:100%;max-width:none;box-sizing:border-box;font-family:inherit;
+}
+.dji-oyuo *, .dji-oyuo *::before, .dji-oyuo *::after {box-sizing:border-box}
+.dji-oyuo__hero {
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+  margin:6px 0 8px;padding:12px 16px;min-height:84px;
+  background:linear-gradient(110deg,#063b69,#087bb6);color:#fff;
+  border-radius:9px;box-shadow:0 4px 12px #164e7022;
+}
+.dji-oyuo__heading{flex:1;min-width:0}
+.dji-oyuo__hero h2{color:#fff;margin:3px 0 0;font-size:15px;font-weight:750;line-height:1.35}
+.dji-oyuo__eyebrow{font-size:10px;font-weight:800;letter-spacing:.12em;color:#d8effe;margin:0}
+.dji-oyuo__catalog-badge{
+  display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:5px 10px;
+  border:1px solid #b2e0f380;background:#ffffff16;color:#f4fcff;
+  border-radius:999px;font-size:11px;font-weight:600;line-height:1.3;
+}
+.dji-oyuo__catalog-dot{display:inline-block;flex:0 0 7px;width:7px;height:7px;background:#71e9b6;border-radius:50%}
+.dji-oyuo__stats{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}
+.dji-oyuo__stats>div{min-width:85px;text-align:center;padding:9px 11px;border:1px solid #ffffff3d;border-radius:8px;background:#ffffff18}
+.dji-oyuo__stats strong{display:block;font-size:21px;line-height:1.2;color:#fff}
+.dji-oyuo__stats span{font-size:10px;color:#f0f7fe}
+.dji-oyuo__panel{background:#fff;border:1px solid var(--oyuo-line);border-radius:8px;overflow:hidden}
+.dji-oyuo__filters{display:flex;align-items:end;flex-wrap:wrap;gap:8px;padding:10px 12px;background:#eaf5fb;border-bottom:1px solid #c8e2f2}
+.dji-oyuo__filters label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;color:#39576e;flex:0 0 auto}
+.dji-oyuo__filters .dji-oyuo__search{flex:1 1 270px;min-width:180px}
+.dji-oyuo__filters .dji-oyuo__status-select{flex:0 1 160px;min-width:120px}
+.dji-oyuo__filters input,.dji-oyuo__filters select{width:100%;height:35px;padding:6px 9px;border:1px solid #bed9e9;border-radius:6px;background:#fff;color:var(--oyuo-ink);font:inherit;font-weight:450}
+.dji-oyuo__filters input:focus,.dji-oyuo__filters select:focus{outline:2px solid #80bde7;outline-offset:1px}
+/* Una misma base para todas las acciones editables del directorio. */
+.dji-oyuo .dji-oyuo__primary,.dji-oyuo .dji-oyuo__save {
+  display:inline-flex;align-items:center;justify-content:center;height:35px;min-height:35px;
+  padding:0 13px;border:1px solid #0877a9;border-radius:6px;
+  background:linear-gradient(#10a4d1,#00618f);color:#fff;
+  text-decoration:none;font-family:inherit;font-size:12px;font-weight:700;line-height:1.2;
+  box-shadow:0 2px 4px #063b5e25;white-space:nowrap;cursor:pointer;
+}
+.dji-oyuo .dji-oyuo__secondary{display:inline-flex;align-items:center;justify-content:center;height:35px;min-height:35px;padding:0 12px;border:1px solid #a7cde5;border-radius:6px;background:#fff;color:#09578a;text-decoration:none;font-family:inherit;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap}
+.dji-oyuo .dji-oyuo__primary:hover,.dji-oyuo .dji-oyuo__save:hover{filter:brightness(1.08)}
+.dji-oyuo__scroll{overflow-x:auto}
+.dji-oyuo .dji-oyuo__table{width:100%;min-width:1040px;table-layout:auto;border-collapse:collapse}
+/* Todos los títulos: centrados horizontal y verticalmente. */
+.dji-oyuo .dji-oyuo__table thead th{
+  background:var(--oyuo-blue);color:#fff;text-align:center!important;vertical-align:middle!important;
+  font-family:inherit;font-size:12px;font-weight:700;line-height:1.35;
+  padding:10px 12px;border-right:1px solid #ffffff25;white-space:normal;
+}
+.dji-oyuo .dji-oyuo__table tbody td{
+  font-family:inherit;font-size:12px;line-height:1.45;padding:8px 12px;
+  vertical-align:middle!important;border-bottom:1px solid #e7f0f6;color:#203b50;
+}
+.dji-oyuo .dji-oyuo__table tbody tr:nth-child(even){background:#eaf2f9}
+.dji-oyuo .dji-oyuo__table tbody tr:hover{background:#e4f2fb}
+/* ID, DNI, cargo, selector de OyUO y estado: ambos ejes al centro. */
+.dji-oyuo .dji-oyuo__table tbody td:nth-child(1),
+.dji-oyuo .dji-oyuo__table tbody td:nth-child(3),
+.dji-oyuo .dji-oyuo__table tbody td:nth-child(4),
+.dji-oyuo .dji-oyuo__table tbody td:nth-child(5),
+.dji-oyuo .dji-oyuo__table tbody td:nth-child(6){text-align:center!important;vertical-align:middle!important}
+.dji-oyuo .dji-oyuo__table tbody td:nth-child(1){width:48px;color:#6b879d}
+.dji-oyuo .dji-oyuo__mono{white-space:nowrap;font-variant-numeric:tabular-nums}
+.dji-oyuo .dji-oyuo__cargo,.dji-oyuo .dji-oyuo__name{font-weight:400!important;text-transform:none!important}
+/* Nombre: justificado horizontalmente, centrado verticalmente; conserva legibilidad en una sola línea. */
+.dji-oyuo .dji-oyuo__table tbody td.dji-oyuo__name{text-align:justify!important;text-align-last:left;vertical-align:middle!important;hyphens:none}
+.dji-oyuo .dji-oyuo__assign-cell{min-width:320px;width:32%;overflow:visible}
+.dji-oyuo .dji-oyuo__assign-form{display:flex;gap:6px;align-items:center;justify-content:center;width:100%}
+.dji-oyuo .dji-oyuo__combobox{min-width:120px;flex:1;position:relative}
+.dji-oyuo [data-oyuo-search]{width:100%;height:33px;padding:5px 9px;border:1px solid #b8d5e9;border-radius:6px;background:#fff;color:#17415c;font:inherit;font-weight:400;text-align:center}
+.dji-oyuo [data-oyuo-search]:focus{outline:2px solid #58aee1;outline-offset:1px}
+.dji-oyuo .dji-oyuo__save{height:33px;min-height:33px;font-size:11px;padding:0 10px}
+.dji-oyuo__choices{position:absolute;z-index:80;top:calc(100% + 3px);left:0;right:0;max-height:230px;overflow:auto;background:#fff;border:1px solid #b8d5e9;box-shadow:0 8px 24px #123b5f30;border-radius:7px;padding:4px}
+.dji-oyuo__choices[hidden]{display:none}
+.dji-oyuo__choices button{display:block;width:100%;font:inherit;text-align:left;border:0;background:transparent;padding:8px;color:#10436c;border-radius:4px;cursor:pointer;white-space:normal}
+.dji-oyuo__choices button:hover,.dji-oyuo__choices button:focus{background:#d9efff}
+.dji-oyuo__choices button[hidden]{display:none}
+.dji-oyuo__noresults{display:block;padding:9px;color:#667}
+.dji-oyuo__noresults[hidden]{display:none}
+.dji-oyuo__pill{display:inline-block;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:400!important;white-space:nowrap}
+.dji-oyuo__pill--pending{color:#926314;background:#fff5dc}
+.dji-oyuo__pill--linked{color:#147451;background:#e4f8ef}
+.dji-oyuo__alert,.dji-oyuo__notice{padding:10px 13px;margin:7px 0;border-radius:6px;background:#fff2ed;border:1px solid #f4c0a3;color:#8b421d}
+.dji-oyuo__notice{background:#e8f7ec;border-color:#b7dfc6;color:#176741}
+.dji-oyuo__empty{text-align:center!important;padding:30px!important;color:#637689!important}
+.dji-oyuo__footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;color:#607589;font-size:11px;flex-wrap:wrap}
+/* El desplegable JS se portaliza a body para no quedar recortado por la grilla. */
+.dji-oyuo-floating-options{position:fixed!important;z-index:2147483000!important;max-height:min(270px,45vh)!important;overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box;background:#fff!important;border:1px solid #90bbd7!important;box-shadow:0 12px 30px #062e5260!important;border-radius:7px!important;padding:4px!important}
+.dji-oyuo-floating-options[hidden]{display:none!important}
+.dji-oyuo-floating-options [data-oyuo-choice]{display:block;width:100%;text-align:left;background:#fff;color:#173d5c;border:0;border-radius:4px;padding:9px 11px;cursor:pointer;font-family:inherit;font-size:12px;line-height:1.35;white-space:normal}
+.dji-oyuo-floating-options [data-oyuo-choice]:hover,.dji-oyuo-floating-options [data-oyuo-choice]:focus{background:#d9efff;outline:1px solid #8ec6e9}
+.dji-oyuo-floating-options [data-oyuo-choice][hidden]{display:none!important}
+.dji-oyuo-floating-options [data-oyuo-noresults]{display:block;padding:11px;color:#59718a;font-size:12px}
+.dji-oyuo-floating-options [data-oyuo-noresults][hidden]{display:none!important}
+@media(max-width:850px){.dji-oyuo__hero{align-items:flex-start;flex-direction:column}.dji-oyuo__stats{width:100%}.dji-oyuo__stats>div{flex:1}.dji-oyuo__filters{align-items:stretch}.dji-oyuo__catalog-badge{white-space:normal}}

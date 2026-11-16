@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+
+/* Fuentes autohospedadas (PLAN §3.3): nada de Google Fonts por URL, rompe la CSP. */
+@import '@fontsource/arimo/latin-400.css';
+@import '@fontsource/arimo/latin-700.css';
+@import '@fontsource/roboto-condensed/latin-400.css';
+@import '@fontsource/roboto-condensed/latin-700.css';
+
+@import './panel.css';
+@import './data.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Arimo', Arial, Helvetica, sans-serif;
+    --font-condensed: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
+}

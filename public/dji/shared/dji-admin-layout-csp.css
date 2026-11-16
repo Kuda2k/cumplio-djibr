@@ -1,0 +1,54 @@
+* { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+        body {
+            min-height: 100vh;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            background: radial-gradient(circle at top center, rgba(17,132,184,.13), transparent 36%), linear-gradient(180deg, #061825 0%, #03111c 100%);
+            overflow-x: hidden;
+        }
+        .cmp-shell { min-height: 100vh; }
+        .cmp-topbar {
+            min-height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 0 30px;
+            background: #08283d;
+            border-bottom: 1px solid rgba(74,205,255,.22);
+        }
+        .cmp-topbar__brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .cmp-topbar__logo { width: 48px; height: 48px; object-fit: contain; display: block; flex: 0 0 auto; }
+        .cmp-topbar__logo { border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.16); }
+        @media (max-width: 760px) {
+            .cmp-topbar { padding: 12px 16px; min-height: 72px; }
+            .cmp-topbar__title { white-space: normal; font-size: 16px; line-height: 1.2; }
+            .cmp-topbar__right { align-self: flex-start; }
+            .cmp-topbar__version { font-size: 11px; }
+        }
+        .cmp-topbar__title {
+            color: #ffffff;
+            font-size: 20px;
+            line-height: 1.05;
+            font-weight: 900;
+            letter-spacing: -.02em;
+            text-shadow: 0 2px 0 rgba(0,0,0,.28);
+            white-space: nowrap;
+        }
+        .cmp-topbar__subtitle { margin-top: 5px; color: rgba(214,243,255,.95); font-size: 11px; font-weight: 800; }
+        .cmp-topbar__right { display: flex; align-items: center; justify-content: flex-end; flex: 0 0 auto; }
+        .cmp-topbar__version {
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 400;
+            white-space: nowrap;
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            padding: 0;
+            border-radius: 0;
+        }
+        .cmp-main { padding: 12px 24px 72px; }
+        .compliance-admin-wrap { max-width: 1470px; margin: 0 auto; }
+        .compliance-panel-view[hidden] { display: none !important; }

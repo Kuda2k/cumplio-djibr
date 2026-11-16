@@ -1,0 +1,81 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use App\Dji\Core\AdminSession;
+use App\Dji\Core\ContextoSesion;
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+/**
+ * Exige el contexto CORE de Web Usuario para las rutas operativas.
+ * Excepcion acotada: rutas /administracion, Modelo Operativo y Feriados Nacionales aceptan la sesion
+ * administrativa `dji.admin` vigente (inactividad maxima de 30 min); los permisos de escritura siguen en AdminDjiAccess.
+ * El Web Usuario conserva su caducidad de 8 h (`dji.login_at`). /salud queda fuera de `web`.
+ */
+class EnsureCoreSession
+{
+    private const HORAS_MAXIMAS = 8;
+
+    public function handle(Request $request, Closure $next): Response
+    {
+        // El ingreso ADMIN verifica un ticket separado, sin contexto de entidad.
+        if ($request->is('administracion/ingreso')) {
+            return $next($request);
+        }
+        // Dashboard y CRUD de Modelo Operativo comparten el mismo ticket SUPER de CORE.
+        // No requieren el contexto de entidad del Web Usuario (`dji.ctx`).
+        // Cada ruta CRUD, adicionalmente, aplica AdminDjiAccess y su throttle.
+        if ($request->is('adm', 'administracion', 'administracion/modelo-operativo', 'administracion/modelo-operativo/*', 'administracion/feriados-nacionales', 'administracion/feriados-nacionales/*')) {
+            if (AdminSession::validarYRenovar($request)) {
+                return $next($request);
+            }
+            // No aceptar una sesion Web Usuario como sustituto de la credencial administrativa.
+            return $this->sinSesionAdmin();
+        }
+
+        $session = $request->session();
+
+        if (ContextoSesion::contexto() === null) {
+            return $this->sinSesion();
+        }
+
+        $loginAt = $session->get('dji.login_at');
+
+        if (is_int($loginAt) && time() - $loginAt > self::HORAS_MAXIMAS * 3600) {
+            $session->invalidate();
+
+            return $this->sinSesion();
+        }
+
+        return $next($request);
+    }
+
+    /**
+     * Sesión ADMIN ausente o vencida: nunca mostrar la página del Web Usuario.
+     * El acceso solo se restablece mediante un nuevo ticket SUPER del CORE.
+     * No se redirige automáticamente ni se acepta `dji.ctx` como credencial ADMIN.
+     */
+    private function sinSesionAdmin(): Response
+    {
+        return response()->view('errors.admin-sesion', [], 401)
+            ->header('Cache-Control', 'no-store, private');
+    }
+
+    private function sinSesion(): Response
+    {
+        // El HTML sin sesión emite el contrato de Web Usuario al iframe CORE.
+        // La expiración AJAX se declara como JSON, nunca se inserta HTML en el DOM.
+        $request = request();
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'message' => 'Tu sesión ha finalizado.',
+                'code' => 'SESSION_EXPIRED',
+            ], 401)->header('Cache-Control', 'no-store, private');
+        }
+
+        return response()->view('errors.sin-sesion', [], 401)
+            ->header('Cache-Control', 'no-store, private');
+    }
+}

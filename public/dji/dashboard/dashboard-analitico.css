@@ -1,0 +1,188 @@
+/* F44 5.7.15 — refinamiento visual dashboards analíticos 03/04 */
+.dji-dash-v3 .dash-selector__item{display:flex;align-items:center;gap:9px}
+.dji-dash-v3 .dash-selector__icon{flex:none;width:16px;height:16px}
+.dji-dash-analitico .dash-analytic-years{display:flex;gap:7px;margin:10px 0 12px;flex-wrap:wrap}
+.dji-dash-analitico .dash-year-pill{border:1px solid #a7c9de;border-radius:6px;padding:5px 14px;color:#07557b;background:#eff8fd;text-decoration:none;font-size:12px;font-weight:600}
+.dji-dash-analitico .dash-year-pill.is-active{background:linear-gradient(#39c4ed,#0076af 60%,#00527c);color:white}
+.dji-dash-analitico .dash-analytic-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+/* KPI 2026: mismos cuatro indicadores; nueva capa de presentacion sin alterar el origen */
+.dji-dash-analitico .dash-analytic-kpi{--kpi-color:#087bc7;--kpi-border:#b3d9ed;--kpi-tint:#edf8ff;position:relative;display:flex;align-items:center;gap:13px;overflow:hidden;border:1px solid var(--kpi-border);border-radius:11px;background:linear-gradient(112deg,var(--kpi-tint),#fff 61%);padding:10px 13px;min-height:82px;box-shadow:0 2px 4px rgba(22,61,85,.08);isolation:isolate}
+.dji-dash-analitico .dash-analytic-kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--kpi-color)}
+.dji-dash-analitico .dash-analytic-kpi--omiso{--kpi-color:#c9283a;--kpi-border:#f0bec7;--kpi-tint:#fff2f3}
+.dji-dash-analitico .dash-analytic-kpi--tardia{--kpi-color:#cb7903;--kpi-border:#f1d1a1;--kpi-tint:#fff7e9}
+.dji-dash-analitico .dash-analytic-kpi--otros{--kpi-color:#587f9a;--kpi-border:#bed1df;--kpi-tint:#f0f7fa}
+.dji-dash-analitico .dash-analytic-kpi__icon{flex:none;width:48px;height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:var(--kpi-color);background:linear-gradient(#fff,var(--kpi-tint));border:1px solid var(--kpi-border);box-shadow:inset 0 1px 0 #fff,0 2px 3px rgba(13,64,93,.09)}
+.dji-dash-analitico .dash-analytic-kpi__icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.dji-dash-analitico .dash-analytic-kpi__body{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.dji-dash-analitico .dash-analytic-kpi small{font-size:12px;color:#38556a;display:block;line-height:1.2;font-weight:400}
+.dji-dash-analitico .dash-analytic-kpi strong{display:block;margin-top:5px;color:var(--kpi-color);font-size:28px;font-weight:600;line-height:1.06;font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.dji-dash-analitico .dash-analytic-kpi{gap:8px;padding:9px}.dji-dash-analitico .dash-analytic-kpi__icon{width:39px;height:39px}.dji-dash-analitico .dash-analytic-kpi__icon svg{width:23px;height:23px}.dji-dash-analitico .dash-analytic-kpi strong{font-size:24px}}
+.dji-dash-analitico .dash-analytic-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dji-dash-analitico .dash-analytic-card{height:304px;padding:8px 10px 10px;display:flex;flex-direction:column}
+.dji-dash-analitico .dash-analytic-card h2{text-align:center;font-size:15px;color:#104a68;font-weight:400;letter-spacing:0;margin:2px 0 2px}
+.dji-dash-analitico [data-chart]{min-height:0;flex:1;display:flex;justify-content:stretch;align-items:stretch}
+.dji-dash-analitico [data-chart] svg{width:100%;height:100%;display:block;overflow:visible}
+.dji-dash-analitico .dash-analytic-blocked{border:1px solid #e7bd78;background:#fff8eb;border-radius:8px;padding:10px 14px;margin:9px 0 12px;color:#694514}
+.dji-dash-analitico .dash-analytic-blocked h2{font-size:15px;margin:0 0 4px}
+.dji-dash-analitico .dash-analytic-blocked p{font-size:12px;margin:3px 0}
+.dji-dash-analitico .dash-analytic-note,.dji-dash-analitico .dash-analytic-source{font-size:11px;color:#47667b;margin-top:9px;line-height:1.4}
+.dji-dash-analitico .dash-history-empty{display:flex;align-items:center;justify-content:center;font-size:13px;color:#6f8ea1;min-height:180px}
+.dji-dash-analitico.dash-is-immersive{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100%!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:20px 26px!important;overflow:auto!important;background:#e3f0f8!important}
+.dji-dash-analitico.dash-is-immersive .dash-analytic-card{height:calc((100dvh - 316px)/2);min-height:260px}
+@media(max-width:900px){.dji-dash-analitico .dash-analytic-charts{grid-template-columns:1fr}.dji-dash-analitico .dash-analytic-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* F44 V5.7.17 — más períodos: conservar legibilidad sin deformar la grilla */
+.dji-dash-analitico [data-chart].dash-analytic-years--wide,
+.dji-dash-analitico [data-chart].dash-analytic-years--extra-wide{overflow-x:auto;overflow-y:hidden}
+.dji-dash-analitico [data-chart].dash-analytic-years--wide svg{min-width:900px}
+.dji-dash-analitico [data-chart].dash-analytic-years--extra-wide svg{min-width:1420px}
+
+
+/* R107/R108 — Dashboard 04 exclusivamente: ranking por catálogo CORE */
+/* Arial Narrow solo en Dashboard 04, sin alterar 01/02/03. */
+.dji-dash-analitico[data-vista="04"]{font-family:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif}
+
+.dji-dash-analitico[data-vista="04"] .dash-ranking{margin:10px 0 0;min-width:0}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-kpis article{min-width:0;border:1px solid #c6dae7;border-radius:11px;padding:15px;background:linear-gradient(120deg,#ecf8ff,#fff);box-shadow:0 2px 6px rgba(21,77,107,.07)}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-kpis small{display:block;font-size:12px;color:#577286}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-kpis strong{display:block;font-size:25px;font-weight:700;color:#07618a;margin-top:6px;font-variant-numeric:tabular-nums}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-kpis .dash-ranking-kpi--pending{background:#fff8ea;border-color:#e8cfa0}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-kpis .dash-ranking-kpi--pending strong{color:#a96a08}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table-scroll{width:100%;overflow-x:auto;border:1px solid #bbd3e1;border-radius:11px;background:#fff;box-shadow:0 3px 13px rgba(19,64,94,.07)}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table{width:100%;min-width:825px;border-collapse:separate;border-spacing:0;color:#1c435c;font-size:12px;font-variant-numeric:tabular-nums}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table thead th{background:#0c557b;color:#fff;padding:13px 10px;font-weight:600;text-align:center;white-space:nowrap}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table thead th:nth-child(2){text-align:left}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tbody td,.dji-dash-analitico[data-vista="04"] .dash-ranking-table tbody th{padding:10px 9px;border-bottom:1px solid #e3edf3;text-align:center;line-height:1.35}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tbody th{font-weight:400;text-align:left;min-width:200px}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tbody tr:nth-child(even){background:#f5fafc}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tbody tr:hover{background:#e9f5fb}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tbody .dash-ranking-unassigned{background:#fff4df}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tbody .dash-ranking-unassigned th{color:#995b09}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-position,.dji-dash-analitico[data-vista="04"] .dash-ranking-total,.dji-dash-analitico[data-vista="04"] .dash-ranking-percent{font-weight:400}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-percent{color:#087e50;white-space:nowrap}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-progress{display:flex;align-items:center;gap:10px;min-width:160px}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-progress .dash-ranking-percent{flex:0 0 57px;text-align:right}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-progress .dash-ranking-meter{flex:1 1 auto;min-width:72px}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tbody td,.dji-dash-analitico[data-vista="04"] .dash-ranking-table tbody th{font-weight:400}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tfoot td,.dji-dash-analitico[data-vista="04"] .dash-ranking-table tfoot th{font-weight:400}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-meter{width:100%;height:9px;min-width:88px;border-radius:99px;background:#e2ecf1;overflow:hidden}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-meter span{display:block;height:100%;background:linear-gradient(90deg,#0da66d,#26c582);border-radius:99px}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-meter--pending span{background:#c78b2c}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tfoot th,.dji-dash-analitico[data-vista="04"] .dash-ranking-table tfoot td{padding:13px 9px;background:#ddecf6;color:#0c5175;font-weight:400;text-align:center;border-top:2px solid #95c4d9}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tfoot th{text-align:left}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-note{color:#54758a;font-size:11px;line-height:1.55;margin:10px 0 0}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-alert{color:#945b0c;background:#fff5e4;border:1px solid #f1d199;border-radius:6px;padding:9px 12px;font-size:11px}
+.dji-dash-analitico[data-vista="04"].dash-is-immersive .dash-ranking-table-scroll{max-height:none}
+@media(max-width:1050px){.dji-dash-analitico[data-vista="04"] .dash-ranking-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dji-dash-analitico[data-vista="04"] .dash-ranking-kpis{grid-template-columns:1fr 1fr;gap:7px}.dji-dash-analitico[data-vista="04"] .dash-ranking-kpis article{padding:10px}.dji-dash-analitico[data-vista="04"] .dash-ranking-kpis strong{font-size:19px}}
+
+/* R109 — Dashboard 04 premium sin avance/progreso */
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table,
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table th,
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table td{
+  font-family:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
+  font-weight:400;
+}
+
+.dji-dash-analitico[data-vista="04"] .dash-ranking-kpis strong{
+  font-weight:400;
+}
+
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table{
+  min-width:760px;
+  font-size:12px;
+}
+
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table thead th{
+  font-weight:400;
+  vertical-align:middle;
+}
+
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tbody td,
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tbody th,
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tfoot td,
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tfoot th{
+  font-weight:400;
+}
+
+.dji-dash-analitico[data-vista="04"] .dash-ranking-head-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:92px;
+  padding:4px 10px;
+  border-radius:999px;
+  color:#fff;
+  font-weight:400;
+  font-size:11px;
+  line-height:1.1;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20), 0 2px 5px rgba(0,0,0,.14);
+}
+
+.dji-dash-analitico[data-vista="04"] .dash-ranking-head-pill--plazo{
+  background:linear-gradient(180deg,#33c76b,#159b49);
+}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-head-pill--tardia{
+  background:linear-gradient(180deg,#f7be4f,#d98b06);
+}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-head-pill--no-presentado{
+  background:linear-gradient(180deg,#ef6666,#cc2020);
+}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-head-pill--otros{
+  background:linear-gradient(180deg,#98a4af,#6d7882);
+}
+
+.dji-dash-analitico[data-vista="04"] .dash-ranking-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  border-radius:999px;
+  color:#fff;
+  font-weight:400;
+  font-size:15px;
+  line-height:1;
+  margin:auto;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    0 2px 6px rgba(0,0,0,.16);
+  text-shadow:0 1px 0 rgba(0,0,0,.12);
+}
+
+.dji-dash-analitico[data-vista="04"] .dash-ranking-badge--plazo{
+  background:linear-gradient(180deg,#35cf72,#169b4a);
+}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-badge--tardia{
+  background:linear-gradient(180deg,#f9c55a,#d98b06);
+}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-badge--no-presentado{
+  background:linear-gradient(180deg,#f26e6e,#ce2626);
+}
+.dji-dash-analitico[data-vista="04"] .dash-ranking-badge--otros{
+  background:linear-gradient(180deg,#9da8b3,#6d7882);
+}
+
+.dji-dash-analitico[data-vista="04"] .dash-ranking-position,
+.dji-dash-analitico[data-vista="04"] .dash-ranking-total{
+  font-weight:400;
+}
+
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tbody tr:nth-child(even){
+  background:#f5fafc;
+}
+
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tbody .dash-ranking-unassigned{
+  background:#fff8ef;
+}
+
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tfoot th,
+.dji-dash-analitico[data-vista="04"] .dash-ranking-table tfoot td{
+  background:#edf6fb;
+  color:#0c5175;
+}
+
+.dji-dash-analitico[data-vista="04"] .dash-ranking-note{
+  display:none !important;
+}

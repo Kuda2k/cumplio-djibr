@@ -1,0 +1,33 @@
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{margin:0!important;padding:0!important;width:297mm!important;height:210mm!important;background:#fff!important;overflow:hidden!important}
+body{font:10pt Arial, sans-serif!important}
+.dji-dash-v3.dash-historico-paper{width:297mm!important;height:210mm!important;max-width:none!important;min-height:0!important;margin:0!important;padding:5mm 6mm 4mm!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:#fff!important;box-shadow:none!important;border:0!important}
+.dash-historico-paper .dash-head{flex:none!important;display:flex!important;align-items:center!important;justify-content:center!important;height:11mm!important;min-height:11mm!important;max-height:11mm!important;width:100%!important;margin:0 0 2mm!important;padding:1mm 2mm!important;background:linear-gradient(#ff2c26,#ef0000 35%,#ae0000)!important;color:#fff!important;border:1px solid #b60000!important;border-radius:1mm!important}
+.dash-historico-paper .dash-head h1{font:400 13pt/1.2 Arial,sans-serif!important;text-align:center!important;color:#fff!important;margin:0!important}
+.dash-historico-paper .dash-historico-print-grid{flex:1 1 auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:3mm!important;min-height:0!important;min-width:0!important;margin:0!important}
+.dash-historico-paper .dash-history-card{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;min-height:0!important;width:100%!important;height:100%!important;padding:2.2mm 2.5mm 1.2mm!important;margin:0!important;background:#fff!important;border:1px solid #adc6d7!important;border-radius:2mm!important;box-shadow:none!important;break-inside:avoid!important;overflow:hidden!important}
+.dash-historico-paper .dash-history-card h2{flex:none!important;text-align:center!important;margin:0 0 1mm!important;padding:0!important;min-height:5mm!important;font:600 11pt/1.3 Arial,sans-serif!important;color:#104967!important}
+.dash-historico-paper .dash-history-plot{display:flex!important;flex:1!important;min-height:0!important;min-width:0!important;width:100%!important;align-items:stretch!important;justify-content:center!important;overflow:hidden!important}
+.dash-historico-paper .dash-history-plot svg{width:100%!important;height:100%!important;display:block!important;overflow:visible!important}
+.dash-historico-paper .dash-historico-source{flex:none!important;font:7.4pt/1.2 Arial,sans-serif!important;color:#39576d!important;margin:1.8mm 0 .8mm!important}
+.dash-historico-paper .dash-print-footer{flex:none!important;height:6mm!important;display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:center!important;gap:2mm!important;width:100%!important;margin:0!important;padding:.5mm 0 0!important;border-top:1px solid #acc5d9!important;color:#315c72!important;font:7pt Arial,sans-serif!important;white-space:nowrap!important}
+.dash-historico-paper .dash-print-footer-center{text-align:center!important}
+.dash-historico-paper .dash-print-footer-right{text-align:right!important}
+
+/* V5.7.10: forzar un único lienzo A4 real; sin cambiar el diseño histórico. */
+@page { size: A4 landscape; margin: 0; }
+html,body { width: 297mm !important; height: 210mm !important; min-width: 297mm !important; max-width: 297mm !important; overflow: hidden !important; }
+.dji-dash-v3.dash-historico-paper { width:297mm !important; max-width:297mm !important; min-width:297mm !important; height:210mm !important; min-height:210mm !important; max-height:210mm !important; margin:0 auto !important; break-after:avoid !important; page-break-after:avoid !important; zoom:1 !important; transform:none !important; }
+
+/* F44 5.7.12: leyenda de dos series también en PDF A4. */
+.dash-historico-paper .dash-dual-legend{flex:none!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;gap:3mm!important;margin:0 0 .6mm!important;font:7.3pt/1.15 Arial,sans-serif!important;color:#27536b!important}
+.dash-historico-paper .dash-dual-legend span{display:inline-flex!important;align-items:center!important;gap:1mm!important;white-space:nowrap!important}
+.dash-historico-paper .dash-dual-legend i{display:inline-block!important;background:#009c4e!important;width:4.5mm!important;height:.7mm!important;border-radius:.6mm!important}
+.dash-historico-paper .dash-dual-legend-total i{background:#087bc7!important}
+.dash-historico-paper .dash-history-card h2{min-height:4mm!important;margin-bottom:.5mm!important}
+
+/* F44 V5.7.13: mantener fuente y leyenda visibles dentro de A4, pie separado. */
+.dash-historico-paper .dash-historico-source{flex:none!important;font:7.1pt/1.16 Arial,sans-serif!important;color:#39576d!important;margin:1.4mm 0 .7mm!important;padding:0!important}
+.dash-historico-paper .dash-historico-source .dash-history-source-line{margin:0 0 .28mm!important}
+.dash-historico-paper .dash-historico-source .dash-history-legend-item{padding-left:2.4mm!important}
