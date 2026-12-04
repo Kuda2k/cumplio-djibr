@@ -20,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         then: function (): void {
             Route::group([], __DIR__.'/../routes/salud.php');
+            Route::group([], __DIR__.'/../routes/core_indicadores.php');
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {

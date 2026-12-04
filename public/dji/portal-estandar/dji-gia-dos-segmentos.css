@@ -46,13 +46,13 @@ body.dji-embed-body{margin:0;min-height:100vh;background:#e7eef2;color:#07314f;f
 .dji-gia__fila[data-oportunidad="periodica"],.dji-gia__fila[data-oportunidad="periodico"]{--stage:#ff7b00;--stage-dark:#d65100;--stage-ink:#ea6b00}
 .dji-gia__fila[data-oportunidad="cese"]{--stage:#e00000;--stage-dark:#a60000;--stage-ink:#d10000}
 .dji-gia__oportunidad{display:flex;align-items:center;justify-content:center;min-width:0;height:82px;overflow:hidden;border:1px solid var(--stage-dark);border-radius:0 7px 7px 0;color:#fff;background:linear-gradient(90deg,var(--stage-dark),var(--stage) 22%,var(--stage) 78%,var(--stage-dark));box-shadow:1px 2px 4px rgba(0,0,0,.34),inset 2px 0 2px rgba(255,255,255,.55),inset -3px 0 4px rgba(0,0,0,.25);font:400 15px/1 Arial,sans-serif;writing-mode:vertical-rl;transform:rotate(180deg);text-shadow:1px 1px 1px rgba(0,0,0,.3)}
-.dji-gia__botones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;min-width:0;height:83px;padding:5px 2px 2px;border:2px solid var(--stage);background:#fff}
+.dji-gia__botones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:center;min-width:0;height:83px;padding:5px 2px 2px;border:2px solid var(--stage);background:#fff}
 .dji-gia .dji-btn{position:static!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex:initial;gap:0;min-width:0;width:100%;height:72px;min-height:0;padding:0;background:transparent;border:0;border-radius:4px;text-decoration:none!important;cursor:pointer;color:#111}
 .dji-gia .dji-btn.dji-btn--deshabilitado{cursor:default;pointer-events:none;opacity:.52}
 .dji-gia .dji-btn .dji-pdf{position:static!important;display:block;flex:none;width:35px;height:47px;max-width:100%;filter:drop-shadow(1px 1px 1px rgba(0,0,0,.15));transition:transform .14s}
 .dji-gia .dji-btn:not(.dji-btn--deshabilitado):hover .dji-pdf{transform:translateY(-2px)}
-.dji-gia .dji-btn__rotulo{position:static!important;display:block;min-width:0;max-width:100%;width:auto;height:auto;margin-top:1px;color:#111;font:400 12px/17px "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;text-align:center;white-space:nowrap}
-.dji-gia .dji-btn__rotulo--isci{color:#0067b5;font-weight:600}
+.dji-gia .dji-btn__rotulo{position:static!important;display:block;min-width:0;max-width:100%;width:auto;height:auto;margin-top:1px;color:#111;font:400 10.5px/17px "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;text-align:center;white-space:nowrap}
+.dji-gia .dji-btn__rotulo--isci{color:#0768b0;font-weight:400}
 .dji-gia__report-na,.dji-gia__report-empty{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;min-width:0;height:72px;font:400 11px/17px Arial,sans-serif;color:#81949d}
 .dji-gia__report-na-icon{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:35px;height:47px;border:2px solid #aebdc9;border-radius:5px;background:linear-gradient(#fefefe,#e9f0f4);color:#627b8b;font-size:11px;margin-bottom:2px;box-shadow:inset 0 1px 1px #fff,1px 1px 2px rgba(0,0,0,.09)}
 .dji-gia__report-na-pdf{position:absolute;top:3px;left:-3px;background:#c84040;color:#fff;border-radius:2px;padding:0 3px;font:bold 8px/11px Arial,sans-serif}
@@ -142,3 +142,404 @@ body.dji-embed-body{margin:0;min-height:100vh;background:#e7eef2;color:#07314f;f
   outline: 2px solid #1685c0;
   outline-offset: 2px;
 }
+
+/* F03: 4 reportes por oportunidad sin afectar cabecera ni graficos */
+.dji-gia__anio{--dji-anio-width:clamp(296px,calc((100% - 44px)/5),370px)}
+.dji-gia__botones{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dji-gia .dji-btn__rotulo{font-size:10.5px;letter-spacing:-.18px}
+
+/* F09 - Colores transversales de los cuatro reportes por oportunidad.
+   Las cifras se estilizan por posición funcional, nunca por la oportunidad. */
+.dji-gia .dji-btn--centro .dji-pdf__num { fill: #151515 !important; }
+.dji-gia .dji-btn--medio .dji-pdf__num { fill: #e87500 !important; }
+.dji-gia .dji-btn--der .dji-pdf__num { fill: #cf2020 !important; }
+.dji-gia .dji-btn__rotulo--isci { color: #151515 !important; }
+
+/* F10: colores por clase de reporte, independientes de la oportunidad. */
+.dji-gia .dji-btn--izq .dji-pdf__num{fill:#20272d!important}
+.dji-gia .dji-btn--centro .dji-pdf__num{fill:#0768b0!important}
+.dji-gia .dji-btn--medio .dji-pdf__num{fill:#e87500!important}
+.dji-gia .dji-btn--der .dji-pdf__num{fill:#cb2025!important}
+.dji-gia .dji-btn--izq .dji-btn__rotulo{color:#20272d!important}
+.dji-gia .dji-btn--centro .dji-btn__rotulo{color:#0768b0!important}
+.dji-gia .dji-btn--medio .dji-btn__rotulo{color:#e87500!important}
+.dji-gia .dji-btn--der .dji-btn__rotulo{color:#cb2025!important}
+.dji-gia .dji-btn--izq .dji-pdf__etiqueta{fill:#747d85!important}
+.dji-gia .dji-btn--izq .dji-pdf__borde-etiqueta{fill:#555e65!important}
+.dji-gia .dji-btn--centro .dji-pdf__etiqueta{fill:#0878bc!important}
+.dji-gia .dji-btn--centro .dji-pdf__borde-etiqueta{fill:#075789!important}
+.dji-gia .dji-btn--medio .dji-pdf__etiqueta{fill:#ed8a20!important}
+.dji-gia .dji-btn--medio .dji-pdf__borde-etiqueta{fill:#b95c09!important}
+.dji-gia .dji-btn--der .dji-pdf__etiqueta{fill:#ce282d!important}
+.dji-gia .dji-btn--der .dji-pdf__borde-etiqueta{fill:#9c1419!important}
+/* Oculta el documento previo durante la navegacion, sin mostrar datos desactualizados. */
+.dji-monitoreo-host{position:relative}
+.dji-monitoreo-host__cargando[hidden]{display:none!important}
+.dji-monitoreo-host__cargando{display:grid;place-content:center;justify-items:center;gap:11px;position:absolute;inset:58px 0 0;background:#e9eff4;z-index:2;color:#164c68;font:600 14px Arial,sans-serif;text-align:center}
+.dji-monitoreo-host__cargando:before{content:'';width:36px;height:36px;border:4px solid #bad8e7;border-top-color:#0878b2;border-radius:50%;animation:dji-f10-giro .75s linear infinite}
+.dji-monitoreo-host[data-cargando="1"] iframe{visibility:hidden}
+.dji-monitoreo-host__cargando[data-error="1"]:before{display:none}
+@keyframes dji-f10-giro{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.dji-monitoreo-host__cargando:before{animation:none}}
+/* F10B: componente original GIA V1.19.1; solo renombrado de clases. */
+body.dji-gia-report-export-is-open{
+  overflow:hidden!important;
+}
+
+.dji-gia-report-export-overlay[hidden]{
+  display:none!important;
+}
+
+.dji-gia-report-export-overlay{
+  position:fixed;
+  inset:0;
+  z-index:2147482000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  font-family:Arial,sans-serif!important;
+}
+
+.dji-gia-report-export-overlay__backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(8,22,32,.58);
+  backdrop-filter:blur(2.5px);
+  -webkit-backdrop-filter:blur(2.5px);
+}
+
+.dji-gia-report-export-overlay__panel{
+  position:relative;
+  z-index:1;
+  width:min(430px,calc(100vw - 32px));
+  box-sizing:border-box;
+  padding:30px 34px 26px;
+  border:1px solid rgba(161,205,229,.65);
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 28px 70px rgba(2,34,54,.26);
+  text-align:center;
+  color:#16384d;
+  font-family:Arial,sans-serif!important;
+}
+
+.dji-gia-report-export-overlay__spinner{
+  width:46px;
+  height:46px;
+  margin:0 auto 16px;
+  border:4px solid #e6f0f5;
+  border-top-color:#058bc4;
+  border-radius:50%;
+  box-sizing:border-box;
+  animation:dji-gia-report-export-spin .78s linear infinite;
+}
+
+@keyframes dji-gia-report-export-spin{
+  to{transform:rotate(360deg)}
+}
+
+.dji-gia-report-export-overlay__context{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:26px;
+  margin:0 auto 10px;
+  padding:4px 10px;
+  border:1px solid #cfe7f3;
+  border-radius:999px;
+  background:#f4fbff;
+  color:#0b6f9d;
+  font-family:Arial,sans-serif!important;
+  font-size:10px!important;
+  font-weight:700;
+  line-height:1.2;
+}
+
+.dji-gia-report-export-overlay__panel h2{
+  margin:0;
+  color:#006a9c;
+  font-family:Arial,sans-serif!important;
+  font-size:18px!important;
+  line-height:1.2;
+  font-weight:700;
+}
+
+.dji-gia-report-export-overlay__status{
+  margin:13px 0 0;
+  color:#173f57;
+  font-family:Arial,sans-serif!important;
+  font-size:12px!important;
+  line-height:1.35;
+  font-weight:700;
+}
+
+.dji-gia-report-export-overlay__progress{
+  margin:6px 0 0;
+  color:#7390a1;
+  font-family:Arial,sans-serif!important;
+  font-size:10.5px!important;
+  line-height:1.35;
+}
+
+.dji-gia-report-export-overlay__message{
+  margin:18px 0 0;
+  color:#435f70;
+  font-family:Arial,sans-serif!important;
+  font-size:11px!important;
+  line-height:1.5;
+}
+
+.dji-gia-report-export-overlay__helper{
+  margin:10px 0 0;
+  color:#8b9ca6;
+  font-family:Arial,sans-serif!important;
+  font-size:9.5px!important;
+  line-height:1.35;
+}
+
+.dji-gia-report-export-overlay__cancel{
+  min-width:102px;
+  margin-top:20px;
+  padding:9px 18px;
+  border:1px solid #007bb5;
+  border-radius:8px;
+  background:#087fba;
+  color:#fff;
+  font-family:Arial,sans-serif!important;
+  font-size:11px!important;
+  font-weight:700;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:0 5px 13px rgba(0,111,164,.16);
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+}
+
+.dji-gia-report-export-overlay__cancel:hover{
+  background:#056b9e;
+  box-shadow:0 7px 18px rgba(0,111,164,.23);
+  transform:translateY(-1px);
+}
+
+.dji-gia-report-export-overlay__cancel:focus-visible{
+  outline:3px solid rgba(28,167,224,.25);
+  outline-offset:2px;
+}
+
+.dji-gia-report-export-overlay.is-success .dji-gia-report-export-overlay__spinner{
+  animation:none;
+  border-color:#d8f0e4;
+  border-top-color:#20a464;
+}
+
+.dji-gia-report-export-overlay.is-error .dji-gia-report-export-overlay__spinner{
+  animation:none;
+  border-color:#f5d7d3;
+  border-top-color:#d54235;
+}
+
+@media(max-width:640px){
+  .dji-gia-report-export-overlay{
+    padding:16px;
+  }
+
+  .dji-gia-report-export-overlay__panel{
+    width:100%;
+    padding:26px 22px 22px;
+    border-radius:16px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .dji-gia-report-export-overlay__spinner{
+    animation-duration:1.4s;
+  }
+
+  .dji-gia-report-export-overlay__cancel{
+    transition:none;
+  }
+}
+
+
+
+
+/* F11: misma tipografia regular y paleta para los 4 reportes en todas las oportunidades.
+   Los iconos y datos conservan su logica; el punto gris se retira en el SVG. */
+.dji-gia .dji-btn .dji-pdf__num{font-weight:400!important}
+.dji-gia .dji-btn .dji-pdf__pdf{font-weight:400!important}
+.dji-gia .dji-btn .dji-btn__rotulo{font-weight:400!important}
+.dji-gia .dji-btn--izq .dji-pdf__hoja{stroke:#626a73!important}
+.dji-gia .dji-btn--centro .dji-pdf__hoja{stroke:#0768b0!important}
+.dji-gia .dji-btn--medio .dji-pdf__hoja{stroke:#e87500!important}
+.dji-gia .dji-btn--der .dji-pdf__hoja{stroke:#cb2025!important}
+.dji-gia .dji-btn--izq .dji-pdf__num{fill:#20272d!important}
+.dji-gia .dji-btn--centro .dji-pdf__num{fill:#0768b0!important}
+.dji-gia .dji-btn--medio .dji-pdf__num{fill:#e87500!important}
+.dji-gia .dji-btn--der .dji-pdf__num{fill:#cb2025!important}
+.dji-gia .dji-btn--izq .dji-btn__rotulo{color:#20272d!important}
+.dji-gia .dji-btn--centro .dji-btn__rotulo{color:#0768b0!important}
+.dji-gia .dji-btn--medio .dji-btn__rotulo{color:#e87500!important}
+.dji-gia .dji-btn--der .dji-btn__rotulo{color:#cb2025!important}
+.dji-gia .dji-btn--izq .dji-pdf__etiqueta{fill:#747d85!important}
+.dji-gia .dji-btn--centro .dji-pdf__etiqueta{fill:#0878bc!important}
+.dji-gia .dji-btn--medio .dji-pdf__etiqueta{fill:#ed8a20!important}
+.dji-gia .dji-btn--der .dji-pdf__etiqueta{fill:#ce282d!important}
+
+/* F15-R13: replica encapsulada del indicador CORE Mis Sistemas (captura F14).
+   Se reutilizan literalmente los 10 colores, sombras, velo y geometria.
+   Sin style inline, JS, cambios de CSP ni contenedores visibles nuevos. */
+.dji-gia .dji-gia__cumplimiento{
+  --dji-core-value:0%;
+  --dji-core-c1:#d90d0d;
+  --dji-core-c2:#e64b18;
+  --dji-core-c3:#ee7f1a;
+  --dji-core-c4:#f0a922;
+  --dji-core-c5:#ead54d;
+  --dji-core-c6:#dce86a;
+  --dji-core-c7:#b9df70;
+  --dji-core-c8:#84c86b;
+  --dji-core-c9:#3ea85c;
+  --dji-core-c10:#159b55;
+  box-sizing:border-box;width:calc(100% - 35px);margin:0 0 7px 35px;
+  min-height:69px;border:0;padding:0;background:transparent;text-align:left;
+}
+.dji-gia .dji-gia__cumplimiento-escala{position:relative;height:43px;margin:0}
+.dji-gia .dji-gia__cumplimiento-pista{
+  position:absolute;bottom:1px;left:0;right:0;height:16px;border-radius:999px;
+  overflow:hidden;background:linear-gradient(90deg,var(--dji-core-c1) 0% 10%, var(--dji-core-c2) 10% 20%, var(--dji-core-c3) 20% 30%, var(--dji-core-c4) 30% 40%, var(--dji-core-c5) 40% 50%, var(--dji-core-c6) 50% 60%, var(--dji-core-c7) 60% 70%, var(--dji-core-c8) 70% 80%, var(--dji-core-c9) 80% 90%, var(--dji-core-c10) 90% 100%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.88),inset 0 -2px 5px rgba(0,0,0,.10),0 5px 10px rgba(3,27,44,.08);
+  border:1px solid rgba(7,49,79,.12);
+}
+.dji-gia .dji-gia__cumplimiento-pista::after{
+  content:"";position:absolute;left:var(--dji-core-value);top:0;
+  width:calc(100% - var(--dji-core-value));height:100%;
+  background:rgba(247,252,254,.72);border-left:2px solid rgba(7,49,79,.24);z-index:3;
+}
+.dji-gia .dji-gia__cumplimiento-valor{
+  position:absolute;top:0;left:clamp(19px,var(--dji-core-value),calc(100% - 19px));
+  transform:translateX(-50%);z-index:5;display:grid;place-items:center;
+  min-width:34px;height:21px;padding:0 7px;border-radius:999px;
+  color:#07314f;background:#fff;border:1px solid rgba(7,49,79,.18);
+  box-shadow:0 6px 12px rgba(3,27,44,.14),inset 0 1px 0 rgba(255,255,255,.95);
+  font:400 13px/1 Arial,Helvetica,sans-serif;white-space:nowrap;
+}
+.dji-gia .dji-gia__cumplimiento-valor::after{
+  content:"";position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);
+  width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;
+  border-top:7px solid #07314f;filter:drop-shadow(0 2px 2px rgba(3,27,44,.18));
+}
+.dji-gia .dji-gia__cumplimiento-vacio{position:absolute;top:0;left:50%;transform:translateX(-50%);color:#667e89;font:400 13px/21px Arial,sans-serif}
+.dji-gia .dji-gia__cumplimiento-etiqueta{
+  display:block;margin-top:7px;color:#31596f;font:400 13px/1.15 Arial,Helvetica,sans-serif;
+  letter-spacing:0;text-align:left;
+}
+.dji-gia .dji-gia__anio-titulo a{
+  display:flex!important;justify-content:center;align-items:center;gap:6px;
+  color:#fff!important;text-decoration:none;min-height:25px;line-height:25px;
+}
+.dji-gia .dji-gia__anio-calendario{
+  display:inline-block;width:16px;height:16px;flex:none;fill:none;stroke:#fff;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.9;
+}
+/* CSP estricta: porcentaje como clase, sin atributo style. */
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-0{--dji-core-value:0%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-1{--dji-core-value:1%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-2{--dji-core-value:2%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-3{--dji-core-value:3%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-4{--dji-core-value:4%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-5{--dji-core-value:5%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-6{--dji-core-value:6%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-7{--dji-core-value:7%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-8{--dji-core-value:8%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-9{--dji-core-value:9%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-10{--dji-core-value:10%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-11{--dji-core-value:11%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-12{--dji-core-value:12%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-13{--dji-core-value:13%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-14{--dji-core-value:14%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-15{--dji-core-value:15%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-16{--dji-core-value:16%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-17{--dji-core-value:17%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-18{--dji-core-value:18%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-19{--dji-core-value:19%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-20{--dji-core-value:20%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-21{--dji-core-value:21%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-22{--dji-core-value:22%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-23{--dji-core-value:23%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-24{--dji-core-value:24%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-25{--dji-core-value:25%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-26{--dji-core-value:26%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-27{--dji-core-value:27%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-28{--dji-core-value:28%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-29{--dji-core-value:29%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-30{--dji-core-value:30%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-31{--dji-core-value:31%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-32{--dji-core-value:32%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-33{--dji-core-value:33%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-34{--dji-core-value:34%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-35{--dji-core-value:35%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-36{--dji-core-value:36%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-37{--dji-core-value:37%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-38{--dji-core-value:38%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-39{--dji-core-value:39%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-40{--dji-core-value:40%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-41{--dji-core-value:41%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-42{--dji-core-value:42%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-43{--dji-core-value:43%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-44{--dji-core-value:44%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-45{--dji-core-value:45%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-46{--dji-core-value:46%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-47{--dji-core-value:47%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-48{--dji-core-value:48%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-49{--dji-core-value:49%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-50{--dji-core-value:50%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-51{--dji-core-value:51%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-52{--dji-core-value:52%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-53{--dji-core-value:53%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-54{--dji-core-value:54%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-55{--dji-core-value:55%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-56{--dji-core-value:56%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-57{--dji-core-value:57%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-58{--dji-core-value:58%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-59{--dji-core-value:59%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-60{--dji-core-value:60%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-61{--dji-core-value:61%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-62{--dji-core-value:62%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-63{--dji-core-value:63%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-64{--dji-core-value:64%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-65{--dji-core-value:65%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-66{--dji-core-value:66%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-67{--dji-core-value:67%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-68{--dji-core-value:68%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-69{--dji-core-value:69%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-70{--dji-core-value:70%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-71{--dji-core-value:71%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-72{--dji-core-value:72%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-73{--dji-core-value:73%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-74{--dji-core-value:74%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-75{--dji-core-value:75%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-76{--dji-core-value:76%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-77{--dji-core-value:77%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-78{--dji-core-value:78%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-79{--dji-core-value:79%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-80{--dji-core-value:80%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-81{--dji-core-value:81%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-82{--dji-core-value:82%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-83{--dji-core-value:83%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-84{--dji-core-value:84%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-85{--dji-core-value:85%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-86{--dji-core-value:86%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-87{--dji-core-value:87%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-88{--dji-core-value:88%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-89{--dji-core-value:89%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-90{--dji-core-value:90%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-91{--dji-core-value:91%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-92{--dji-core-value:92%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-93{--dji-core-value:93%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-94{--dji-core-value:94%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-95{--dji-core-value:95%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-96{--dji-core-value:96%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-97{--dji-core-value:97%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-98{--dji-core-value:98%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-99{--dji-core-value:99%}
+.dji-gia .dji-gia__cumplimiento.dji-gia__pct-100{--dji-core-value:100%}

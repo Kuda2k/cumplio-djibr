@@ -8,7 +8,7 @@
     {{-- Se conservan los assets existentes: gráficos, formularios y funcionalidad DJI. --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('dji/portal-estandar/dji-portal.css') }}?v=1.0.0">
-    <link rel="stylesheet" href="{{ asset('dji/portal-estandar/dji-gia-dos-segmentos.css') }}?v=2.3.3">
+    <link rel="stylesheet" href="{{ asset('dji/portal-estandar/dji-gia-dos-segmentos.css') }}?v=f15-r13-20261203">
     <script src="{{ asset('dji/portal-estandar/dji-gia-dos-segmentos.js') }}?v=1.0.5" defer></script>
     <script src="{{ asset('dji/portal-estandar/dji-portal.js') }}?v=1.0.0" defer></script>
     @stack('cabecera')

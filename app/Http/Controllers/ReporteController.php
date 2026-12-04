@@ -39,13 +39,17 @@ class ReporteController extends Controller
             ReporteTipo::CESE_CORRECTIVO->value,
             ReporteTipo::INICIO_ISCI->value,
             ReporteTipo::PERIODICA_PREVENTIVO->value,
+            ReporteTipo::INICIO_PREVENTIVO->value,
+            ReporteTipo::CESE_PREVENTIVO->value,
+            ReporteTipo::PERIODICA_SEGUIMIENTO->value,
+            ReporteTipo::CESE_SEGUIMIENTO->value,
         ], true), 404);
 
         [$entidadId, $reporte, $mes, $datos] = $this->resolver($request, $anio, $tipo, $reportes, $anios, $panel);
         $documentos = $html->armar($datos);
 
         $urlPdf = route('reportes.show', ['anio' => $anio, 'tipo' => $tipo]);
-        if ($reporte === ReporteTipo::PERIODICA_PREVENTIVO) {
+        if ($reporte->clase() === 'preventivo') {
             $filtros = array_filter([
                 'mes_cumple' => $datos['mesCumple'] ?? null,
                 'mes_presenta' => $datos['mesPresenta'] ?? null,
@@ -94,8 +98,13 @@ class ReporteController extends Controller
             . '@media(max-width:720px){body.pdf{padding:12px}.dji-previa-acciones{flex-direction:column;align-items:stretch}}'
             . '@media print{html{background:#fff}body.pdf{padding:0}.dji-previa-acciones{display:none}}'
             . '</style>';
-        // La vista HTML es solo contenido: la cabecera institucional queda reservada al PDF.
-        $estilos .= '<style>body.pdf>.pdf-cab{display:none!important}.dji-previa-acciones{display:none!important}</style>';
+        // En el iframe, la barra de acciones pertenece al panel DJI.
+        // Al abrir /vista directamente, la barra propia debe permanecer visible
+        // para no perder los controles Volver y Generar PDF.
+        $enPanel = $request->query('panel') === '1';
+        $estilos .= '<style>body.pdf>.pdf-cab{display:none!important}'
+            .($enPanel ? '.dji-previa-acciones{display:none!important}' : '')
+            .'</style>';
         // F17: paginacion solo en vista HTML; el documento enviado a Gotenberg queda completo.
         // Recurso JavaScript del mismo origen, compatible con CSP sin unsafe-inline para scripts.
         $paginador = '<script defer src="'.e(asset('dji/reportes/paginador-html.js')).'?v=2.0.1"></script>';
@@ -108,7 +117,7 @@ class ReporteController extends Controller
             (string) config('dji.frame_ancestors')
         );
 
-        $formAction = $reporte === ReporteTipo::PERIODICA_PREVENTIVO ? "'self'" : "'none'";
+        $formAction = $reporte->clase() === 'preventivo' ? "'self'" : "'none'";
         return response($vista, 200, [
             'Content-Type' => 'text/html; charset=utf-8',
             'Cache-Control' => 'private, no-store, max-age=0',
@@ -144,10 +153,10 @@ class ReporteController extends Controller
         $auditoria->registrar('REPORTE_PDF', $entidadId, ContextoSesion::contexto()?->usuarioId, array_filter([
             'tipo' => $reporte->value,
             'anio' => $anio,
-            'mes_cumple' => $reporte === ReporteTipo::PERIODICA_PREVENTIVO ? ($datos['mesCumple'] ?? null) : null,
-            'mes_presenta' => $reporte === ReporteTipo::PERIODICA_PREVENTIVO ? ($datos['mesPresenta'] ?? null) : null,
-            'estado_dji' => $reporte === ReporteTipo::PERIODICA_PREVENTIVO && ($datos['estadoFiltro'] ?? []) !== [] ? implode(',', $datos['estadoFiltro']) : null,
-            'sin_dni' => $reporte === ReporteTipo::PERIODICA_PREVENTIVO ? (bool) ($datos['sinDni'] ?? false) : null,
+            'mes_cumple' => $reporte->clase() === 'preventivo' ? ($datos['mesCumple'] ?? null) : null,
+            'mes_presenta' => $reporte->clase() === 'preventivo' ? ($datos['mesPresenta'] ?? null) : null,
+            'estado_dji' => $reporte->clase() === 'preventivo' && ($datos['estadoFiltro'] ?? []) !== [] ? implode(',', $datos['estadoFiltro']) : null,
+            'sin_dni' => $reporte->clase() === 'preventivo' ? (bool) ($datos['sinDni'] ?? false) : null,
             'registros' => isset($datos['filas']) ? count($datos['filas']) : null,
         ], fn ($v) => $v !== null));
 
@@ -173,14 +182,14 @@ class ReporteController extends Controller
 
         $mes = $this->mes($request, $panel, $entidadId, $anio);
         try {
-            $mesCumple = $reporte === ReporteTipo::PERIODICA_PREVENTIVO
+            $mesCumple = $reporte->clase() === 'preventivo'
                 ? $this->mesFiltro($request, 'mes_cumple') : null;
-            $mesPresenta = $reporte === ReporteTipo::PERIODICA_PREVENTIVO
+            $mesPresenta = $reporte->clase() === 'preventivo'
                 ? $this->mesFiltro($request, 'mes_presenta') : null;
-            $estadoFiltro = $reporte === ReporteTipo::PERIODICA_PREVENTIVO
+            $estadoFiltro = $reporte->clase() === 'preventivo'
                 ? $this->estadoFiltro($request) : [];
             $sinDni = false;
-            if ($reporte === ReporteTipo::PERIODICA_PREVENTIVO) {
+            if ($reporte->clase() === 'preventivo') {
                 $modo = $request->query('sin_dni');
                 abort_unless($modo === null || $modo === '0' || $modo === '1', 422);
                 $sinDni = $modo === '1';

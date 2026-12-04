@@ -171,6 +171,15 @@ final class CoreContextVerifier
             }
         }
 
+        // El vínculo SSO sólo se conserva si ambos atributos firmados son válidos.
+        // Los tickets anteriores continúan siendo legibles en esta fase de contrato.
+        if (is_int($ctx['sesion_acceso_id'] ?? null) && $ctx['sesion_acceso_id'] > 0
+            && is_string($ctx['autorizacion_huella'] ?? null)
+            && preg_match('/^[a-f0-9]{64}$/D', $ctx['autorizacion_huella'])) {
+            $limpio['sesion_acceso_id'] = $ctx['sesion_acceso_id'];
+            $limpio['autorizacion_huella'] = $ctx['autorizacion_huella'];
+        }
+
         if (is_array($ctx['permisos'] ?? null)) {
             $permisos = [];
 

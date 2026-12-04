@@ -8,6 +8,7 @@ use App\Dji\Calc\Estado;
 use App\Dji\Calc\IndicadorCalculator;
 use App\Dji\Calc\Oportunidad;
 use App\Dji\Calc\PreventivoQuery;
+use App\Dji\Calc\PreventivoOportunidadQuery;
 use App\Dji\Core\AniosHabilitadosResolver;
 use App\Dji\Core\ContextoSesion;
 use App\Dji\Core\CurrentEntidad;
@@ -32,6 +33,7 @@ final class PanelService
         private readonly AniosHabilitadosResolver $anios,
         private readonly IndicadorCalculator $indicador,
         private readonly PreventivoQuery $preventivo,
+        private readonly PreventivoOportunidadQuery $preventivoOportunidad,
     ) {}
 
     /**
@@ -77,7 +79,7 @@ final class PanelService
                 totalRegistros: array_sum(array_map(fn (Carga $c) => $c->total_registros, $cargas)), // badge: última carga de cada año habilitado
                 bloques: array_map(fn (int $anio) => $this->bloque(
                     $anio, $mesSel, $cargas[$anio] ?? null,
-                    $metricas['conteos'][$anio] ?? [], (int) ($metricas['preventivos'][$anio] ?? 0)
+                    $metricas['conteos'][$anio] ?? [], ($metricas['preventivos'][$anio] ?? [])
                 ), $mostrados),
                 puede: PermisosVM::desdeCtx(ContextoSesion::ctx()),
             );
@@ -147,7 +149,7 @@ final class PanelService
 
         $fechaLima = CarbonImmutable::now('America/Lima')->toDateString();
         $firma = hash('sha256', json_encode([
-            'f65.7b.v2', $entidadId, $anioSel, $mesSel,
+            'f03.4reportes.v1', $entidadId, $anioSel, $mesSel,
             $habilitados, $mostrados, $versiones, $feriados, $fechaLima,
         ], JSON_THROW_ON_ERROR));
         $clave = 'dji:f65_7b:panel:numeros:'.$firma;
@@ -175,8 +177,11 @@ final class PanelService
         foreach ($mostrados as $anio) {
             $carga = $cargas[$anio] ?? null;
             $metricas['conteos'][$anio] = $carga === null ? [] : ConteosCarga::porOportunidadEstado($carga);
-            $metricas['preventivos'][$anio] = $carga === null
-                ? 0 : $this->preventivo->personas($entidadId, $anio, $mesSel)->count();
+            $metricas['preventivos'][$anio] = $carga === null ? [] : [
+                'inicio' => $this->preventivoOportunidad->filas($entidadId, $anio, Oportunidad::INICIO)->count(),
+                'periodica' => $this->preventivo->personas($entidadId, $anio, $mesSel)->count(),
+                'cese' => $this->preventivoOportunidad->filas($entidadId, $anio, Oportunidad::CESE)->count(),
+            ];
         }
 
         try {
@@ -190,7 +195,7 @@ final class PanelService
     }
 
     /** Construye siempre los objetos de vista actuales (sin guardar PHP classes en cache). */
-    private function bloque(int $anio, int $mes, ?Carga $carga, array $conteos, int $preventivo): BloqueVM
+    private function bloque(int $anio, int $mes, ?Carga $carga, array $conteos, array $preventivo): BloqueVM
     {
         $filas = [];
         foreach (Oportunidad::cases() as $op) {
@@ -202,7 +207,7 @@ final class PanelService
                 botones: $this->botones($anio, $mes, $op, $carga !== null, [
                     'monitoreo' => array_sum($estados),
                     'correctivo' => $this->correctivos($estados),
-                    'preventivo' => $op === Oportunidad::PERIODICA && $carga !== null ? $preventivo : 0,
+                    'preventivo' => $carga !== null ? (int) ($preventivo[$op->slug()] ?? 0) : 0,
                 ]),
                 pct: $indicador->pct,
                 gauge: $indicador->gauge,
@@ -230,29 +235,16 @@ final class PanelService
         return $n;
     }
 
-    /**
-     * Botones: Monitoreo y Correctivo siempre; ISCI en Inicio para todos los años habilitados; Preventivo en
-     * Periódica. Sin carga el botón se dibuja con 0 y sin enlace (deshabilitado).
-     *
-     * @param  array{monitoreo: int, correctivo: int, preventivo: int}  $valores
-     * @return list<BotonVM>
-     */
+    /** Los cuatro reportes de cada oportunidad, en orden aprobado. */
     private function botones(int $anio, int $mes, Oportunidad $op, bool $conCarga, array $valores): array
     {
         $href = fn (string $tipo, string $extra = '') => $conCarga ? "/reportes/{$anio}/{$op->slug()}-{$tipo}.pdf{$extra}" : null;
-
-        $botones = [new BotonVM('monitoreo', (string) $valores['monitoreo'], 'Monitoreo', $href('monitoreo'), 'normal', 'izq')];
-
-        if ($op === Oportunidad::INICIO) {
-            $botones[] = new BotonVM('isci', 'P.13', 'ISCI', $href('isci'), 'isci', 'centro');
-        }
-
-        if ($op === Oportunidad::PERIODICA) {
-            $botones[] = new BotonVM('preventivo', (string) $valores['preventivo'], 'Preventivo', $href('preventivo', "?mes={$mes}"), 'preventivo', 'centro');
-        }
-
-        $botones[] = new BotonVM('correctivo', (string) $valores['correctivo'], 'Correctivo', $href('correctivo'), 'normal', 'der');
-
-        return $botones;
+        $seguimiento = $op === Oportunidad::INICIO ? 'isci' : 'seguimiento';
+        return [
+            new BotonVM('monitoreo', (string) $valores['monitoreo'], 'Monitoreo', $href('monitoreo'), 'normal', 'izq'),
+            new BotonVM($seguimiento, $op === Oportunidad::INICIO ? 'ISCI' : 'SEG', 'Seguimiento', $href($seguimiento), 'isci', 'centro'),
+            new BotonVM('preventivo', (string) $valores['preventivo'], 'Preventivo', $href('preventivo', $op === Oportunidad::PERIODICA ? "?mes={$mes}" : ''), 'preventivo', 'medio'),
+            new BotonVM('correctivo', (string) $valores['correctivo'], 'Correctivo', $href('correctivo'), 'normal', 'der'),
+        ];
     }
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Dji\Core\CurrentEntidad;
 use App\Dji\Panel\PanelService;
+use App\Services\Dji\ObservatorioAnticorrupcionCalculator;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -19,6 +20,32 @@ class PanelController extends Controller
             filter_var($request->query('mes'), FILTER_VALIDATE_INT) ?: null,
         );
 
-        return view('panel.index', ['panel' => $servicio->build($entidadId, $anio, $mes)]);
+        $panel = $servicio->build($entidadId, $anio, $mes);
+        $cumplimientoPorAnio = [];
+
+        // Reutiliza los porcentajes ya construidos para el panel y el
+        // calculador institucional existente. Sin consultas ni ponderaciones nuevas.
+        foreach ($panel->bloques as $bloque) {
+            $porOportunidad = [];
+            foreach ($bloque->filas as $fila) {
+                $porOportunidad[$fila->op->slug()] = $fila->pct;
+            }
+
+            $inicio = $porOportunidad['inicio'] ?? null;
+            $periodica = $porOportunidad['periodica'] ?? null;
+            $cese = $porOportunidad['cese'] ?? null;
+
+            $cumplimientoPorAnio[$bloque->anio] = null;
+            if (!$bloque->sinCarga && $inicio !== null && $periodica !== null && $cese !== null) {
+                $cumplimientoPorAnio[$bloque->anio] = ObservatorioAnticorrupcionCalculator::calcular(
+                    (float) $inicio, (float) $periodica, (float) $cese
+                )['avance_mostrado'];
+            }
+        }
+
+        return view('panel.index', [
+            'panel' => $panel,
+            'cumplimientoPorAnio' => $cumplimientoPorAnio,
+        ]);
     }
 }

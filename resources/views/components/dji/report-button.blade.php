@@ -5,6 +5,7 @@
     $enlace = $boton->href;
     $esMonitoreo = false;
     $esIsci = false;
+    $esSeguimiento = false;
     $esPreventivo = false;
     $oportunidadCorrectivo = null;
     $oportunidadMonitoreo = null;
@@ -19,11 +20,15 @@
         $enlace = preg_replace('~(/reportes/[0-9]{4}/inicio-isci)\.pdf(?=\?|$)~', '$1/vista', $enlace);
         $esIsci = true;
     }
-    if ($enlace && preg_match('~/reportes/([0-9]{4})/periodica-preventivo\.pdf(?=\?|$)~', $enlace)) {
-        $enlace = preg_replace('~(/reportes/[0-9]{4}/periodica-preventivo)\.pdf(?=\?|$)~', '$1/vista', $enlace);
+    if ($enlace && preg_match('~/reportes/([0-9]{4})/(periodica|inicio|cese)-preventivo\.pdf(?=\?|$)~', $enlace, $matchPreventivo)) {
+        $enlace = preg_replace('~(/reportes/[0-9]{4}/(?:periodica|inicio|cese)-preventivo)\.pdf(?=\?|$)~', '$1/vista', $enlace);
         // No heredar el viejo ?mes= que aplicaba un solo filtro del panel.
         $enlace = preg_replace('/\?mes=[0-9]{1,2}$/', '', $enlace);
-        $esPreventivo = true;
+        $esPreventivo = $matchPreventivo[2];
+    }
+    if ($enlace && preg_match('~/reportes/([0-9]{4})/(periodica|cese)-seguimiento\.pdf(?=\?|$)~', $enlace, $matchSeguimiento)) {
+        $enlace = preg_replace('~(/reportes/[0-9]{4}/(?:periodica|cese)-seguimiento)\.pdf(?=\?|$)~', '$1/vista', $enlace);
+        $esSeguimiento = $matchSeguimiento[2];
     }
     if ($enlace && preg_match('~/reportes/([0-9]{4})/(inicio|periodica|cese)-correctivo\.pdf(?=\?|$)~', $enlace, $coincidenciasCorrectivo)) {
         $enlace = preg_replace('~(/reportes/[0-9]{4}/(?:inicio|periodica|cese)-correctivo)\.pdf(?=\?|$)~', '$1/vista', $enlace);
@@ -31,11 +36,11 @@
     }
 @endphp
 @if ($enlace)
-    <a class="dji-btn dji-btn--{{ $boton->posicion }}" href="{{ $enlace }}" @if($esMonitoreo) data-dji-monitoreo-preview="{{ $oportunidadMonitoreo }}" data-dji-monitoreo-anio="{{ $anioMonitoreo }}" @elseif($oportunidadCorrectivo !== null) data-dji-correctivo-preview="{{ $oportunidadCorrectivo }}" @elseif($esIsci) data-dji-isci-preview="inicio" @elseif($esPreventivo) data-dji-preventivo-preview="periodica" @else target="_blank" rel="noopener" @endif>
+    <a class="dji-btn dji-btn--{{ $boton->posicion }}" href="{{ $enlace }}" @if($esMonitoreo) data-dji-monitoreo-preview="{{ $oportunidadMonitoreo }}" data-dji-monitoreo-anio="{{ $anioMonitoreo }}" @elseif($oportunidadCorrectivo !== null) data-dji-correctivo-preview="{{ $oportunidadCorrectivo }}" @elseif($esIsci) data-dji-isci-preview="inicio" @elseif($esSeguimiento) data-dji-seguimiento-preview="{{ $esSeguimiento }}" @elseif($esPreventivo) data-dji-preventivo-preview="{{ $esPreventivo }}" @else target="_blank" rel="noopener" @endif>
 @else
     <span class="dji-btn dji-btn--{{ $boton->posicion }} dji-btn--deshabilitado">
 @endif
-    <x-dji.pdf-icon :valor="$boton->valor" :variante="$boton->variante" :tema="$tema" :data-testid="$testid"/>
+    <x-dji.pdf-icon :valor="($esIsci || $esSeguimiento) ? 'ISCI' : $boton->valor" :variante="$boton->variante" :tema="$tema" :data-testid="$testid"/>
     <span class="dji-btn__rotulo dji-btn__rotulo--{{ $boton->variante }}">{{ $boton->rotulo }}</span>
 @if ($enlace)
     </a>

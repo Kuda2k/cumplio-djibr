@@ -43,11 +43,20 @@ class EnsureCoreSession
 
         $loginAt = $session->get('dji.login_at');
 
-        if (is_int($loginAt) && time() - $loginAt > self::HORAS_MAXIMAS * 3600) {
+        $ahora = time();
+
+        if (!is_int($loginAt) || $loginAt <= 0 || $loginAt > $ahora
+            || $ahora - $loginAt > self::HORAS_MAXIMAS * 3600) {
             $session->invalidate();
 
             return $this->sinSesion();
         }
+
+        $context = ContextoSesion::contexto();
+        app(\App\Services\Core\SaaSSessionGuard::class)->enforce($request, [
+            'sub'=>$context->usuarioId, 'entidad_id'=>$context->entidadId,
+            'sistema_id'=>$context->sistemaId, 'ctx'=>$context->ctx,
+        ], ['dji.ctx','dji.login_at']);
 
         return $next($request);
     }

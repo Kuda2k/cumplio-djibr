@@ -9,8 +9,8 @@
     @php
         // F07: formato exclusivo de Correctivo Inicio; los demás reportes conservan su diseño.
         // F13: mismo encabezado premium para Correctivo Inicio y Periódica.
-        $esPreventivoPeriodica = $tipo === \App\Dji\Reportes\ReporteTipo::PERIODICA_PREVENTIVO;
-        $esIsciInicio = $tipo === \App\Dji\Reportes\ReporteTipo::INICIO_ISCI;
+        $esPreventivoPeriodica = in_array($tipo, [\App\Dji\Reportes\ReporteTipo::PERIODICA_PREVENTIVO, \App\Dji\Reportes\ReporteTipo::INICIO_PREVENTIVO, \App\Dji\Reportes\ReporteTipo::CESE_PREVENTIVO], true);
+        $esIsciInicio = in_array($tipo, [\App\Dji\Reportes\ReporteTipo::INICIO_ISCI, \App\Dji\Reportes\ReporteTipo::PERIODICA_SEGUIMIENTO, \App\Dji\Reportes\ReporteTipo::CESE_SEGUIMIENTO], true);
         $esCorrectivoInicio = in_array($tipo, [\App\Dji\Reportes\ReporteTipo::INICIO_CORRECTIVO, \App\Dji\Reportes\ReporteTipo::PERIODICA_CORRECTIVO, \App\Dji\Reportes\ReporteTipo::CESE_CORRECTIVO], true);
     @endphp
     <header class="pdf-cab {{ $esCorrectivoInicio ? 'pdf-cab--correctivo-inicio' : (in_array($tipo, [\App\Dji\Reportes\ReporteTipo::INICIO_MONITOREO, \App\Dji\Reportes\ReporteTipo::PERIODICA_MONITOREO, \App\Dji\Reportes\ReporteTipo::CESE_MONITOREO], true) ? 'pdf-cab--monitoreo' : ($esIsciInicio ? 'pdf-cab--isci-inicio' : ($esPreventivoPeriodica ? 'pdf-cab--preventivo-periodica' : ''))) }}">

@@ -8,7 +8,21 @@
             <div class="dji-gia__anios" aria-label="Reportes y formularios por año" data-testid="bloques" data-years-count="{{ count($panel->bloques) }}" tabindex="0">
                 @forelse($panel->bloques as $bloque)
                     <section class="dji-gia__anio" aria-label="Año habilitado {{ $bloque->anio }}">
-                        <h2 class="dji-gia__anio-titulo"><a href="{{ route('data', ['anio' => $bloque->anio], false) }}" title="Abrir Data del año {{ $bloque->anio }}" aria-label="Año {{ $bloque->anio }}, {{ $bloque->total }} registros; ir a Gestión de Data">{{ $bloque->anio }} ({{ $bloque->total }})</a></h2>
+                        @php
+                            $cumplimientoAnual = $cumplimientoPorAnio[$bloque->anio] ?? null;
+                        @endphp
+                        <div class="dji-gia__cumplimiento{{ $cumplimientoAnual === null ? '' : ' dji-gia__pct-'.max(0, min(100, (int) $cumplimientoAnual)) }}" role="group" aria-label="Nivel de cumplimiento DJI del año {{ $bloque->anio }}: {{ $cumplimientoAnual === null ? 'sin datos completos' : $cumplimientoAnual.' por ciento' }}">
+                            <div class="dji-gia__cumplimiento-escala">
+                                <div class="dji-gia__cumplimiento-pista" aria-hidden="true"></div>
+                                @if($cumplimientoAnual !== null)
+                                    <span class="dji-gia__cumplimiento-valor" aria-hidden="true">{{ $cumplimientoAnual }}%</span>
+                                @else
+                                    <span class="dji-gia__cumplimiento-vacio" aria-hidden="true">—</span>
+                                @endif
+                            </div>
+                            <span class="dji-gia__cumplimiento-etiqueta">Nivel de Cumplimiento</span>
+                        </div>
+                        <h2 class="dji-gia__anio-titulo"><a href="{{ route('data', ['anio' => $bloque->anio], false) }}" title="Abrir Data del año {{ $bloque->anio }}" aria-label="Año {{ $bloque->anio }}, {{ $bloque->total }} registros; ir a Gestión de Data"><svg class="dji-gia__anio-calendario" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>{{ $bloque->anio }} ({{ $bloque->total }})</a></h2>
                         <div class="dji-gia__anio-filas">
                             @foreach($bloque->filas as $fila)
                                 @php
@@ -18,7 +32,7 @@
                                 <div class="dji-gia__fila" data-oportunidad="{{ $op->slug() }}">
                                     <div class="dji-gia__oportunidad">{{ $op->pestana() }}</div>
                                     <div class="dji-gia__botones">
-                                        @foreach(['izq','centro','der'] as $posicion)
+                                        @foreach(['izq','centro','medio','der'] as $posicion)
                                             @if($djiPosiciones->has($posicion))
                                                 @php($boton = $djiPosiciones->get($posicion))
                                                 <x-dji.report-button :boton="$boton" :tema="$op->slug()" :testid="'bloque-'.$bloque->anio.'-btn-'.$op->value.'-'.$boton->tipo"/>
@@ -47,8 +61,23 @@
                         <a href="#" target="_blank" rel="noopener noreferrer" data-dji-monitoreo-pdf>Generar PDF</a>
                     </div>
                 </div>
-                <iframe title="Contenido de Reportes DJI" data-dji-monitoreo-frame referrerpolicy="same-origin" loading="lazy"></iframe>
+                <div class="dji-monitoreo-host__cargando" data-dji-report-loading hidden role="status" aria-live="polite">Cargando reporte seleccionado…</div>
+                <iframe title="Contenido de Reportes DJI" data-dji-monitoreo-frame referrerpolicy="same-origin" loading="eager"></iframe>
             </section>
+            {{-- Patrón de exportación GIA: overlay + progreso + cancelación. --}}
+            <div class="dji-gia-report-export-overlay" data-dji-pdf-export-overlay hidden aria-hidden="true">
+                <div class="dji-gia-report-export-overlay__backdrop"></div>
+                <section class="dji-gia-report-export-overlay__panel" role="dialog" aria-modal="true" aria-labelledby="djiPdfExportTitle">
+                    <div class="dji-gia-report-export-overlay__spinner" aria-hidden="true"></div>
+                    <div class="dji-gia-report-export-overlay__context">DJI · PDF</div>
+                    <h2 id="djiPdfExportTitle">Generando reporte</h2>
+                    <p class="dji-gia-report-export-overlay__status" data-dji-pdf-export-status>Preparando archivo PDF...</p>
+                    <p class="dji-gia-report-export-overlay__progress" data-dji-pdf-export-progress>Procesando descarga...</p>
+                    <p class="dji-gia-report-export-overlay__message">La descarga se iniciará automáticamente cuando el documento esté listo.</p>
+                    <p class="dji-gia-report-export-overlay__helper">No cierre esta ventana ni actualice la página.</p>
+                    <button type="button" class="dji-gia-report-export-overlay__cancel" data-dji-pdf-export-cancel>Cancelar</button>
+                </section>
+            </div>
         </section>
     </div>
 @else

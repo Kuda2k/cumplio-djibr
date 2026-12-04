@@ -10,7 +10,7 @@ use App\Http\Controllers\SesionController;
 use App\Http\Middleware\EnsureCoreSession;
 use Illuminate\Support\Facades\Route;
 
-// Ver Panel, Data, Dashboard, PDF y logo: consultar (PLAN §10). Cargas y feriados validan su permiso en su Policy.
+// Ver Panel, Data, Dashboard y logo: consultar (PLAN §10). Cargas y feriados validan su permiso en su Policy.
 Route::middleware('permiso:consultar')->group(function () {
     Route::get('/', [PanelController::class, 'index'])->name('panel');
     Route::get('/data', [DataController::class, 'index'])->name('data');
@@ -29,13 +29,13 @@ Route::delete('/feriados/{feriado}', [FeriadoController::class, 'destroy'])->nam
 
 Route::get('/reportes/{anio}/{tipo}.pdf', [ReporteController::class, 'show'])
     ->where(['anio' => '[0-9]{4}', 'tipo' => '[a-z-]+'])
-    ->middleware(['permiso:consultar', 'throttle:reportes'])
+    ->middleware(['permiso:consultar', 'permiso:reportar', 'throttle:reportes'])
     ->name('reportes.show');
 
 // Vista previa autenticada, sin generar PDF; mismas restricciones que la descarga.
 Route::get('/reportes/{anio}/{tipo}/vista', [ReporteController::class, 'preview'])
     ->where(['anio' => '[0-9]{4}', 'tipo' => '[a-z-]+'])
-    ->middleware(['permiso:consultar', 'throttle:reportes'])
+    ->middleware(['permiso:consultar', 'permiso:reportar', 'throttle:reportes'])
     ->name('reportes.preview');
 
 // Salir funciona aunque la sesión ya haya vencido (muestra "Sesión cerrada" en vez de un 401).

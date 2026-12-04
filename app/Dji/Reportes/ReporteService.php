@@ -10,6 +10,8 @@ use App\Dji\Calc\ProgramacionMensualQuery;
 use App\Dji\Calc\IsciQuery;
 use App\Dji\Calc\Oportunidad;
 use App\Dji\Calc\PreventivoQuery;
+use App\Dji\Calc\PreventivoOportunidadQuery;
+use App\Dji\Calc\SeguimientoQuery;
 use App\Dji\Core\AniosHabilitadosResolver;
 use App\Dji\Core\ContextoSesion;
 use App\Dji\Core\CurrentEntidad;
@@ -41,6 +43,8 @@ final class ReporteService
         private readonly IndicadorCalculator $indicador,
         private readonly CorrectivoQuery $correctivo,
         private readonly PreventivoQuery $preventivo,
+        private readonly PreventivoOportunidadQuery $preventivoOportunidad,
+        private readonly SeguimientoQuery $seguimiento,
         private readonly IsciQuery $isci,
         private readonly OrganoCargoResolver $organo,
         private readonly PanelService $panel,
@@ -76,14 +80,17 @@ final class ReporteService
                 'generado' => FechaEs::cortaConHora(now()),
                 'usuario' => ContextoSesion::ctx()['usuario_nombre'] ?? 'Usuario',
                 'mes' => $mes,
-                'sinDni' => $tipo === ReporteTipo::PERIODICA_PREVENTIVO && $sinDni,
+                'sinDni' => $tipo->clase() === 'preventivo' && $sinDni,
                 'op' => $tipo->oportunidad(),
             ];
 
             return $base + match ($tipo->clase()) {
                 'monitoreo' => $this->monitoreo($tipo, $entidadId, $anio, $carga),
                 'correctivo' => $this->correctivo($tipo, $entidadId, $anio),
-                'preventivo' => $this->preventivo($entidadId, $anio, $mesCumple, $mesPresenta, $estadoFiltro, $sinDni),
+                'preventivo' => $tipo === ReporteTipo::PERIODICA_PREVENTIVO
+                    ? $this->preventivo($entidadId, $anio, $mesCumple, $mesPresenta, $estadoFiltro, $sinDni)
+                    : $this->preventivoOportunidad($tipo, $entidadId, $anio, $mesCumple, $mesPresenta, $estadoFiltro, $sinDni),
+                'seguimiento' => $this->seguimiento($tipo, $entidadId, $anio),
                 'isci' => $this->isci($entidadId, $anio),
             };
         });
@@ -230,6 +237,63 @@ final class ReporteService
                 'plazo' => FechaEs::corta($p->plazoMaximo),
                 'estado' => $etiquetasEstado[$p->estado],
                 'estado_codigo' => $p->estado,
+            ])->all(),
+        ];
+    }
+
+    /** Preventivo Inicio/Cese: calendario habil y fecha institucional actual. */
+    private function preventivoOportunidad(ReporteTipo $tipo, int $entidadId, int $anio, ?int $mesBase, ?int $mesPlazo, array $estadoFiltro, bool $sinDni): array
+    {
+        $op = $tipo->oportunidad();
+        $filas = $this->preventivoOportunidad->filas($entidadId, $anio, $op);
+        // Mismo mecanismo de filtros de Periódica, aplicado a las fechas reales de Inicio/Cese.
+        if ($mesBase !== null) {
+            $filas = $filas->filter(fn (array $f) => $f['base']->month === $mesBase);
+        }
+        if ($mesPlazo !== null) {
+            $filas = $filas->filter(fn (array $f) => $f['plazo']->month === $mesPlazo);
+        }
+        if ($estadoFiltro !== []) {
+            $filas = $filas->filter(fn (array $f) => in_array($f['estado'], $estadoFiltro, true));
+        }
+        $filas = $filas->values();
+        $estados = ['DENTRO_DEL_PLAZO' => 'Dentro del plazo', 'PRESENTADO' => 'Presentado',
+            'PRESENTACION_TARDIA' => 'Presentación tardía', 'NO_PRESENTADO' => 'No presentado'];
+        return [
+            'mesCumple' => $mesBase,
+            'mesPresenta' => $mesPlazo,
+            'estadoFiltro' => $estadoFiltro,
+            'linea' => 'Sujetos obligados DJI '. $op->rotulo() .': '.$filas->count(),
+            'filas' => $filas->values()->map(fn (array $f, int $i) => [
+                'id' => (string) ($i + 1),
+                'nombre' => NombrePropio::formatear($f['registro']->nombre),
+                'dni' => $sinDni ? null : $f['registro']->dni,
+                'organo' => $this->organo->resolver($f['registro']->cargo, $f['registro']->dni, $entidadId),
+                'inicio' => FechaEs::corta($f['registro']->fecha_inicio),
+                'cese' => FechaEs::corta($f['registro']->fecha_cese),
+                'base' => FechaEs::corta($f['base']),
+                'plazo' => FechaEs::corta($f['plazo']),
+                'estado' => $estados[$f['estado']] ?? $f['estado'],
+                'estado_codigo' => $f['estado'],
+            ])->all(),
+        ];
+    }
+
+    /** Seguimiento Periódica/Cese con el mismo formato listado que Inicio ISCI. */
+    private function seguimiento(ReporteTipo $tipo, int $entidadId, int $anio): array
+    {
+        $op = $tipo->oportunidad();
+        $registros = $this->seguimiento->registros($entidadId, $anio, $op);
+        return [
+            'linea' => 'Sujetos obligados con DJI '. $op->rotulo() .' registrada en '.$anio.': '.$registros->count(),
+            'filas' => $registros->values()->map(fn ($r, int $i) => [
+                'id' => (string) ($i + 1),
+                'nombre' => NombrePropio::formatear($r->nombre),
+                'dni' => $r->dni,
+                'organo' => $this->organo->resolver($r->cargo, $r->dni, $entidadId),
+                'inicio' => FechaEs::corta($r->fecha_inicio),
+                'cese' => FechaEs::corta($r->fecha_cese),
+                'estado' => $r->estado->rotulo(),
             ])->all(),
         ];
     }
