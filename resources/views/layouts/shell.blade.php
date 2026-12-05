@@ -7,7 +7,7 @@
     <title>{{ config('djibr.titulo', 'Declaración Jurada de Ingresos, Bienes y Rentas') }} | CUMPLIÓ</title>
     {{-- Se conservan los assets existentes: gráficos, formularios y funcionalidad DJIBR. --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <link rel="stylesheet" href="{{ asset('djibr/portal-estandar/djibr-portal.css') }}?v=1.0.0">
+    <link rel="stylesheet" href="{{ asset('djibr/portal-estandar/djibr-portal.css') }}?v=1.0.1-djibr">
     <link rel="stylesheet" href="{{ asset('djibr/portal-estandar/djibr-gia-dos-segmentos.css') }}?v=f15-r13-20261203">
     <script src="{{ asset('djibr/portal-estandar/djibr-gia-dos-segmentos.js') }}?v=1.0.5" defer></script>
     <script src="{{ asset('djibr/portal-estandar/djibr-portal.js') }}?v=1.0.0" defer></script>
@@ -71,11 +71,8 @@
     <div class="djibr-portal__shell">
         <header class="djibr-portal__topbar" aria-label="Encabezado institucional Web Usuario">
             <div class="djibr-portal__brand">
-                <span class="djibr-portal__shield" aria-hidden="true">
-                    <svg viewBox="0 0 40 46" width="33" height="37" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M20 2L36 8V23C36 33 28 40 20 44C12 40 4 33 4 23V8L20 2Z" stroke="currentColor" stroke-width="1.7"/>
-                        <path d="M20 6V40M7 18H33M11 11L29 34M29 11L11 34" stroke="currentColor" stroke-width="1.3" opacity=".65"/>
-                    </svg>
+                <span class="djibr-portal__shield">
+                    <img src="{{ asset('djibr/branding/icono-core.png') }}" width="40" height="40" alt="Emblema institucional de CUMPLIÓ">
                 </span>
                 <span class="djibr-portal__brand-label">
                     <span class="djibr-portal__brand-super">CUMPLIÓ · WEB USUARIO</span>

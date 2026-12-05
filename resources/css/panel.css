@@ -585,20 +585,21 @@
 .djibr-gauge__num--periodica { fill: #f47600; }
 .djibr-gauge__num--cese { fill: #e00000; }
 
-/* Botón PDF: el ícono mide 36 × 48 y su centro cae a +40, +110 y +180 de la caja (izq, centro, der). */
+/* Botón PDF: cuatro casillas de 55 px dentro de la caja (izq, centro, medio, der); el ícono mide 36 × 48. */
 
 .djibr-btn {
     position: absolute;
     top: 9px;
-    width: 70px;
+    width: 55px;
     height: 64px;
     color: #1a1a1a;
     text-decoration: none;
 }
 
-.djibr-btn--izq { left: 42px; }
-.djibr-btn--centro { left: 112px; }
-.djibr-btn--der { left: 182px; }
+.djibr-btn--izq { left: 37px; }
+.djibr-btn--centro { left: 92px; }
+.djibr-btn--medio { left: 147px; }
+.djibr-btn--der { left: 202px; }
 
 .djibr-btn--deshabilitado {
     opacity: 0.4;
@@ -608,7 +609,7 @@
 .djibr-btn .djibr-pdf {
     position: absolute;
     top: 0;
-    left: 17px;
+    left: 9.5px;
     overflow: visible;
 }
 
@@ -616,9 +617,9 @@
     position: absolute;
     top: 50px;
     left: 0;
-    width: 70px;
+    width: 55px;
     font-family: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
-    font-size: 12px;
+    font-size: 11px;
     line-height: 14px;
     text-align: center;
     white-space: nowrap;
