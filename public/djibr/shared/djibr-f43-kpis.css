@@ -1,0 +1,162 @@
+/* F43 | Solo KPI de Data acumulada y estado/indicadores del directorio OyUO. */
+/* Degradados de la familia de encabezados de reportes DJIBR: brillo superior y relieve. */
+[data-testid="pantalla-oyuo"] .djibr-oyuo__stats > div {
+  border:1px solid rgba(255,255,255,.44);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(0,0,0,.12),0 2px 6px rgba(1,29,50,.18);
+  color:#fff;
+}
+[data-testid="pantalla-oyuo"] .djibr-oyuo__stats > div:nth-child(1) {background:linear-gradient(180deg,#41b6ef 0%,#087bb5 26%,#006294 100%)}
+[data-testid="pantalla-oyuo"] .djibr-oyuo__stats > div:nth-child(2) {background:linear-gradient(180deg,#53e88e 0%,#04b65d 26%,#00843d 100%)}
+[data-testid="pantalla-oyuo"] .djibr-oyuo__stats > div:nth-child(3) {background:linear-gradient(180deg,#ff8080 0%,#ed2727 26%,#bc0000 100%)}
+[data-testid="pantalla-oyuo"] .djibr-oyuo__stats > div strong,
+[data-testid="pantalla-oyuo"] .djibr-oyuo__stats > div span {color:#fff}
+[data-testid="pantalla-oyuo"] .djibr-oyuo__pill {font-weight:400!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55);border:1px solid transparent}
+[data-testid="pantalla-oyuo"] .djibr-oyuo__pill--linked {background:linear-gradient(180deg,#ddffeb,#96e9bb);color:#086b37;border-color:#69cc96}
+[data-testid="pantalla-oyuo"] .djibr-oyuo__pill--pending {background:linear-gradient(180deg,#ffe7e7,#ffbdbd);color:#9b0808;border-color:#eb9b9b}
+/* F43 V4: conservar sin modificaciones el layout ORIGINAL compilado de Data acumulada.
+   Prohibido redefinir .djibr-acum-filtros, .djibr-acum-linea,
+   .djibr-acum-buscar, .djibr-acum-filtros-derecha y los fieldsets.
+   Solamente se divide el panel de resumen ORIGINAL (a la derecha) en 3 tarjetas.
+   La propia hoja global DJIBR gobierna sus posiciones y responsive. */
+/* F43 V6: mantener la columna del layout ORIGINAL. El resumen amplía su ancho
+   únicamente hacia la izquierda (justify-self:end), no fuera del borde derecho.
+   Los filtros, su grilla y las 16 columnas de datos permanecen intactos. */
+[data-testid="pantalla-data"] .djibr-acum-resumen {
+  display:grid;
+  grid-template-columns:minmax(205px,1.55fr) minmax(145px,1fr) minmax(145px,1fr);
+  gap:10px;
+  align-items:stretch;
+  width:550px;
+  max-width:calc(100vw - 32px);
+  min-width:0;
+  justify-self:end;
+  box-sizing:border-box;
+}
+[data-testid="pantalla-data"] .djibr-acum-resumen > .djibr-acum-barras,
+[data-testid="pantalla-data"] .djibr-acum-resumen > .djibr-acum-total,
+[data-testid="pantalla-data"] .djibr-acum-resumen > .djibr-f43-habilitados {
+  min-width:0;
+  width:100%;
+  max-width:100%;
+  min-height:112px;
+  height:100%;
+  box-sizing:border-box;
+  margin:0;
+  overflow:hidden;
+  border-radius:7px;
+}
+[data-testid="pantalla-data"] .djibr-acum-resumen > .djibr-acum-barras {
+  padding:10px 9px 8px;
+}
+[data-testid="pantalla-data"] .djibr-acum-resumen > .djibr-acum-total {
+  padding:10px 10px 8px;
+  gap:6px;
+}
+[data-testid="pantalla-data"] .djibr-acum-resumen > .djibr-f43-habilitados {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px 10px 8px;
+  text-align:center;
+  border-radius:7px;
+  border:1px solid #168cb9;
+  color:#fff;
+  background:linear-gradient(180deg,#0fa3d5 0%,#0877a8 35%,#046091 100%);
+  box-shadow:inset 0 1px 0 #ffffff75,inset 0 -2px 0 #00395780,0 2px 6px #08395924;
+  order:3;
+}
+[data-testid="pantalla-data"] .djibr-acum-resumen .djibr-acum-barras__titulo {
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  white-space:normal;
+  line-height:1.2;
+  text-align:center;
+  margin-bottom:4px;
+}
+[data-testid="pantalla-data"] .djibr-acum-resumen .djibr-acum-barras__columnas {
+  gap:7px;
+  justify-content:space-between;
+  flex-wrap:nowrap;
+  min-width:max-content;
+  width:100%;
+}
+[data-testid="pantalla-data"] .djibr-acum-resumen > .djibr-acum-barras {
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:thin;
+}
+[data-testid="pantalla-data"] .djibr-acum-resumen .djibr-acum-barra {
+  font-size:11px;
+  gap:4px;
+  min-width:30px;
+  flex:0 0 auto;
+}
+[data-testid="pantalla-data"] .djibr-acum-resumen .djibr-acum-barra-svg {width:21px}
+[data-testid="pantalla-data"] .djibr-acum-resumen .djibr-acum-total span {
+  font-size:13px;
+  line-height:1.2;
+  text-align:center;
+  font-weight:700;
+}
+[data-testid="pantalla-data"] .djibr-acum-resumen .djibr-acum-total strong {
+  font-size:41px;
+  line-height:1;
+}
+[data-testid="pantalla-data"] .djibr-acum-resumen .djibr-acum-total small {
+  font-size:11px;
+  line-height:1.25;
+  text-align:center;
+}
+[data-testid="pantalla-data"] .djibr-f43-habilitados__titulo{
+  font-size:13px;
+  font-weight:700;
+  color:#fff;
+  line-height:1.15;
+}
+[data-testid="pantalla-data"] .djibr-f43-habilitados strong{
+  font-size:41px;
+  line-height:1;
+  font-weight:750;
+  color:#fff;
+  font-variant-numeric:tabular-nums;
+}
+[data-testid="pantalla-data"] .djibr-f43-habilitados__estado{
+  font-size:13px;
+  font-weight:700;
+  color:#fff;
+  line-height:1.15;
+}
+[data-testid="pantalla-data"] .djibr-f43-habilitados small{
+  font-size:11px;
+  color:#e0f3ff;
+  line-height:1.25;
+}
+@media (max-width: 1300px) {
+  [data-testid="pantalla-data"] .djibr-acum-resumen {
+    gap:8px;
+    grid-template-columns:minmax(190px,1.45fr) minmax(140px,1fr) minmax(140px,1fr);
+  }
+  [data-testid="pantalla-data"] .djibr-acum-resumen > .djibr-acum-barras,
+  [data-testid="pantalla-data"] .djibr-acum-resumen > .djibr-acum-total,
+  [data-testid="pantalla-data"] .djibr-acum-resumen > .djibr-f43-habilitados {
+    min-height:104px;
+    padding-left:8px;
+    padding-right:8px;
+  }
+  [data-testid="pantalla-data"] .djibr-acum-resumen .djibr-acum-total strong,
+  [data-testid="pantalla-data"] .djibr-f43-habilitados strong {font-size:36px}
+}
+
+
+/* Bajo pantallas angostas, mantener el resumen dentro de su propia fila. */
+@media (max-width: 1410px) {
+  [data-testid="pantalla-data"] .djibr-acum-resumen {
+    grid-area:3/1;
+    justify-self:end;
+    width:min(550px, 100%);
+    max-width:100%;
+  }
+}

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Dji\Core\AniosHabilitadosResolver;
-use App\Dji\Core\CurrentEntidad;
-use App\Dji\Panel\PanelService;
-use App\Services\Dji\DashboardReportesService;
-use App\Services\Dji\RankingOrganicoService;
+use App\Djibr\Core\AniosHabilitadosResolver;
+use App\Djibr\Core\CurrentEntidad;
+use App\Djibr\Panel\PanelService;
+use App\Services\Djibr\DashboardReportesService;
+use App\Services\Djibr\RankingOrganicoService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -94,7 +94,7 @@ final class DashboardController extends Controller
                 'detalle' => $detalle,
                 'anual' => $anual,
                 'rankingDisponible' => false,
-                'rankingMotivo' => 'No se ha acreditado la relación entre obligaciones DJI y órgano o unidad orgánica en la fuente autorizada.',
+                'rankingMotivo' => 'No se ha acreditado la relación entre obligaciones DJIBR y órgano o unidad orgánica en la fuente autorizada.',
             ]);
         }
         if ($vista === '02') {

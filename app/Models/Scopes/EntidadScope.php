@@ -2,7 +2,7 @@
 
 namespace App\Models\Scopes;
 
-use App\Dji\Core\CurrentEntidad;
+use App\Djibr\Core\CurrentEntidad;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Scope;

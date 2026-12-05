@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\Dji\Reportes\OrganoCargoResolver;
+use App\Djibr\Reportes\OrganoCargoResolver;
 use PHPUnit\Framework\TestCase;
 
 /** El Excel de Reporte de Cumplimiento no trae el órgano: «—» y el cargo entre paréntesis (PLAN §17). */

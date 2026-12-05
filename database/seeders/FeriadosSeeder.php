@@ -26,7 +26,7 @@ class FeriadosSeeder extends Seeder
             [$fecha, $tipo, $motivo] = str_getcsv($linea, ',', '"', '');
 
             DB::statement(
-                'INSERT INTO dji_feriados (entidad_id, fecha, tipo, motivo, created_at, updated_at)
+                'INSERT INTO djibr_feriados (entidad_id, fecha, tipo, motivo, created_at, updated_at)
                  VALUES (NULL, ?, ?, ?, now(), now())
                  ON CONFLICT (fecha) WHERE entidad_id IS NULL DO NOTHING',
                 [$fecha, $tipo, $motivo],

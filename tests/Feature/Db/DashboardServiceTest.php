@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Calc\CargasVigentes;
-use App\Dji\Core\CurrentEntidad;
-use App\Dji\Dashboard\DashboardService;
+use App\Djibr\Calc\CargasVigentes;
+use App\Djibr\Core\CurrentEntidad;
+use App\Djibr\Dashboard\DashboardService;
 use App\Models\Registro;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\ConDatosDemo;

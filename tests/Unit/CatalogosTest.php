@@ -2,9 +2,9 @@
 
 namespace Tests\Unit;
 
-use App\Dji\Calc\Catalogos;
-use App\Dji\Calc\Estado;
-use App\Dji\Calc\Oportunidad;
+use App\Djibr\Calc\Catalogos;
+use App\Djibr\Calc\Estado;
+use App\Djibr\Calc\Oportunidad;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

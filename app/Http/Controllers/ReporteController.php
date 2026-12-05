@@ -2,17 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Dji\Core\AniosHabilitadosResolver;
-use App\Dji\Core\AuditoriaService;
-use App\Dji\Core\ContextoSesion;
-use App\Dji\Core\CurrentEntidad;
-use App\Dji\Panel\PanelService;
-use App\Dji\Reportes\GotenbergPdf;
-use App\Dji\Reportes\ReporteHtml;
-use App\Dji\Reportes\ReporteNoDisponibleException;
-use App\Dji\Reportes\ReporteService;
-use App\Dji\Reportes\ReporteSinCargaException;
-use App\Dji\Reportes\ReporteTipo;
+use App\Djibr\Core\AniosHabilitadosResolver;
+use App\Djibr\Core\AuditoriaService;
+use App\Djibr\Core\ContextoSesion;
+use App\Djibr\Core\CurrentEntidad;
+use App\Djibr\Panel\PanelService;
+use App\Djibr\Reportes\GotenbergPdf;
+use App\Djibr\Reportes\ReporteHtml;
+use App\Djibr\Reportes\ReporteNoDisponibleException;
+use App\Djibr\Reportes\ReporteService;
+use App\Djibr\Reportes\ReporteSinCargaException;
+use App\Djibr\Reportes\ReporteTipo;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
@@ -53,7 +53,7 @@ class ReporteController extends Controller
             $filtros = array_filter([
                 'mes_cumple' => $datos['mesCumple'] ?? null,
                 'mes_presenta' => $datos['mesPresenta'] ?? null,
-                'estado_dji' => ($datos['estadoFiltro'] ?? []) === [] ? null : $datos['estadoFiltro'],
+                'estado_djibr' => ($datos['estadoFiltro'] ?? []) === [] ? null : $datos['estadoFiltro'],
                 'sin_dni' => ($datos['sinDni'] ?? false) ? 1 : null,
             ], fn ($v) => $v !== null);
             $urlPdf .= $filtros === [] ? '' : '?'.http_build_query($filtros);
@@ -62,59 +62,59 @@ class ReporteController extends Controller
 
         // El HTML se obtiene de la misma plantilla que utiliza Gotenberg.
         // La barra de acciones se añade solo a la vista web: nunca al PDF.
-        $acciones = '<nav class="dji-previa-acciones" aria-label="Acciones del reporte">'
-            . '<span>DJI · '.e(match ($reporte->oportunidad()) {
-                \App\Dji\Calc\Oportunidad::INICIO => 'Inicio',
-                \App\Dji\Calc\Oportunidad::PERIODICA => 'Periódica',
-                \App\Dji\Calc\Oportunidad::CESE => 'Cese',
+        $acciones = '<nav class="djibr-previa-acciones" aria-label="Acciones del reporte">'
+            . '<span>DJIBR · '.e(match ($reporte->oportunidad()) {
+                \App\Djibr\Calc\Oportunidad::INICIO => 'Inicio',
+                \App\Djibr\Calc\Oportunidad::PERIODICA => 'Periódica',
+                \App\Djibr\Calc\Oportunidad::CESE => 'Cese',
             }).' · '.e(ucfirst($reporte->clase())).' · '.e((string) $anio).'</span>'
             . '<div><a href="'.e($urlVolver).'">Volver al menú</a>'
-            . '<a class="dji-previa-generar" href="'.e($urlPdf).'" target="_blank" rel="noopener noreferrer">Generar / abrir PDF</a></div>'
+            . '<a class="djibr-previa-generar" href="'.e($urlPdf).'" target="_blank" rel="noopener noreferrer">Generar / abrir PDF</a></div>'
             . '</nav>';
         $estilos = '<style>'
             . 'body.pdf{max-width:210mm;margin:0 auto;padding:18px 22px;background:#fff}'
             . 'html{background:#e9eff4}'
-            . '.dji-previa-acciones{font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:space-between;'
+            . '.djibr-previa-acciones{font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:space-between;'
             . 'gap:16px;padding:12px 16px;margin:0 0 20px;border:1px solid #bed6e5;border-radius:12px;'
             . 'background:#f6fbff;color:#12435d;font-size:13px}'
-            . '.dji-previa-acciones div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}'
-            . '.dji-previa-acciones a{display:inline-block;padding:8px 12px;border:1px solid #a5c8da;'
+            . '.djibr-previa-acciones div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}'
+            . '.djibr-previa-acciones a{display:inline-block;padding:8px 12px;border:1px solid #a5c8da;'
             . 'border-radius:8px;color:#075985;text-decoration:none}'
-            . '.dji-previa-acciones .dji-previa-generar{background:#075985;color:#fff;border-color:#075985}'
-            . '[data-dji-paginas] tr[hidden]{display:none!important}'
-            . '.dji-paginador{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;'
+            . '.djibr-previa-acciones .djibr-previa-generar{background:#075985;color:#fff;border-color:#075985}'
+            . '[data-djibr-paginas] tr[hidden]{display:none!important}'
+            . '.djibr-paginador{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;'
             . 'margin:12px 0 20px;padding:11px 13px;background:#f6faff;border:1px solid #d5e4ef;'
             . 'border-radius:9px;color:#23465c;font:12px Arial,sans-serif}'
-            . '.dji-paginador__controles{display:flex;align-items:center;gap:5px;flex-wrap:wrap}'
-            . '.dji-paginador button{min-width:30px;min-height:29px;padding:5px 9px;border:1px solid #c9dbea;'
+            . '.djibr-paginador__controles{display:flex;align-items:center;gap:5px;flex-wrap:wrap}'
+            . '.djibr-paginador button{min-width:30px;min-height:29px;padding:5px 9px;border:1px solid #c9dbea;'
             . 'border-radius:6px;background:#fff;color:#13547a;cursor:pointer;font:inherit}'
-            . '.dji-paginador button[aria-current=page]{background:#087ab4;color:#fff;border-color:#087ab4;font-weight:700}'
-            . '.dji-paginador button:disabled{opacity:.45;cursor:not-allowed}'
-            . '.dji-paginador button:focus-visible{outline:2px solid #087ab4;outline-offset:2px}'
-            . '.dji-paginador__puntos{padding:0 3px}'
-            . '.dji-paginador__selector{display:inline-flex;align-items:center;gap:7px;font:inherit}'
-            . '.dji-paginador__selector select{border:1px solid #c9dbea;border-radius:6px;padding:5px 10px;background:#fff;color:#13547a;font:inherit}'
-            . '@media print{.dji-paginador{display:none!important}[data-dji-paginas] tr[hidden]{display:table-row!important}}'
-            . '@media(max-width:720px){body.pdf{padding:12px}.dji-previa-acciones{flex-direction:column;align-items:stretch}}'
-            . '@media print{html{background:#fff}body.pdf{padding:0}.dji-previa-acciones{display:none}}'
+            . '.djibr-paginador button[aria-current=page]{background:#087ab4;color:#fff;border-color:#087ab4;font-weight:700}'
+            . '.djibr-paginador button:disabled{opacity:.45;cursor:not-allowed}'
+            . '.djibr-paginador button:focus-visible{outline:2px solid #087ab4;outline-offset:2px}'
+            . '.djibr-paginador__puntos{padding:0 3px}'
+            . '.djibr-paginador__selector{display:inline-flex;align-items:center;gap:7px;font:inherit}'
+            . '.djibr-paginador__selector select{border:1px solid #c9dbea;border-radius:6px;padding:5px 10px;background:#fff;color:#13547a;font:inherit}'
+            . '@media print{.djibr-paginador{display:none!important}[data-djibr-paginas] tr[hidden]{display:table-row!important}}'
+            . '@media(max-width:720px){body.pdf{padding:12px}.djibr-previa-acciones{flex-direction:column;align-items:stretch}}'
+            . '@media print{html{background:#fff}body.pdf{padding:0}.djibr-previa-acciones{display:none}}'
             . '</style>';
-        // En el iframe, la barra de acciones pertenece al panel DJI.
+        // En el iframe, la barra de acciones pertenece al panel DJIBR.
         // Al abrir /vista directamente, la barra propia debe permanecer visible
         // para no perder los controles Volver y Generar PDF.
         $enPanel = $request->query('panel') === '1';
         $estilos .= '<style>body.pdf>.pdf-cab{display:none!important}'
-            .($enPanel ? '.dji-previa-acciones{display:none!important}' : '')
+            .($enPanel ? '.djibr-previa-acciones{display:none!important}' : '')
             .'</style>';
         // F17: paginacion solo en vista HTML; el documento enviado a Gotenberg queda completo.
         // Recurso JavaScript del mismo origen, compatible con CSP sin unsafe-inline para scripts.
-        $paginador = '<script defer src="'.e(asset('dji/reportes/paginador-html.js')).'?v=2.0.1"></script>';
+        $paginador = '<script defer src="'.e(asset('djibr/reportes/paginador-html.js')).'?v=2.0.1"></script>';
         $vista = str_replace('</head>', $estilos.$paginador.'</head>', $documentos['html']);
         $vista = str_replace('<body class="pdf">', '<body class="pdf">'.$acciones, $vista);
 
-        // Usar la misma lista de ancestros autorizados que las demás vistas DJI.
-        // El portal CORE está autorizado por DJI_FRAME_ANCESTORS, sin comodines.
+        // Usar la misma lista de ancestros autorizados que las demás vistas DJIBR.
+        // El portal CORE está autorizado por DJIBR_FRAME_ANCESTORS, sin comodines.
         $frameAncestors = \App\Http\Middleware\SecurityHeaders::ancestros(
-            (string) config('dji.frame_ancestors')
+            (string) config('djibr.frame_ancestors')
         );
 
         $formAction = $reporte->clase() === 'preventivo' ? "'self'" : "'none'";
@@ -155,14 +155,14 @@ class ReporteController extends Controller
             'anio' => $anio,
             'mes_cumple' => $reporte->clase() === 'preventivo' ? ($datos['mesCumple'] ?? null) : null,
             'mes_presenta' => $reporte->clase() === 'preventivo' ? ($datos['mesPresenta'] ?? null) : null,
-            'estado_dji' => $reporte->clase() === 'preventivo' && ($datos['estadoFiltro'] ?? []) !== [] ? implode(',', $datos['estadoFiltro']) : null,
+            'estado_djibr' => $reporte->clase() === 'preventivo' && ($datos['estadoFiltro'] ?? []) !== [] ? implode(',', $datos['estadoFiltro']) : null,
             'sin_dni' => $reporte->clase() === 'preventivo' ? (bool) ($datos['sinDni'] ?? false) : null,
             'registros' => isset($datos['filas']) ? count($datos['filas']) : null,
         ], fn ($v) => $v !== null));
 
         return response($pdf, 200, [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'inline; filename="DJI_'.$anio.'_'.$reporte->value.'_'.now()->format('Ymd').'.pdf"',
+            'Content-Disposition' => 'inline; filename="DJIBR_'.$anio.'_'.$reporte->value.'_'.now()->format('Ymd').'.pdf"',
             'Cache-Control' => 'no-store',
         ]);
     }
@@ -202,10 +202,10 @@ class ReporteController extends Controller
         return [$entidadId, $reporte, $mes, $datos];
     }
 
-    /** Estados DJI: seleccion multiple validada y con orden estable. */
+    /** Estados DJIBR: seleccion multiple validada y con orden estable. */
     private function estadoFiltro(Request $request): array
     {
-        $valores = $request->query('estado_dji', []);
+        $valores = $request->query('estado_djibr', []);
         if ($valores === '' || $valores === null) {
             $valores = [];
         }

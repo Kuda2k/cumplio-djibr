@@ -18,7 +18,7 @@ class SaludController extends Controller
             'app' => 'ok',
             'db' => $this->comprobar(fn () => DB::select('select 1')),
             'gotenberg' => $this->comprobar(
-                fn () => Http::timeout(2)->get(rtrim(config('dji.gotenberg_url'), '/').'/health')->throw()
+                fn () => Http::timeout(2)->get(rtrim(config('djibr.gotenberg_url'), '/').'/health')->throw()
             ),
         ];
 

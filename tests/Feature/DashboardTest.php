@@ -30,7 +30,7 @@ class DashboardTest extends TestCase
     {
         $this->dashboard()
             ->assertOk()
-            ->assertSee('Dashboard: Monitoreo Declaración Jurada de Intereses (DJI) Periodo 2026')
+            ->assertSee('Dashboard: Monitoreo Declaración Jurada de Ingresos, Bienes y Rentas (DJIBR) Periodo 2026')
             ->assertSee('Actualizado al mié, 14.Oct.2026')
             ->assertSee('data-testid="volver-panel"', false)
             ->assertSee('<option value="2026" selected>2026</option>', false);
@@ -43,8 +43,8 @@ class DashboardTest extends TestCase
         foreach (['dashboard-kpis', 'dashboard-consolidado', 'dashboard-programacion-anual', 'dashboard-observatorio'] as $testid) {
             $this->assertStringContainsString('data-testid="'.$testid.'"', $html, $testid);
         }
-        foreach (['Universo', 'Presentado', 'Presentación tardía', 'No presentado', 'DJI Inicio | Periódica | Cese', 'Consolidado (#)', 'Consolidado (%)',
-            'Gráfico N.° 4: Tendencia de presentación de DJI', 'Indicador para el Observatorio', 'Observatorio Anticorrupción CGR', 'Evaluación ISCI – Pregunta 13'] as $texto) {
+        foreach (['Universo', 'Presentado', 'Presentación tardía', 'No presentado', 'DJIBR Inicio | Periódica | Cese', 'Consolidado (#)', 'Consolidado (%)',
+            'Gráfico N.° 4: Tendencia de presentación de DJIBR', 'Indicador para el Observatorio', 'Observatorio Anticorrupción CGR', 'Evaluación ISCI – Pregunta 13'] as $texto) {
             $this->assertStringContainsString($texto, $html, $texto);
         }
     }
@@ -58,7 +58,7 @@ class DashboardTest extends TestCase
             ->assertSee('58,06 %')->assertSee('68,42 %')->assertSee('85,90 %') // filas del Observatorio, con 2 decimales
             ->assertSee('70,67 %') // Observatorio, con 2 decimales (esperados.json: 70,667037)
             ->assertSee('Cumple parcialmente: criterio específico 2')
-            ->assertSee('Sujetos obligados con DJI de Inicio registrada en 2026: <strong>93</strong>', false)
+            ->assertSee('Sujetos obligados con DJIBR de Inicio registrada en 2026: <strong>93</strong>', false)
             ->assertSee('34 %')->assertSee('33 %');
     }
 
@@ -78,8 +78,8 @@ class DashboardTest extends TestCase
     {
         $html = $this->dashboard()->getContent();
 
-        $this->assertMatchesRegularExpression('#<script type="application/json" id="dji-dashboard-data">(.*?)</script>#s', $html);
-        preg_match('#<script type="application/json" id="dji-dashboard-data">(.*?)</script>#s', $html, $m);
+        $this->assertMatchesRegularExpression('#<script type="application/json" id="djibr-dashboard-data">(.*?)</script>#s', $html);
+        preg_match('#<script type="application/json" id="djibr-dashboard-data">(.*?)</script>#s', $html, $m);
         $datos = json_decode($m[1], true, 32, JSON_THROW_ON_ERROR);
 
         $this->assertSame([160, 56, 12], $datos['dona']['data']);
@@ -113,8 +113,8 @@ class DashboardTest extends TestCase
         // La serie anual se muestra con una sola carga o sin cargas: no se reutilizan
         // las declaraciones ni los vencimientos de otra entidad.
         $html = $respuesta->getContent();
-        $this->assertMatchesRegularExpression('#<script type="application/json" id="dji-dashboard-data">(.*?)</script>#s', $html);
-        preg_match('#<script type="application/json" id="dji-dashboard-data">(.*?)</script>#s', $html, $coincidencias);
+        $this->assertMatchesRegularExpression('#<script type="application/json" id="djibr-dashboard-data">(.*?)</script>#s', $html);
+        preg_match('#<script type="application/json" id="djibr-dashboard-data">(.*?)</script>#s', $html, $coincidencias);
         $datos = json_decode($coincidencias[1], true, 32, JSON_THROW_ON_ERROR);
         $this->assertSame([0, 0, 0], $datos['dona']['data']);
         $this->assertCount(12, $datos['programacionAnual']['labels']);

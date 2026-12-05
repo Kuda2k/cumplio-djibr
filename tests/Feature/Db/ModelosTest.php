@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Calc\Estado;
-use App\Dji\Calc\Oportunidad;
-use App\Dji\Core\CurrentEntidad;
+use App\Djibr\Calc\Estado;
+use App\Djibr\Calc\Oportunidad;
+use App\Djibr\Core\CurrentEntidad;
 use App\Models\Auditoria;
 use App\Models\Carga;
 use App\Models\Entidad;
@@ -139,8 +139,8 @@ class ModelosTest extends TestCase
 
         CurrentEntidad::usar(1, fn () => Carga::find($carga->id)->delete());
 
-        $this->assertSame(0, DB::table('dji_registros')->count());
-        $this->assertSame(0, DB::table('dji_cargas')->count());
+        $this->assertSame(0, DB::table('djibr_registros')->count());
+        $this->assertSame(0, DB::table('djibr_cargas')->count());
     }
 
     public function test_fechas_de_eloquent_son_inmutables_en_toda_la_app(): void

@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-use App\Dji\Core\CurrentEntidad;
+use App\Djibr\Core\CurrentEntidad;
 use App\Models\Carga;
 use Illuminate\Contracts\Auth\Authenticatable;
 
@@ -12,7 +12,7 @@ use Illuminate\Contracts\Auth\Authenticatable;
  */
 class CargaPolicy
 {
-    use UsaPermisosDji;
+    use UsaPermisosDjibr;
 
     private function esDeLaEntidad(Carga $carga): bool
     {

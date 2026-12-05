@@ -2,12 +2,12 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Core\ContextoDemo;
-use App\Dji\Core\CoreContext;
-use App\Dji\Core\CurrentEntidad;
-use App\Dji\Import\CargaExistenteException;
-use App\Dji\Import\CargaImporter;
-use App\Dji\Import\InvalidReportException;
+use App\Djibr\Core\ContextoDemo;
+use App\Djibr\Core\CoreContext;
+use App\Djibr\Core\CurrentEntidad;
+use App\Djibr\Import\CargaExistenteException;
+use App\Djibr\Import\CargaImporter;
+use App\Djibr\Import\InvalidReportException;
 use App\Models\Auditoria;
 use App\Models\Carga;
 use App\Models\Entidad;
@@ -60,7 +60,7 @@ class CargaTest extends TestCase
     /** @return array<string, CoreContext> */
     private function sesion(string $nivel = 'NIVEL_1', int $entidad = 1, array $ctxExtra = []): array
     {
-        return ['dji.ctx' => $this->ctx($nivel, $entidad, $ctxExtra)];
+        return ['djibr.ctx' => $this->ctx($nivel, $entidad, $ctxExtra)];
     }
 
     private function importar(string $fixture, int $anio, int $mes, bool $reemplazar = false, int $entidad = 1): Carga
@@ -81,7 +81,7 @@ class CargaTest extends TestCase
     /** @return list<string> */
     private function archivos(): array
     {
-        return Storage::disk('local')->allFiles('dji');
+        return Storage::disk('local')->allFiles('djibr');
     }
 
     private function subir(array $datos = [], string $nivel = 'NIVEL_1', int $entidad = 1)
@@ -116,7 +116,7 @@ class CargaTest extends TestCase
     {
         $carga = $this->importar(self::F2026, 2026, 10);
 
-        $this->assertMatchesRegularExpression('#^dji/1/2026/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.xlsx$#', $carga->archivo_path);
+        $this->assertMatchesRegularExpression('#^djibr/1/2026/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.xlsx$#', $carga->archivo_path);
         Storage::disk('local')->assertExists($carga->archivo_path);
         $this->assertSame(file_get_contents($this->fixture(self::F2026)), Storage::disk('local')->get($carga->archivo_path));
         $this->assertStringNotContainsString('contraloria_demo', $carga->archivo_path); // el nombre original no se usa en disco
@@ -229,7 +229,7 @@ class CargaTest extends TestCase
     {
         $falla = true;
         DB::beforeExecuting(function ($sql) use (&$falla) {
-            if ($falla && str_contains($sql, 'insert into "dji_registros"')) {
+            if ($falla && str_contains($sql, 'insert into "djibr_registros"')) {
                 throw new RuntimeException('falla simulada al insertar registros');
             }
         });
@@ -252,7 +252,7 @@ class CargaTest extends TestCase
 
         $falla = true;
         DB::beforeExecuting(function ($sql) use (&$falla) {
-            if ($falla && str_contains($sql, 'insert into "dji_registros"')) {
+            if ($falla && str_contains($sql, 'insert into "djibr_registros"')) {
                 throw new RuntimeException('falla simulada');
             }
         });
@@ -526,7 +526,7 @@ class CargaTest extends TestCase
     public function test_eliminar_sigue_a_operar_salvo_que_el_core_mande_eliminar(): void
     {
         $carga = $this->importar(self::F2026, 2026, 10);
-        $sinEliminar = ['dji.ctx' => new CoreContext(1, 1, 1, time() + 600, 'x', ['permisos' => ['consultar' => true, 'operar' => true, 'eliminar' => false]])];
+        $sinEliminar = ['djibr.ctx' => new CoreContext(1, 1, 1, time() + 600, 'x', ['permisos' => ['consultar' => true, 'operar' => true, 'eliminar' => false]])];
 
         $this->withSession($sinEliminar)->delete("/data/cargas/{$carga->id}")->assertForbidden();
         $this->withSession($sinEliminar)->put("/data/cargas/{$carga->id}", ['mes' => 11])->assertRedirect(); // operar sí puede mover

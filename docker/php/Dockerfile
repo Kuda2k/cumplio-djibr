@@ -20,7 +20,7 @@ RUN { \
   echo 'max_execution_time=60'; \
   echo 'display_errors=Off'; \
   echo 'log_errors=On'; \
-} > /usr/local/etc/php/conf.d/zz-dji.ini
+} > /usr/local/etc/php/conf.d/zz-djibr.ini
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html

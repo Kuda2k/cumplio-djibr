@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Dji\Core\CurrentEntidad;
-use App\Dji\Panel\PanelService;
-use App\Services\Dji\ObservatorioAnticorrupcionCalculator;
+use App\Djibr\Core\CurrentEntidad;
+use App\Djibr\Panel\PanelService;
+use App\Services\Djibr\ObservatorioAnticorrupcionCalculator;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 

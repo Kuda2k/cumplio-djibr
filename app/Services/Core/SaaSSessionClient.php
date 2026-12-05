@@ -23,7 +23,7 @@ final class SaaSSessionClient
         $url = (string) config('saas_session.url', '');
         $parts = parse_url($url);
         $scheme = is_array($parts) ? ($parts['scheme'] ?? '') : '';
-        if (!in_array($slug, ['compliance','gia','dji','integridad'], true) || strlen($key) < 32
+        if (!in_array($slug, ['compliance','gia','djibr','integridad'], true) || strlen($key) < 32
             || !is_array($parts) || empty($parts['host']) || ($parts['path'] ?? '') !== self::PATH
             || isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment'])
             || ($scheme !== 'https' && !($scheme === 'http' && app()->environment('testing')))) {

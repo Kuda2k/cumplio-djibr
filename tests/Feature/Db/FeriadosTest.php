@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Core\CurrentEntidad;
+use App\Djibr\Core\CurrentEntidad;
 use App\Models\Feriado;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\FeriadosSeeder;
@@ -20,13 +20,13 @@ class FeriadosTest extends TestCase
     {
         $this->seed(FeriadosSeeder::class);
 
-        $this->assertSame(55, DB::table('dji_feriados')->count());
-        $this->assertSame(55, DB::table('dji_feriados')->whereNull('entidad_id')->count());
-        $this->assertSame(55, DB::table('dji_feriados')->distinct('fecha')->count('fecha'));
+        $this->assertSame(55, DB::table('djibr_feriados')->count());
+        $this->assertSame(55, DB::table('djibr_feriados')->whereNull('entidad_id')->count());
+        $this->assertSame(55, DB::table('djibr_feriados')->distinct('fecha')->count('fecha'));
         $this->assertSame([22, 17, 16], [
-            DB::table('dji_feriados')->whereYear('fecha', 2024)->count(),
-            DB::table('dji_feriados')->whereYear('fecha', 2025)->count(),
-            DB::table('dji_feriados')->whereYear('fecha', 2026)->count(),
+            DB::table('djibr_feriados')->whereYear('fecha', 2024)->count(),
+            DB::table('djibr_feriados')->whereYear('fecha', 2025)->count(),
+            DB::table('djibr_feriados')->whereYear('fecha', 2026)->count(),
         ]);
     }
 
@@ -36,7 +36,7 @@ class FeriadosTest extends TestCase
         $this->seed(FeriadosSeeder::class);
         $this->seed(FeriadosSeeder::class);
 
-        $this->assertSame(55, DB::table('dji_feriados')->count());
+        $this->assertSame(55, DB::table('djibr_feriados')->count());
     }
 
     public function test_el_seeder_respeta_lo_que_ya_estaba(): void
@@ -45,8 +45,8 @@ class FeriadosTest extends TestCase
 
         $this->seed(FeriadosSeeder::class);
 
-        $this->assertSame(55, DB::table('dji_feriados')->count());
-        $this->assertSame('Cambiado a mano', DB::table('dji_feriados')->where('fecha', '2026-01-01')->whereNull('entidad_id')->value('motivo'));
+        $this->assertSame(55, DB::table('djibr_feriados')->count());
+        $this->assertSame('Cambiado a mano', DB::table('djibr_feriados')->where('fecha', '2026-01-01')->whereNull('entidad_id')->value('motivo'));
     }
 
     public function test_el_seeder_no_toca_los_feriados_de_las_entidades(): void
@@ -56,16 +56,16 @@ class FeriadosTest extends TestCase
 
         $this->seed(FeriadosSeeder::class);
 
-        $this->assertSame(56, DB::table('dji_feriados')->count());
-        $this->assertSame(1, DB::table('dji_feriados')->where('entidad_id', 1)->count());
+        $this->assertSame(56, DB::table('djibr_feriados')->count());
+        $this->assertSame(1, DB::table('djibr_feriados')->where('entidad_id', 1)->count());
     }
 
     public function test_database_seeder_solo_siembra_feriados(): void
     {
         $this->seed(DatabaseSeeder::class);
 
-        $this->assertSame(55, DB::table('dji_feriados')->count());
-        foreach (['dji_entidades', 'dji_cargas', 'dji_registros', 'dji_auditoria', 'dji_tickets_usados'] as $tabla) {
+        $this->assertSame(55, DB::table('djibr_feriados')->count());
+        foreach (['djibr_entidades', 'djibr_cargas', 'djibr_registros', 'djibr_auditoria', 'djibr_tickets_usados'] as $tabla) {
             $this->assertSame(0, DB::table($tabla)->count(), $tabla);
         }
     }
@@ -76,7 +76,7 @@ class FeriadosTest extends TestCase
 
         $this->assertSame('23505', $this->violacion(fn () => $this->feriado(null, '2026-05-01', ['motivo' => 'Repetido']))->getCode());
 
-        $this->assertSame(1, DB::table('dji_feriados')->count());
+        $this->assertSame(1, DB::table('djibr_feriados')->count());
     }
 
     public function test_no_se_duplica_un_feriado_de_la_misma_entidad(): void
@@ -86,7 +86,7 @@ class FeriadosTest extends TestCase
 
         $this->assertSame('23505', $this->violacion(fn () => $this->feriado(1, '2026-08-15', ['motivo' => 'Repetido']))->getCode());
 
-        $this->assertSame(1, DB::table('dji_feriados')->count());
+        $this->assertSame(1, DB::table('djibr_feriados')->count());
     }
 
     public function test_una_misma_fecha_puede_ser_global_y_de_una_entidad_y_de_otra(): void
@@ -98,7 +98,7 @@ class FeriadosTest extends TestCase
         $this->feriado(1, '2026-07-28');
         $this->feriado(2, '2026-07-28');
 
-        $this->assertSame(3, DB::table('dji_feriados')->where('fecha', '2026-07-28')->count());
+        $this->assertSame(3, DB::table('djibr_feriados')->where('fecha', '2026-07-28')->count());
     }
 
     public function test_dos_feriados_globales_de_distinta_fecha_conviven(): void

@@ -1,11 +1,11 @@
 @extends('layouts.shell')
 @push('cabecera')
-<link rel="stylesheet" href="{{ asset('dji/dashboard/dashboard-demo.css') }}?v=5713">
-<link rel="stylesheet" href="{{ asset('dji/dashboard/dashboard-historico.css') }}?v=5713">
-<script src="{{ asset('dji/dashboard/dashboard-historico.js') }}?v=5713" defer></script>
+<link rel="stylesheet" href="{{ asset('djibr/dashboard/dashboard-demo.css') }}?v=5713">
+<link rel="stylesheet" href="{{ asset('djibr/dashboard/dashboard-historico.css') }}?v=5713">
+<script src="{{ asset('djibr/dashboard/dashboard-historico.js') }}?v=5713" defer></script>
 @endpush
 @section('contenido')
-<main class="dji-dash-v3 dji-dash-historico" data-testid="dashboard-historico" aria-label="Dashboard DJI de tendencias históricas">
+<main class="djibr-dash-v3 djibr-dash-historico" data-testid="dashboard-historico" aria-label="Dashboard DJIBR de tendencias históricas">
   <div class="dash-shell-layout">
     @include('dashboard.partials.selector', ['vistaActiva' => '02'])
     <div class="dash-shell-content">
@@ -21,13 +21,13 @@
         $aniosHistorico = collect($historico)->pluck('anio')->filter()->map(fn($v) => (int) $v)->sort()->values();
         $rangoHistorico = $aniosHistorico->isNotEmpty() ? ($aniosHistorico->first() . ' - ' . $aniosHistorico->last()) : 'Sin períodos';
       @endphp
-      <header class="dash-head"><h1>Dashboard 02: Monitoreo cumplimiento presentación Declaración Jurada de Intereses (DJI) · {{ $rangoHistorico }}</h1></header>
+      <header class="dash-head"><h1>Dashboard 02: Monitoreo cumplimiento presentación Declaración Jurada de Ingresos, Bienes y Rentas (DJIBR) · {{ $rangoHistorico }}</h1></header>
       <section class="dash-history-grid" aria-label="Cuatro tendencias anuales de cumplimiento">
         @foreach ([
           ['key'=>'cumplimiento','name'=>'Cumplimiento consolidado'],
-          ['key'=>'inicio','name'=>'Cumplimiento presentación DJI Inicio'],
-          ['key'=>'periodica','name'=>'Cumplimiento presentación DJI Periódica'],
-          ['key'=>'cese','name'=>'Cumplimiento presentación DJI Cese'],
+          ['key'=>'inicio','name'=>'Cumplimiento presentación DJIBR Inicio'],
+          ['key'=>'periodica','name'=>'Cumplimiento presentación DJIBR Periódica'],
+          ['key'=>'cese','name'=>'Cumplimiento presentación DJIBR Cese'],
         ] as $i => $grafico)
           <article class="dash-card dash-history-card" data-history-chart="{{ $grafico['key'] }}">
             <h2>Gráfico {{ $i+1 }} · {{ $grafico['name'] }} (%)</h2>

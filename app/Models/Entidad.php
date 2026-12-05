@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /** Espejo mínimo de la entidad del CORE. El id es el `entidad_id` del CORE (no autoincremental). */
 class Entidad extends Model
 {
-    protected $table = 'dji_entidades';
+    protected $table = 'djibr_entidades';
 
     public $incrementing = false;
 

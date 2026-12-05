@@ -2,8 +2,8 @@
 
 namespace App\Http\Middleware;
 
-use App\Dji\Core\AdminSession;
-use App\Dji\Core\ContextoSesion;
+use App\Djibr\Core\AdminSession;
+use App\Djibr\Core\ContextoSesion;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -11,8 +11,8 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * Exige el contexto CORE de Web Usuario para las rutas operativas.
  * Excepcion acotada: rutas /administracion, Modelo Operativo y Feriados Nacionales aceptan la sesion
- * administrativa `dji.admin` vigente (inactividad maxima de 30 min); los permisos de escritura siguen en AdminDjiAccess.
- * El Web Usuario conserva su caducidad de 8 h (`dji.login_at`). /salud queda fuera de `web`.
+ * administrativa `djibr.admin` vigente (inactividad maxima de 30 min); los permisos de escritura siguen en AdminDjibrAccess.
+ * El Web Usuario conserva su caducidad de 8 h (`djibr.login_at`). /salud queda fuera de `web`.
  */
 class EnsureCoreSession
 {
@@ -25,8 +25,8 @@ class EnsureCoreSession
             return $next($request);
         }
         // Dashboard y CRUD de Modelo Operativo comparten el mismo ticket SUPER de CORE.
-        // No requieren el contexto de entidad del Web Usuario (`dji.ctx`).
-        // Cada ruta CRUD, adicionalmente, aplica AdminDjiAccess y su throttle.
+        // No requieren el contexto de entidad del Web Usuario (`djibr.ctx`).
+        // Cada ruta CRUD, adicionalmente, aplica AdminDjibrAccess y su throttle.
         if ($request->is('adm', 'administracion', 'administracion/modelo-operativo', 'administracion/modelo-operativo/*', 'administracion/feriados-nacionales', 'administracion/feriados-nacionales/*')) {
             if (AdminSession::validarYRenovar($request)) {
                 return $next($request);
@@ -41,7 +41,7 @@ class EnsureCoreSession
             return $this->sinSesion();
         }
 
-        $loginAt = $session->get('dji.login_at');
+        $loginAt = $session->get('djibr.login_at');
 
         $ahora = time();
 
@@ -56,7 +56,7 @@ class EnsureCoreSession
         app(\App\Services\Core\SaaSSessionGuard::class)->enforce($request, [
             'sub'=>$context->usuarioId, 'entidad_id'=>$context->entidadId,
             'sistema_id'=>$context->sistemaId, 'ctx'=>$context->ctx,
-        ], ['dji.ctx','dji.login_at']);
+        ], ['djibr.ctx','djibr.login_at']);
 
         return $next($request);
     }
@@ -64,7 +64,7 @@ class EnsureCoreSession
     /**
      * Sesión ADMIN ausente o vencida: nunca mostrar la página del Web Usuario.
      * El acceso solo se restablece mediante un nuevo ticket SUPER del CORE.
-     * No se redirige automáticamente ni se acepta `dji.ctx` como credencial ADMIN.
+     * No se redirige automáticamente ni se acepta `djibr.ctx` como credencial ADMIN.
      */
     private function sinSesionAdmin(): Response
     {

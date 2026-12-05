@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Core\Base64Url;
-use App\Dji\Core\CoreContextVerifier;
+use App\Djibr\Core\Base64Url;
+use App\Djibr\Core\CoreContextVerifier;
 use App\Models\Entidad;
 use App\Models\TicketUsado;
 use Illuminate\Console\Scheduling\Schedule;
@@ -12,16 +12,16 @@ use Illuminate\Support\Facades\Artisan;
 use Tests\Support\EntraPorCore;
 use Tests\TestCase;
 
-/** dji:ticket, dji:anios y dji:purgar-tickets (PLAN §8.7, §8.8 y §5.6). */
+/** djibr:ticket, djibr:anios y djibr:purgar-tickets (PLAN §8.7, §8.8 y §5.6). */
 class ComandosCoreTest extends TestCase
 {
     use EntraPorCore;
     use RefreshDatabase;
 
-    /** Ejecuta dji:ticket y devuelve [código, salida]. */
+    /** Ejecuta djibr:ticket y devuelve [código, salida]. */
     private function ticket(array $opciones = []): array
     {
-        $codigo = Artisan::call('dji:ticket', $opciones);
+        $codigo = Artisan::call('djibr:ticket', $opciones);
 
         return [$codigo, trim(Artisan::output())];
     }
@@ -33,7 +33,7 @@ class ComandosCoreTest extends TestCase
         return $consulta['core_context'];
     }
 
-    public function test_imprime_solo_la_url_con_un_ticket_que_dji_acepta(): void
+    public function test_imprime_solo_la_url_con_un_ticket_que_djibr_acepta(): void
     {
         [$codigo, $salida] = $this->ticket(['--entidad' => 1]);
 
@@ -131,27 +131,27 @@ class ComandosCoreTest extends TestCase
         $this->assertSame(1, $this->ticket(['--nivel' => 'NIVEL_9'])[0]);
         $this->assertSame(1, $this->ticket(['--entidad' => 0])[0]);
 
-        config(['dji.core.key' => '']);
+        config(['djibr.core.key' => '']);
         [$codigo, $salida] = $this->ticket();
         $this->assertSame(1, $codigo);
-        $this->assertStringContainsString('CORE_CONTEXT_KEY_DJI', $salida);
+        $this->assertStringContainsString('CORE_CONTEXT_KEY_DJIBR', $salida);
     }
 
-    // ---- dji:anios ----
+    // ---- djibr:anios ----
 
     public function test_anios_fija_consulta_y_quita(): void
     {
         Entidad::create(['id' => 1, 'nombre' => 'Entidad Demo']);
 
-        $this->artisan('dji:anios', ['entidad' => 1, 'anios' => '2023-2026'])->expectsOutputToContain('2023, 2024, 2025, 2026')->assertSuccessful();
+        $this->artisan('djibr:anios', ['entidad' => 1, 'anios' => '2023-2026'])->expectsOutputToContain('2023, 2024, 2025, 2026')->assertSuccessful();
         $this->assertSame([2023, 2024, 2025, 2026], Entidad::find(1)->anios_habilitados);
 
-        $this->artisan('dji:anios', ['entidad' => 1, 'anios' => '2025, 2024'])->assertSuccessful();
+        $this->artisan('djibr:anios', ['entidad' => 1, 'anios' => '2025, 2024'])->assertSuccessful();
         $this->assertSame([2024, 2025], Entidad::find(1)->anios_habilitados);
 
-        $this->artisan('dji:anios', ['entidad' => 1])->expectsOutputToContain('2024, 2025')->assertSuccessful();
+        $this->artisan('djibr:anios', ['entidad' => 1])->expectsOutputToContain('2024, 2025')->assertSuccessful();
 
-        $this->artisan('dji:anios', ['entidad' => 1, '--quitar' => true])->expectsOutputToContain('2024, 2025, 2026')->assertSuccessful(); // DJI_ANIOS_DEFECTO
+        $this->artisan('djibr:anios', ['entidad' => 1, '--quitar' => true])->expectsOutputToContain('2024, 2025, 2026')->assertSuccessful(); // DJIBR_ANIOS_DEFECTO
         $this->assertNull(Entidad::find(1)->anios_habilitados);
     }
 
@@ -160,14 +160,14 @@ class ComandosCoreTest extends TestCase
         Entidad::create(['id' => 1, 'nombre' => 'Entidad Demo', 'anios_habilitados' => [2026]]);
 
         foreach (['2026-2024', '2018-2020', '2020-2030', 'abc', '2024;2025', '20-26'] as $malo) {
-            $this->artisan('dji:anios', ['entidad' => 1, 'anios' => $malo])->assertFailed();
+            $this->artisan('djibr:anios', ['entidad' => 1, 'anios' => $malo])->assertFailed();
         }
         $this->assertSame([2026], Entidad::find(1)->anios_habilitados, 'no se tocó');
 
-        $this->artisan('dji:anios', ['entidad' => 99, 'anios' => '2024-2026'])->assertFailed();
+        $this->artisan('djibr:anios', ['entidad' => 99, 'anios' => '2024-2026'])->assertFailed();
     }
 
-    // ---- dji:purgar-tickets ----
+    // ---- djibr:purgar-tickets ----
 
     public function test_purgar_borra_solo_los_vencidos_hace_mas_de_un_dia(): void
     {
@@ -179,14 +179,14 @@ class ComandosCoreTest extends TestCase
             $fila('vigente', now()->addMinutes(2)->toDateTimeString()),
         ]);
 
-        $this->artisan('dji:purgar-tickets')->expectsOutputToContain('Tickets purgados: 2')->assertSuccessful();
+        $this->artisan('djibr:purgar-tickets')->expectsOutputToContain('Tickets purgados: 2')->assertSuccessful();
 
         $this->assertEqualsCanonicalizing(['reciente', 'vigente'], TicketUsado::pluck('jti')->all());
     }
 
     public function test_el_comando_esta_en_el_scheduler_a_diario(): void
     {
-        $eventos = collect(app(Schedule::class)->events())->filter(fn ($e) => str_contains($e->command, 'dji:purgar-tickets'));
+        $eventos = collect(app(Schedule::class)->events())->filter(fn ($e) => str_contains($e->command, 'djibr:purgar-tickets'));
 
         $this->assertCount(1, $eventos);
         $this->assertSame('0 0 * * *', $eventos->first()->expression);

@@ -2,23 +2,23 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Core\Base64Url;
-use App\Dji\Core\CoreContextVerifier;
-use App\Dji\Core\TicketInvalidoException;
-use App\Dji\Core\TicketReutilizadoException;
+use App\Djibr\Core\Base64Url;
+use App\Djibr\Core\CoreContextVerifier;
+use App\Djibr\Core\TicketInvalidoException;
+use App\Djibr\Core\TicketReutilizadoException;
 use App\Models\TicketUsado;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
-/** Casos de PLAN §13.1 para CoreContextVerifier: cada ticket malo lanza su motivo y no deja rastro en dji_tickets_usados. */
+/** Casos de PLAN §13.1 para CoreContextVerifier: cada ticket malo lanza su motivo y no deja rastro en djibr_tickets_usados. */
 class CoreContextVerifierTest extends TestCase
 {
     use RefreshDatabase;
 
     private function clave(): string
     {
-        return (string) config('dji.core.key');
+        return (string) config('djibr.core.key');
     }
 
     /** @return array<string, mixed> un payload válido, como el del CORE */
@@ -27,7 +27,7 @@ class CoreContextVerifierTest extends TestCase
         $ahora = time();
 
         return array_replace([
-            'v' => 1, 'iss' => 'cumplio-core', 'aud' => 'dji', 'sub' => 7, 'entidad_id' => 42, 'sistema_id' => 3,
+            'v' => 1, 'iss' => 'cumplio-core', 'aud' => 'djibr', 'sub' => 7, 'entidad_id' => 42, 'sistema_id' => 3,
             'iat' => $ahora, 'exp' => $ahora + 120, 'jti' => bin2hex(random_bytes(16)), 'ctx' => ['entidad_nombre' => 'Entidad Demo'],
         ], $cambios);
     }
@@ -59,7 +59,7 @@ class CoreContextVerifierTest extends TestCase
     public static function tickets_malos(): array
     {
         return [
-            'firma de otra clave' => [fn (self $t) => $t->firmar($t->payload(), 'otra-clave-que-no-es-la-de-dji-0123456789'), TicketInvalidoException::FIRMA],
+            'firma de otra clave' => [fn (self $t) => $t->firmar($t->payload(), 'otra-clave-que-no-es-la-de-djibr-0123456789'), TicketInvalidoException::FIRMA],
             'firma hexadecimal (el CORE firma binario)' => [fn (self $t) => $t->firmar($t->payload(), null, false), TicketInvalidoException::FIRMA],
             'payload alterado' => [function (self $t) {
                 [$v, , $firma] = explode('.', $t->firmar($t->payload()));
@@ -133,7 +133,7 @@ class CoreContextVerifierTest extends TestCase
     public function test_sin_clave_configurada_no_se_acepta_nada(): void
     {
         $ticket = $this->firmar($this->payload());
-        config(['dji.core.key' => '']);
+        config(['djibr.core.key' => '']);
 
         $this->expectException(TicketInvalidoException::class);
         $this->expectExceptionMessage(TicketInvalidoException::SIN_CLAVE);

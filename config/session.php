@@ -169,7 +169,7 @@ return [
     |
     */
 
-    'secure' => filter_var(env('DJI_EMBEBIDO', false), FILTER_VALIDATE_BOOLEAN) ? true : env('SESSION_SECURE_COOKIE', env('APP_ENV') === 'production'),
+    'secure' => filter_var(env('DJIBR_EMBEBIDO', false), FILTER_VALIDATE_BOOLEAN) ? true : env('SESSION_SECURE_COOKIE', env('APP_ENV') === 'production'),
 
     /*
     |--------------------------------------------------------------------------
@@ -199,8 +199,8 @@ return [
     |
     */
 
-    // DJI_EMBEBIDO=true (DJI dentro de un iframe del CORE): la cookie debe viajar entre sitios (PLAN §8.3).
-    'same_site' => filter_var(env('DJI_EMBEBIDO', false), FILTER_VALIDATE_BOOLEAN) ? 'none' : env('SESSION_SAME_SITE', 'lax'),
+    // DJIBR_EMBEBIDO=true (DJIBR dentro de un iframe del CORE): la cookie debe viajar entre sitios (PLAN §8.3).
+    'same_site' => filter_var(env('DJIBR_EMBEBIDO', false), FILTER_VALIDATE_BOOLEAN) ? 'none' : env('SESSION_SAME_SITE', 'lax'),
 
     /*
     |--------------------------------------------------------------------------

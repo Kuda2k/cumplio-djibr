@@ -7,9 +7,9 @@
         'organo' => ['Órgano o Unidad Orgánica', '(Cargo)'],
         'inicio' => ['Inicio en el', 'Cargo'],
         'cese' => ['Fecha de', 'Cese'],
-        'debio' => ['Debió', 'Presentar DJI'],
-        'restantes' => ['Días hábiles restantes', 'Presentación DJI'],
-        'retraso' => ['Días hábiles retraso', 'Presentación DJI'],
+        'debio' => ['Debió', 'Presentar DJIBR'],
+        'restantes' => ['Días hábiles restantes', 'Presentación DJIBR'],
+        'retraso' => ['Días hábiles retraso', 'Presentación DJIBR'],
     ];
 @endphp
 <p class="pdf-linea" data-testid="pdf-linea">{{ $linea }}</p>
@@ -55,7 +55,7 @@
                         <td class="ci-celda-nombre">{{ $fila['nombre'] ?? '-' }}</td>
                     @elseif ($clave === 'restantes')
                         @php
-                            // REGLA UNICA DJI (Inicio y Periodica): el dia habil 15 conserva
+                            // REGLA UNICA DJIBR (Inicio y Periodica): el dia habil 15 conserva
                             // el valor numerico 0; desde el dia habil 16 la columna de
                             // restantes muestra '-', y la columna retraso empieza en -1.
                             // No se recalculan plazos en la vista; se respeta F12/F13.

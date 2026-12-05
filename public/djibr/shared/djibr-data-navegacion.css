@@ -1,0 +1,43 @@
+/* F41D V6 - FUENTE ÚNICA DE NAVEGACIÓN DJIBR.
+   Se carga en Reportes, Data acumulada, Feriados y Sujetos OyUO.
+   Los valores provienen del estándar azul observado en el CSS compilado de DJIBR DEV.
+   NO agregar reglas de djibr-anios, djibr-subtabs ni djibr-volver al CSS del directorio. */
+.djibr-data-nav .djibr-data-toolbar {display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}
+.djibr-data-nav .djibr-anios {display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;margin:0}
+.djibr-data-nav .djibr-anios__tab {
+    box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+    min-width:92px;min-height:32px;padding:8px 14px;
+    color:#22516e;background:linear-gradient(#edf5fa,#d9e8f2);
+    border:1px solid #c6d9e5;border-radius:9px 9px 0 0;
+    font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;
+    box-shadow:none;text-decoration:none;
+}
+.djibr-data-nav .djibr-anios__tab:hover {background:linear-gradient(#e0f1f9,#c3e1f0)}
+.djibr-data-nav .djibr-anios__tab--activo,
+.djibr-data-nav .djibr-anios__tab[aria-current="page"] {
+    color:#fff;background:linear-gradient(#0b8ec2,#05547f);
+    border-color:#116e9d;font-weight:700;
+}
+.djibr-data-nav .djibr-subtabs {display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:10px 0 8px}
+.djibr-data-nav .djibr-subtabs__tab {
+    color:#165477;border-radius:20px;padding:7px 14px;
+    font:600 12px Arimo,Arial,sans-serif;text-decoration:none;
+}
+.djibr-data-nav .djibr-subtabs__tab--activo,
+.djibr-data-nav .djibr-subtabs__tab[aria-current="page"] {
+    color:#fff;background:linear-gradient(120deg,#08658f,#13a1c1);
+    box-shadow:0 2px 5px #17668c29;
+}
+.djibr-data-nav .djibr-volver {
+    display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+    margin-left:auto;padding:8px 18px;border:1px solid #0577a9;border-radius:7px;
+    background:linear-gradient(#13a7d7 0%,#006a9f 50%,#034973 100%);
+    box-shadow:0 2px 5px #053f6470,inset 0 1px #ffffff80;
+    color:#fff!important;text-shadow:0 1px 1px #003250;
+    font:700 12px Arimo,Arial,sans-serif;text-decoration:none;
+}
+.djibr-data-nav .djibr-volver:hover {background:linear-gradient(#19b9e2,#075887);color:#fff!important}
+@media(max-width:720px) {
+    .djibr-data-nav .djibr-anios__tab {min-width:65px;padding:7px 9px}
+    .djibr-data-nav .djibr-data-toolbar {gap:8px}
+}

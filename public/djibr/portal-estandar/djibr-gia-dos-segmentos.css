@@ -1,0 +1,545 @@
+/* CUMPLIÓ / DJIBR · Web Usuario CORE · V2 (2026-10-30).
+ * CSS de presentación encapsulado. Sin estilos html/body globales;
+ * CORE conserva shell/sidebar; los enlaces usan sus rutas Blade reales.
+ */
+body.djibr-embed-body{margin:0;min-height:100vh;background:#e7eef2;color:#07314f;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+.djibr-gia,.djibr-gia *,.djibr-gia *::before,.djibr-gia *::after{box-sizing:border-box}
+.djibr-gia{width:100%;max-width:100%;padding:10px 11px 15px;color:#07314f;font:12px/1.38 Arial,Helvetica,sans-serif;background:#e7eef2}
+.djibr-gia a{color:inherit;text-decoration:none}
+.djibr-gia a:focus-visible{outline:2px solid #0a8dc0;outline-offset:2px}
+/* SEGMENTO SUPERIOR: geometría de referencia GIA usuario-web (.gia-ia-exec). */
+.djibr-gia__institucion{display:grid;grid-template-columns:minmax(260px,1.15fr) minmax(390px,1.50fr) minmax(210px,.96fr) 62px minmax(170px,.65fr);align-items:stretch;gap:9px;width:100%;margin:0 0 12px;padding:10px 12px;border:1px solid rgba(7,49,79,.08);border-radius:16px;background:#f1f6f8;box-shadow:0 8px 18px rgba(3,27,44,.06);min-height:258px}
+.djibr-gia__identidad{display:flex;align-items:flex-start;justify-content:flex-start;flex-direction:column;min-width:0;padding:12px 10px}
+.djibr-gia__datos{margin:0;display:grid;gap:7px;width:100%}
+.djibr-gia__dato{display:grid;grid-template-columns:170px minmax(0,1fr);align-items:start;gap:4px;min-height:15px}
+.djibr-gia__dato dt,.djibr-gia__dato dd{margin:0;color:#07314f;font-size:12px;line-height:1.35}
+.djibr-gia__dato dt{position:relative;padding-left:16px;font-weight:700;white-space:nowrap}
+.djibr-gia__dato dt::before{content:'::';position:absolute;left:0;color:#0b5f8a;font-size:10px;font-weight:700}
+.djibr-gia__dato dt::after{content:':';position:absolute;right:3px;color:#31596f;font-weight:400}
+.djibr-gia__dato dd{font-weight:400;overflow-wrap:anywhere}
+.djibr-gia__chart{position:relative;background:#fff;border:1px solid #dae5ec;border-radius:15px;box-shadow:0 5px 12px rgba(8,52,80,.05);min-width:0;padding:10px 10px 6px;align-self:stretch;min-height:224px;display:flex;flex-direction:column;justify-content:space-between}
+.djibr-gia__chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-height:28px}
+.djibr-gia__chart-head>div{display:grid;gap:2px}
+.djibr-gia__chart-head span{font-size:12px;font-weight:700;color:#087bad}
+.djibr-gia__chart-head strong{font-size:13px;color:#07314f;font-weight:600;line-height:1.15}
+.djibr-gia__chart-head>b{font-size:14px;font-weight:400;line-height:1.2;font-variant-numeric:tabular-nums;min-width:36px;text-align:center;color:#fff;padding:6px 9px;border:1px solid #076b9c;border-radius:8px;background:linear-gradient(180deg,#63c0e2 0%,#1595c7 17%,#0875ad 60%,#075a8b 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 1px rgba(0,45,82,.32),0 2px 3px rgba(0,50,80,.22)}
+.djibr-gia__bar-chart{display:block;width:100%;height:auto;max-height:174px;overflow:visible}
+.djibr-gia__chart--estados{min-height:224px;padding:12px 12px 8px}
+.djibr-gia__chart--estados .djibr-gia__bar-chart{max-height:191px}
+.djibr-gia__chart--anual{min-height:224px}
+.djibr-gia__chart-axis{stroke:#b8cfde;stroke-width:1}
+.djibr-gia__chart-bar{fill:url(#djibr-menu-anual-premium);stroke:#0c75a2;stroke-width:.65;filter:drop-shadow(0 2px 1px rgba(11,73,104,.20))}
+.djibr-gia__chart-number{font:12px Arial,sans-serif;fill:#07314f}
+.djibr-gia__chart-caption{font:14px Arial,sans-serif;fill:#264e66}
+.djibr-gia__escudo{display:grid;place-items:center;min-width:0;min-height:190px;padding:8px}
+.djibr-gia__escudo img{display:block;width:100%;max-width:190px;max-height:185px;height:auto;object-fit:contain}
+.djibr-gia__escudo-pendiente{max-width:150px;padding:12px;text-align:center;font-size:11px;color:#55748a;border:1px dashed #bed3df;border-radius:9px}
+/* SEGMENTO INFERIOR: SOLO años autorizados; sin navegación duplicada ni títulos. */
+.djibr-gia__funcional{min-width:0;max-width:100%;border:1px solid #c5e0ee;border-radius:13px;padding:8px 7px 10px;background:#f6fafc}
+.djibr-gia__anios{display:flex;flex-wrap:nowrap;justify-content:safe center;align-items:flex-start;gap:11px;max-width:100%;width:100%;padding:2px 2px 12px;overflow-x:auto;overflow-y:hidden;scrollbar-color:#b8d1e0 #f0f5f8;overscroll-behavior-x:contain}
+.djibr-gia__anio{--djibr-anio-width:clamp(260px,calc((100% - 44px)/5),343px);flex:0 0 var(--djibr-anio-width);width:var(--djibr-anio-width);min-width:0;margin:0;background:transparent;border:0}
+.djibr-gia__anio-titulo{height:42px;margin:0 0 3px 35px;padding:6px 3px 3px;border:3px solid #0b0b0b;border-bottom-width:4px;border-radius:7px 7px 2px 2px;color:#fff;background:linear-gradient(180deg,#757575 0%,#646464 26%,#5f5f5f 76%,#4e4e4e 100%);box-shadow:3px 3px 5px rgba(0,0,0,.45),inset 0 2px 1px rgba(255,255,255,.48);text-align:center;font:400 19px/24px "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif}
+.djibr-gia__anio-titulo a{display:block;color:#fff!important;outline-offset:1px}
+.djibr-gia__anio-titulo a:hover{text-decoration:underline}
+.djibr-gia__anio-filas{display:grid;gap:4px}
+.djibr-gia__fila{--stage:#087fd1;--stage-dark:#005d9e;--stage-ink:#0077ca;display:grid;grid-template-columns:35px minmax(0,1fr) 76px;min-width:0;height:83px}
+.djibr-gia__fila[data-oportunidad="periodica"],.djibr-gia__fila[data-oportunidad="periodico"]{--stage:#ff7b00;--stage-dark:#d65100;--stage-ink:#ea6b00}
+.djibr-gia__fila[data-oportunidad="cese"]{--stage:#e00000;--stage-dark:#a60000;--stage-ink:#d10000}
+.djibr-gia__oportunidad{display:flex;align-items:center;justify-content:center;min-width:0;height:82px;overflow:hidden;border:1px solid var(--stage-dark);border-radius:0 7px 7px 0;color:#fff;background:linear-gradient(90deg,var(--stage-dark),var(--stage) 22%,var(--stage) 78%,var(--stage-dark));box-shadow:1px 2px 4px rgba(0,0,0,.34),inset 2px 0 2px rgba(255,255,255,.55),inset -3px 0 4px rgba(0,0,0,.25);font:400 15px/1 Arial,sans-serif;writing-mode:vertical-rl;transform:rotate(180deg);text-shadow:1px 1px 1px rgba(0,0,0,.3)}
+.djibr-gia__botones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:center;min-width:0;height:83px;padding:5px 2px 2px;border:2px solid var(--stage);background:#fff}
+.djibr-gia .djibr-btn{position:static!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex:initial;gap:0;min-width:0;width:100%;height:72px;min-height:0;padding:0;background:transparent;border:0;border-radius:4px;text-decoration:none!important;cursor:pointer;color:#111}
+.djibr-gia .djibr-btn.djibr-btn--deshabilitado{cursor:default;pointer-events:none;opacity:.52}
+.djibr-gia .djibr-btn .djibr-pdf{position:static!important;display:block;flex:none;width:35px;height:47px;max-width:100%;filter:drop-shadow(1px 1px 1px rgba(0,0,0,.15));transition:transform .14s}
+.djibr-gia .djibr-btn:not(.djibr-btn--deshabilitado):hover .djibr-pdf{transform:translateY(-2px)}
+.djibr-gia .djibr-btn__rotulo{position:static!important;display:block;min-width:0;max-width:100%;width:auto;height:auto;margin-top:1px;color:#111;font:400 10.5px/17px "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;text-align:center;white-space:nowrap}
+.djibr-gia .djibr-btn__rotulo--isci{color:#0768b0;font-weight:400}
+.djibr-gia__report-na,.djibr-gia__report-empty{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;min-width:0;height:72px;font:400 11px/17px Arial,sans-serif;color:#81949d}
+.djibr-gia__report-na-icon{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:35px;height:47px;border:2px solid #aebdc9;border-radius:5px;background:linear-gradient(#fefefe,#e9f0f4);color:#627b8b;font-size:11px;margin-bottom:2px;box-shadow:inset 0 1px 1px #fff,1px 1px 2px rgba(0,0,0,.09)}
+.djibr-gia__report-na-pdf{position:absolute;top:3px;left:-3px;background:#c84040;color:#fff;border-radius:2px;padding:0 3px;font:bold 8px/11px Arial,sans-serif}
+.djibr-gia__report-na-code{font:400 11px/1.1 Arial,sans-serif;color:#7994a5}
+.djibr-gia__report-na{opacity:.78;cursor:default}
+.djibr-gia__gauge{display:grid;place-items:center;isolation:isolate;min-width:0;height:82px;padding:4px;border:1px solid #d6d6d6;border-radius:0 18px 18px 0;background:linear-gradient(135deg,rgba(237,248,253,.90) 0%,rgba(255,255,255,.74) 40%,rgba(223,239,247,.78) 100%);box-shadow:0 3px 4px rgba(0,0,0,.17),inset 0 1px 1px rgba(255,255,255,.65)}
+.djibr-gia .djibr-gauge__svg{position:static!important;display:block;width:65px;height:65px;max-width:100%;overflow:visible}
+.djibr-gia__gauge .djibr-gauge__svg{filter:drop-shadow(0 1px 1px rgba(12,42,60,.23))}
+.djibr-gia__vacio{margin:0;padding:24px;text-align:center;color:#486a80;flex:1 1 100%}
+@media(max-width:1500px){.djibr-gia__institucion{grid-template-columns:minmax(220px,1fr) minmax(345px,1.50fr) minmax(190px,.94fr) 56px minmax(145px,.58fr);gap:8px;padding:10px}.djibr-gia__dato{grid-template-columns:133px minmax(0,1fr)}.djibr-gia__escudo img{max-width:175px}}
+@media(max-width:1080px){.djibr-gia__institucion{grid-template-columns:minmax(240px,1fr) minmax(340px,1.4fr)}.djibr-gia__identidad{padding:8px}.djibr-gia__accesos{grid-column:1;grid-row:3;flex-direction:row}.djibr-gia__escudo{grid-column:2;grid-row:2}}
+@media(max-width:630px){.djibr-gia{padding:6px}.djibr-gia__institucion{grid-template-columns:1fr;gap:8px;padding:9px}.djibr-gia__identidad{padding:6px}.djibr-gia__accesos{grid-column:auto;grid-row:auto;flex-direction:row}.djibr-gia__escudo{grid-column:auto;grid-row:auto}.djibr-gia__chart{min-height:150px}.djibr-gia__funcional{padding:7px 4px}.djibr-gia__anios{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.djibr-gia .djibr-btn .djibr-pdf{transition:none}}
+
+/* DJIBR: dos accesos PNG verticales entre los gráficos y el logo; sin tocar reglas del escudo. */
+.djibr-gia__accesos{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-width:0;min-height:0;align-self:stretch}
+.djibr-gia__acceso{display:grid;place-items:center;width:52px;height:62px;padding:4px;border:1px solid transparent;border-radius:8px;cursor:pointer;transition:border-color .15s,background-color .15s,transform .15s}
+.djibr-gia__acceso img{display:block;width:48px;height:52px;object-fit:contain}
+.djibr-gia__acceso:hover{border-color:#94cde4;background:rgba(9,138,186,.08);transform:translateY(-1px)}
+.djibr-gia__acceso:focus-visible{outline:3px solid #087bad;outline-offset:2px}
+@media(max-width:1500px){.djibr-gia__acceso{width:48px;height:58px}.djibr-gia__acceso img{width:44px;height:48px}}
+@media(prefers-reduced-motion:reduce){.djibr-gia__acceso{transition:none}}
+
+/* V3.4: segundo segmento embebido para Data y Dashboard; no altera cabecera, gráficos ni escudo. */
+.djibr-gia--modulo{display:block;width:100%;max-width:100%;}
+.djibr-gia__funcional--contenido{display:block;position:relative;width:100%;max-width:100%;min-height:500px;overflow:visible;padding:12px 12px 14px;}
+.djibr-gia__funcional--contenido .djibr-card{display:none!important;}
+.djibr-gia__funcional--contenido .djibr-pantalla{position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;box-sizing:border-box;width:100%!important;max-width:100%!important;height:auto!important;min-height:520px;margin:0!important;padding:8px 10px 14px!important;overflow:visible!important;}
+.djibr-gia__funcional--contenido .djibr-pantalla__cuerpo{min-height:340px;max-width:100%;overflow:auto;}
+.djibr-gia__funcional--contenido .djibr-data-toolbar{max-width:100%;}
+.djibr-gia__funcional--contenido .djibr-tabla-scroll{max-width:100%;overflow-x:auto;}
+.djibr-gia__funcional--contenido .djibr-pantalla .djibr-tabla{max-width:100%;}
+@media(max-width:800px){.djibr-gia__funcional--contenido{padding:6px}.djibr-gia__funcional--contenido .djibr-pantalla{padding:5px!important;}}
+
+/* Monitoreo en área central: una sola capa, solo para el piloto. */
+.djibr-gia__anios[hidden],.djibr-monitoreo-host[hidden]{display:none!important}
+.djibr-monitoreo-host{width:100%;min-width:0;background:#fff;border:1px solid #c5dce9;border-radius:12px;overflow:hidden}
+.djibr-monitoreo-host__toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:linear-gradient(180deg,#f8fcfe,#eaf4f9);padding:12px 16px;border-bottom:1px solid #d4e5ed;font-family:Arial,sans-serif;color:#10445f}
+.djibr-monitoreo-host__toolbar>div:first-child{display:flex;flex-direction:column;gap:4px}
+.djibr-monitoreo-host__toolbar strong{font-size:14px;font-weight:500}
+.djibr-monitoreo-host__eyebrow{font-size:9px;letter-spacing:1.3px;color:#66899a}
+.djibr-monitoreo-host__actions{display:flex;gap:8px;flex-wrap:wrap}
+.djibr-monitoreo-host__actions button,.djibr-monitoreo-host__actions a{font:400 12px Arial,sans-serif;line-height:20px;padding:7px 13px;border-radius:8px;text-decoration:none;cursor:pointer;border:1px solid #9fc4d5;background:#fff;color:#075985}
+.djibr-monitoreo-host__actions a{background:#08628c;border-color:#08628c;color:#fff}
+.djibr-monitoreo-host iframe{display:block;width:100%;height:min(78vh,920px);min-height:520px;border:0;background:#fff}
+@media(max-width:680px){.djibr-monitoreo-host__toolbar{align-items:stretch;flex-direction:column}.djibr-monitoreo-host__actions>*{flex:1;text-align:center}.djibr-monitoreo-host iframe{height:75vh;min-height:460px}}
+
+/* V12 - acciones y titulos premium, exclusivamente en la vista Monitoreo. */
+.djibr-monitoreo-host__toolbar {
+  background: linear-gradient(180deg,#fafeff 0%,#eaf4fa 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+}
+.djibr-monitoreo-host__toolbar strong {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .1px;
+  color: #07517d;
+}
+.djibr-monitoreo-host__eyebrow { font-weight: 700; letter-spacing: 1.25px; }
+.djibr-monitoreo-host__actions button,
+.djibr-monitoreo-host__actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 35px;
+  font: 700 12px/1.1 Arial, sans-serif;
+  border-radius: 9px;
+  padding: 9px 15px;
+  transition: box-shadow .18s ease, border-color .18s ease, background-color .18s ease;
+  box-shadow: 0 2px 5px rgba(15,73,105,.12), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.djibr-monitoreo-host__actions button {
+  color: #07517d;
+  background: linear-gradient(180deg,#ffffff,#eff8fc);
+  border-color: #a3c4d8;
+}
+.djibr-monitoreo-host__actions a {
+  color: #fff;
+  background: linear-gradient(180deg,#147aab,#075a87);
+  border-color: #09618b;
+}
+.djibr-monitoreo-host__actions button:hover,
+.djibr-monitoreo-host__actions a:hover {
+  box-shadow: 0 3px 10px rgba(7,73,115,.2), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.djibr-monitoreo-host__actions :is(button,a):focus-visible {
+  outline: 2px solid #1685c0;
+  outline-offset: 2px;
+}
+
+/* F03: 4 reportes por oportunidad sin afectar cabecera ni graficos */
+.djibr-gia__anio{--djibr-anio-width:clamp(296px,calc((100% - 44px)/5),370px)}
+.djibr-gia__botones{grid-template-columns:repeat(4,minmax(0,1fr))}
+.djibr-gia .djibr-btn__rotulo{font-size:10.5px;letter-spacing:-.18px}
+
+/* F09 - Colores transversales de los cuatro reportes por oportunidad.
+   Las cifras se estilizan por posición funcional, nunca por la oportunidad. */
+.djibr-gia .djibr-btn--centro .djibr-pdf__num { fill: #151515 !important; }
+.djibr-gia .djibr-btn--medio .djibr-pdf__num { fill: #e87500 !important; }
+.djibr-gia .djibr-btn--der .djibr-pdf__num { fill: #cf2020 !important; }
+.djibr-gia .djibr-btn__rotulo--isci { color: #151515 !important; }
+
+/* F10: colores por clase de reporte, independientes de la oportunidad. */
+.djibr-gia .djibr-btn--izq .djibr-pdf__num{fill:#20272d!important}
+.djibr-gia .djibr-btn--centro .djibr-pdf__num{fill:#0768b0!important}
+.djibr-gia .djibr-btn--medio .djibr-pdf__num{fill:#e87500!important}
+.djibr-gia .djibr-btn--der .djibr-pdf__num{fill:#cb2025!important}
+.djibr-gia .djibr-btn--izq .djibr-btn__rotulo{color:#20272d!important}
+.djibr-gia .djibr-btn--centro .djibr-btn__rotulo{color:#0768b0!important}
+.djibr-gia .djibr-btn--medio .djibr-btn__rotulo{color:#e87500!important}
+.djibr-gia .djibr-btn--der .djibr-btn__rotulo{color:#cb2025!important}
+.djibr-gia .djibr-btn--izq .djibr-pdf__etiqueta{fill:#747d85!important}
+.djibr-gia .djibr-btn--izq .djibr-pdf__borde-etiqueta{fill:#555e65!important}
+.djibr-gia .djibr-btn--centro .djibr-pdf__etiqueta{fill:#0878bc!important}
+.djibr-gia .djibr-btn--centro .djibr-pdf__borde-etiqueta{fill:#075789!important}
+.djibr-gia .djibr-btn--medio .djibr-pdf__etiqueta{fill:#ed8a20!important}
+.djibr-gia .djibr-btn--medio .djibr-pdf__borde-etiqueta{fill:#b95c09!important}
+.djibr-gia .djibr-btn--der .djibr-pdf__etiqueta{fill:#ce282d!important}
+.djibr-gia .djibr-btn--der .djibr-pdf__borde-etiqueta{fill:#9c1419!important}
+/* Oculta el documento previo durante la navegacion, sin mostrar datos desactualizados. */
+.djibr-monitoreo-host{position:relative}
+.djibr-monitoreo-host__cargando[hidden]{display:none!important}
+.djibr-monitoreo-host__cargando{display:grid;place-content:center;justify-items:center;gap:11px;position:absolute;inset:58px 0 0;background:#e9eff4;z-index:2;color:#164c68;font:600 14px Arial,sans-serif;text-align:center}
+.djibr-monitoreo-host__cargando:before{content:'';width:36px;height:36px;border:4px solid #bad8e7;border-top-color:#0878b2;border-radius:50%;animation:djibr-f10-giro .75s linear infinite}
+.djibr-monitoreo-host[data-cargando="1"] iframe{visibility:hidden}
+.djibr-monitoreo-host__cargando[data-error="1"]:before{display:none}
+@keyframes djibr-f10-giro{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.djibr-monitoreo-host__cargando:before{animation:none}}
+/* F10B: componente original GIA V1.19.1; solo renombrado de clases. */
+body.djibr-gia-report-export-is-open{
+  overflow:hidden!important;
+}
+
+.djibr-gia-report-export-overlay[hidden]{
+  display:none!important;
+}
+
+.djibr-gia-report-export-overlay{
+  position:fixed;
+  inset:0;
+  z-index:2147482000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  font-family:Arial,sans-serif!important;
+}
+
+.djibr-gia-report-export-overlay__backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(8,22,32,.58);
+  backdrop-filter:blur(2.5px);
+  -webkit-backdrop-filter:blur(2.5px);
+}
+
+.djibr-gia-report-export-overlay__panel{
+  position:relative;
+  z-index:1;
+  width:min(430px,calc(100vw - 32px));
+  box-sizing:border-box;
+  padding:30px 34px 26px;
+  border:1px solid rgba(161,205,229,.65);
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 28px 70px rgba(2,34,54,.26);
+  text-align:center;
+  color:#16384d;
+  font-family:Arial,sans-serif!important;
+}
+
+.djibr-gia-report-export-overlay__spinner{
+  width:46px;
+  height:46px;
+  margin:0 auto 16px;
+  border:4px solid #e6f0f5;
+  border-top-color:#058bc4;
+  border-radius:50%;
+  box-sizing:border-box;
+  animation:djibr-gia-report-export-spin .78s linear infinite;
+}
+
+@keyframes djibr-gia-report-export-spin{
+  to{transform:rotate(360deg)}
+}
+
+.djibr-gia-report-export-overlay__context{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:26px;
+  margin:0 auto 10px;
+  padding:4px 10px;
+  border:1px solid #cfe7f3;
+  border-radius:999px;
+  background:#f4fbff;
+  color:#0b6f9d;
+  font-family:Arial,sans-serif!important;
+  font-size:10px!important;
+  font-weight:700;
+  line-height:1.2;
+}
+
+.djibr-gia-report-export-overlay__panel h2{
+  margin:0;
+  color:#006a9c;
+  font-family:Arial,sans-serif!important;
+  font-size:18px!important;
+  line-height:1.2;
+  font-weight:700;
+}
+
+.djibr-gia-report-export-overlay__status{
+  margin:13px 0 0;
+  color:#173f57;
+  font-family:Arial,sans-serif!important;
+  font-size:12px!important;
+  line-height:1.35;
+  font-weight:700;
+}
+
+.djibr-gia-report-export-overlay__progress{
+  margin:6px 0 0;
+  color:#7390a1;
+  font-family:Arial,sans-serif!important;
+  font-size:10.5px!important;
+  line-height:1.35;
+}
+
+.djibr-gia-report-export-overlay__message{
+  margin:18px 0 0;
+  color:#435f70;
+  font-family:Arial,sans-serif!important;
+  font-size:11px!important;
+  line-height:1.5;
+}
+
+.djibr-gia-report-export-overlay__helper{
+  margin:10px 0 0;
+  color:#8b9ca6;
+  font-family:Arial,sans-serif!important;
+  font-size:9.5px!important;
+  line-height:1.35;
+}
+
+.djibr-gia-report-export-overlay__cancel{
+  min-width:102px;
+  margin-top:20px;
+  padding:9px 18px;
+  border:1px solid #007bb5;
+  border-radius:8px;
+  background:#087fba;
+  color:#fff;
+  font-family:Arial,sans-serif!important;
+  font-size:11px!important;
+  font-weight:700;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:0 5px 13px rgba(0,111,164,.16);
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+}
+
+.djibr-gia-report-export-overlay__cancel:hover{
+  background:#056b9e;
+  box-shadow:0 7px 18px rgba(0,111,164,.23);
+  transform:translateY(-1px);
+}
+
+.djibr-gia-report-export-overlay__cancel:focus-visible{
+  outline:3px solid rgba(28,167,224,.25);
+  outline-offset:2px;
+}
+
+.djibr-gia-report-export-overlay.is-success .djibr-gia-report-export-overlay__spinner{
+  animation:none;
+  border-color:#d8f0e4;
+  border-top-color:#20a464;
+}
+
+.djibr-gia-report-export-overlay.is-error .djibr-gia-report-export-overlay__spinner{
+  animation:none;
+  border-color:#f5d7d3;
+  border-top-color:#d54235;
+}
+
+@media(max-width:640px){
+  .djibr-gia-report-export-overlay{
+    padding:16px;
+  }
+
+  .djibr-gia-report-export-overlay__panel{
+    width:100%;
+    padding:26px 22px 22px;
+    border-radius:16px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .djibr-gia-report-export-overlay__spinner{
+    animation-duration:1.4s;
+  }
+
+  .djibr-gia-report-export-overlay__cancel{
+    transition:none;
+  }
+}
+
+
+
+
+/* F11: misma tipografia regular y paleta para los 4 reportes en todas las oportunidades.
+   Los iconos y datos conservan su logica; el punto gris se retira en el SVG. */
+.djibr-gia .djibr-btn .djibr-pdf__num{font-weight:400!important}
+.djibr-gia .djibr-btn .djibr-pdf__pdf{font-weight:400!important}
+.djibr-gia .djibr-btn .djibr-btn__rotulo{font-weight:400!important}
+.djibr-gia .djibr-btn--izq .djibr-pdf__hoja{stroke:#626a73!important}
+.djibr-gia .djibr-btn--centro .djibr-pdf__hoja{stroke:#0768b0!important}
+.djibr-gia .djibr-btn--medio .djibr-pdf__hoja{stroke:#e87500!important}
+.djibr-gia .djibr-btn--der .djibr-pdf__hoja{stroke:#cb2025!important}
+.djibr-gia .djibr-btn--izq .djibr-pdf__num{fill:#20272d!important}
+.djibr-gia .djibr-btn--centro .djibr-pdf__num{fill:#0768b0!important}
+.djibr-gia .djibr-btn--medio .djibr-pdf__num{fill:#e87500!important}
+.djibr-gia .djibr-btn--der .djibr-pdf__num{fill:#cb2025!important}
+.djibr-gia .djibr-btn--izq .djibr-btn__rotulo{color:#20272d!important}
+.djibr-gia .djibr-btn--centro .djibr-btn__rotulo{color:#0768b0!important}
+.djibr-gia .djibr-btn--medio .djibr-btn__rotulo{color:#e87500!important}
+.djibr-gia .djibr-btn--der .djibr-btn__rotulo{color:#cb2025!important}
+.djibr-gia .djibr-btn--izq .djibr-pdf__etiqueta{fill:#747d85!important}
+.djibr-gia .djibr-btn--centro .djibr-pdf__etiqueta{fill:#0878bc!important}
+.djibr-gia .djibr-btn--medio .djibr-pdf__etiqueta{fill:#ed8a20!important}
+.djibr-gia .djibr-btn--der .djibr-pdf__etiqueta{fill:#ce282d!important}
+
+/* F15-R13: replica encapsulada del indicador CORE Mis Sistemas (captura F14).
+   Se reutilizan literalmente los 10 colores, sombras, velo y geometria.
+   Sin style inline, JS, cambios de CSP ni contenedores visibles nuevos. */
+.djibr-gia .djibr-gia__cumplimiento{
+  --djibr-core-value:0%;
+  --djibr-core-c1:#d90d0d;
+  --djibr-core-c2:#e64b18;
+  --djibr-core-c3:#ee7f1a;
+  --djibr-core-c4:#f0a922;
+  --djibr-core-c5:#ead54d;
+  --djibr-core-c6:#dce86a;
+  --djibr-core-c7:#b9df70;
+  --djibr-core-c8:#84c86b;
+  --djibr-core-c9:#3ea85c;
+  --djibr-core-c10:#159b55;
+  box-sizing:border-box;width:calc(100% - 35px);margin:0 0 7px 35px;
+  min-height:69px;border:0;padding:0;background:transparent;text-align:left;
+}
+.djibr-gia .djibr-gia__cumplimiento-escala{position:relative;height:43px;margin:0}
+.djibr-gia .djibr-gia__cumplimiento-pista{
+  position:absolute;bottom:1px;left:0;right:0;height:16px;border-radius:999px;
+  overflow:hidden;background:linear-gradient(90deg,var(--djibr-core-c1) 0% 10%, var(--djibr-core-c2) 10% 20%, var(--djibr-core-c3) 20% 30%, var(--djibr-core-c4) 30% 40%, var(--djibr-core-c5) 40% 50%, var(--djibr-core-c6) 50% 60%, var(--djibr-core-c7) 60% 70%, var(--djibr-core-c8) 70% 80%, var(--djibr-core-c9) 80% 90%, var(--djibr-core-c10) 90% 100%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.88),inset 0 -2px 5px rgba(0,0,0,.10),0 5px 10px rgba(3,27,44,.08);
+  border:1px solid rgba(7,49,79,.12);
+}
+.djibr-gia .djibr-gia__cumplimiento-pista::after{
+  content:"";position:absolute;left:var(--djibr-core-value);top:0;
+  width:calc(100% - var(--djibr-core-value));height:100%;
+  background:rgba(247,252,254,.72);border-left:2px solid rgba(7,49,79,.24);z-index:3;
+}
+.djibr-gia .djibr-gia__cumplimiento-valor{
+  position:absolute;top:0;left:clamp(19px,var(--djibr-core-value),calc(100% - 19px));
+  transform:translateX(-50%);z-index:5;display:grid;place-items:center;
+  min-width:34px;height:21px;padding:0 7px;border-radius:999px;
+  color:#07314f;background:#fff;border:1px solid rgba(7,49,79,.18);
+  box-shadow:0 6px 12px rgba(3,27,44,.14),inset 0 1px 0 rgba(255,255,255,.95);
+  font:400 13px/1 Arial,Helvetica,sans-serif;white-space:nowrap;
+}
+.djibr-gia .djibr-gia__cumplimiento-valor::after{
+  content:"";position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);
+  width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;
+  border-top:7px solid #07314f;filter:drop-shadow(0 2px 2px rgba(3,27,44,.18));
+}
+.djibr-gia .djibr-gia__cumplimiento-vacio{position:absolute;top:0;left:50%;transform:translateX(-50%);color:#667e89;font:400 13px/21px Arial,sans-serif}
+.djibr-gia .djibr-gia__cumplimiento-etiqueta{
+  display:block;margin-top:7px;color:#31596f;font:400 13px/1.15 Arial,Helvetica,sans-serif;
+  letter-spacing:0;text-align:left;
+}
+.djibr-gia .djibr-gia__anio-titulo a{
+  display:flex!important;justify-content:center;align-items:center;gap:6px;
+  color:#fff!important;text-decoration:none;min-height:25px;line-height:25px;
+}
+.djibr-gia .djibr-gia__anio-calendario{
+  display:inline-block;width:16px;height:16px;flex:none;fill:none;stroke:#fff;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.9;
+}
+/* CSP estricta: porcentaje como clase, sin atributo style. */
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-0{--djibr-core-value:0%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-1{--djibr-core-value:1%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-2{--djibr-core-value:2%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-3{--djibr-core-value:3%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-4{--djibr-core-value:4%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-5{--djibr-core-value:5%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-6{--djibr-core-value:6%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-7{--djibr-core-value:7%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-8{--djibr-core-value:8%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-9{--djibr-core-value:9%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-10{--djibr-core-value:10%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-11{--djibr-core-value:11%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-12{--djibr-core-value:12%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-13{--djibr-core-value:13%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-14{--djibr-core-value:14%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-15{--djibr-core-value:15%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-16{--djibr-core-value:16%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-17{--djibr-core-value:17%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-18{--djibr-core-value:18%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-19{--djibr-core-value:19%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-20{--djibr-core-value:20%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-21{--djibr-core-value:21%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-22{--djibr-core-value:22%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-23{--djibr-core-value:23%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-24{--djibr-core-value:24%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-25{--djibr-core-value:25%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-26{--djibr-core-value:26%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-27{--djibr-core-value:27%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-28{--djibr-core-value:28%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-29{--djibr-core-value:29%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-30{--djibr-core-value:30%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-31{--djibr-core-value:31%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-32{--djibr-core-value:32%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-33{--djibr-core-value:33%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-34{--djibr-core-value:34%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-35{--djibr-core-value:35%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-36{--djibr-core-value:36%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-37{--djibr-core-value:37%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-38{--djibr-core-value:38%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-39{--djibr-core-value:39%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-40{--djibr-core-value:40%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-41{--djibr-core-value:41%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-42{--djibr-core-value:42%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-43{--djibr-core-value:43%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-44{--djibr-core-value:44%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-45{--djibr-core-value:45%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-46{--djibr-core-value:46%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-47{--djibr-core-value:47%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-48{--djibr-core-value:48%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-49{--djibr-core-value:49%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-50{--djibr-core-value:50%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-51{--djibr-core-value:51%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-52{--djibr-core-value:52%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-53{--djibr-core-value:53%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-54{--djibr-core-value:54%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-55{--djibr-core-value:55%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-56{--djibr-core-value:56%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-57{--djibr-core-value:57%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-58{--djibr-core-value:58%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-59{--djibr-core-value:59%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-60{--djibr-core-value:60%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-61{--djibr-core-value:61%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-62{--djibr-core-value:62%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-63{--djibr-core-value:63%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-64{--djibr-core-value:64%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-65{--djibr-core-value:65%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-66{--djibr-core-value:66%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-67{--djibr-core-value:67%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-68{--djibr-core-value:68%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-69{--djibr-core-value:69%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-70{--djibr-core-value:70%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-71{--djibr-core-value:71%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-72{--djibr-core-value:72%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-73{--djibr-core-value:73%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-74{--djibr-core-value:74%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-75{--djibr-core-value:75%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-76{--djibr-core-value:76%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-77{--djibr-core-value:77%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-78{--djibr-core-value:78%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-79{--djibr-core-value:79%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-80{--djibr-core-value:80%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-81{--djibr-core-value:81%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-82{--djibr-core-value:82%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-83{--djibr-core-value:83%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-84{--djibr-core-value:84%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-85{--djibr-core-value:85%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-86{--djibr-core-value:86%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-87{--djibr-core-value:87%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-88{--djibr-core-value:88%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-89{--djibr-core-value:89%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-90{--djibr-core-value:90%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-91{--djibr-core-value:91%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-92{--djibr-core-value:92%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-93{--djibr-core-value:93%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-94{--djibr-core-value:94%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-95{--djibr-core-value:95%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-96{--djibr-core-value:96%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-97{--djibr-core-value:97%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-98{--djibr-core-value:98%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-99{--djibr-core-value:99%}
+.djibr-gia .djibr-gia__cumplimiento.djibr-gia__pct-100{--djibr-core-value:100%}

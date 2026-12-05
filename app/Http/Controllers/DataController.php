@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Dji\Core\CurrentEntidad;
-use App\Dji\Data\DataService;
-use App\Dji\Data\ResultadoCargaVM;
-use App\Dji\Data\SujetosHabilitadosKpi;
+use App\Djibr\Core\CurrentEntidad;
+use App\Djibr\Data\DataService;
+use App\Djibr\Data\ResultadoCargaVM;
+use App\Djibr\Data\SujetosHabilitadosKpi;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\View\View;

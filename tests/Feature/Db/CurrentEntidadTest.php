@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Core\CoreContext;
-use App\Dji\Core\CurrentEntidad;
-use App\Dji\Core\SinEntidadActivaException;
+use App\Djibr\Core\CoreContext;
+use App\Djibr\Core\CurrentEntidad;
+use App\Djibr\Core\SinEntidadActivaException;
 use RuntimeException;
 use Tests\TestCase;
 
@@ -72,16 +72,16 @@ class CurrentEntidadTest extends TestCase
         $this->assertFalse(CurrentEntidad::hayEntidad());
     }
 
-    public function test_sale_de_la_sesion_dji_ctx(): void
+    public function test_sale_de_la_sesion_djibr_ctx(): void
     {
-        $this->withSession(['dji.ctx' => new CoreContext(10, 7, 1, time() + 60, 'x', [])]);
+        $this->withSession(['djibr.ctx' => new CoreContext(10, 7, 1, time() + 60, 'x', [])]);
 
         $this->assertSame(7, CurrentEntidad::id());
     }
 
     public function test_un_ctx_invalido_en_sesion_no_cuenta(): void
     {
-        $this->withSession(['dji.ctx' => ['entidad_id' => 7]]); // no es un CoreContext
+        $this->withSession(['djibr.ctx' => ['entidad_id' => 7]]); // no es un CoreContext
 
         $this->assertFalse(CurrentEntidad::hayEntidad());
     }

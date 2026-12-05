@@ -14,7 +14,7 @@
             'panel' => $esPanel ? 1 : null,
             'mes_cumple' => $mesCumple,
             'mes_presenta' => $mesPresenta,
-            'estado_dji' => $seleccionEstados === [] ? null : $seleccionEstados,
+            'estado_djibr' => $seleccionEstados === [] ? null : $seleccionEstados,
         ], fn ($v) => $v !== null);
         $urlConDni = request()->url().($filtrosBase === [] ? '' : '?'.http_build_query($filtrosBase));
         $urlSinDni = request()->url().'?'.http_build_query($filtrosBase + ['sin_dni' => 1]);
@@ -25,9 +25,9 @@
             <form class="preventivo-filtros" method="get" action="{{ request()->url() }}" aria-label="Filtrar mes de fecha base">
                 @if($esPanel)<input type="hidden" name="panel" value="1">@endif
                 <fieldset>
-                    <legend>{{ $tipo->oportunidad() === \App\Dji\Calc\Oportunidad::PERIODICA ? 'Mes cumple año' : ($tipo->oportunidad() === \App\Dji\Calc\Oportunidad::INICIO ? 'Mes de inicio' : 'Mes de cese') }}</legend>
+                    <legend>{{ $tipo->oportunidad() === \App\Djibr\Calc\Oportunidad::PERIODICA ? 'Mes cumple año' : ($tipo->oportunidad() === \App\Djibr\Calc\Oportunidad::INICIO ? 'Mes de inicio' : 'Mes de cese') }}</legend>
                     @if ($mesPresenta !== null)<input type="hidden" name="mes_presenta" value="{{ $mesPresenta }}">@endif
-                    @foreach ($seleccionEstados as $estadoSeleccionado)<input type="hidden" name="estado_dji[]" value="{{ $estadoSeleccionado }}">@endforeach
+                    @foreach ($seleccionEstados as $estadoSeleccionado)<input type="hidden" name="estado_djibr[]" value="{{ $estadoSeleccionado }}">@endforeach
                     @if ($sinDniActivo)<input type="hidden" name="sin_dni" value="1">@endif
                     <div class="preventivo-meses">
                         @foreach ($mesesPrev as $i => $nombreMes)
@@ -39,9 +39,9 @@
             <form class="preventivo-filtros" method="get" action="{{ request()->url() }}" aria-label="Mes debe presentar">
                 @if($esPanel)<input type="hidden" name="panel" value="1">@endif
                 <fieldset>
-                    <legend>{{ $tipo->oportunidad() === \App\Dji\Calc\Oportunidad::PERIODICA ? 'Mes debe presentar' : 'Mes del plazo máximo' }}</legend>
+                    <legend>{{ $tipo->oportunidad() === \App\Djibr\Calc\Oportunidad::PERIODICA ? 'Mes debe presentar' : 'Mes del plazo máximo' }}</legend>
                     @if ($mesCumple !== null)<input type="hidden" name="mes_cumple" value="{{ $mesCumple }}">@endif
-                    @foreach ($seleccionEstados as $estadoSeleccionado)<input type="hidden" name="estado_dji[]" value="{{ $estadoSeleccionado }}">@endforeach
+                    @foreach ($seleccionEstados as $estadoSeleccionado)<input type="hidden" name="estado_djibr[]" value="{{ $estadoSeleccionado }}">@endforeach
                     @if ($sinDniActivo)<input type="hidden" name="sin_dni" value="1">@endif
                     <div class="preventivo-meses">
                         @foreach ($mesesPrev as $i => $nombreMes)
@@ -50,13 +50,13 @@
                     </div>
                 </fieldset>
             </form>
-            <form class="preventivo-filtros preventivo-filtros-estados" method="get" action="{{ request()->url() }}" aria-label="Estado DJI, seleccion multiple">
+            <form class="preventivo-filtros preventivo-filtros-estados" method="get" action="{{ request()->url() }}" aria-label="Estado DJIBR, seleccion multiple">
                 @if($esPanel)<input type="hidden" name="panel" value="1">@endif
                 <fieldset>
-                    <legend>Estado DJI</legend>
+                    <legend>Estado DJIBR</legend>
                     @if ($mesCumple !== null)<input type="hidden" name="mes_cumple" value="{{ $mesCumple }}">@endif
                     @if ($mesPresenta !== null)<input type="hidden" name="mes_presenta" value="{{ $mesPresenta }}">@endif
-                    @foreach ($seleccionEstados as $estadoSeleccionado)<input type="hidden" name="estado_dji[]" value="{{ $estadoSeleccionado }}">@endforeach
+                    @foreach ($seleccionEstados as $estadoSeleccionado)<input type="hidden" name="estado_djibr[]" value="{{ $estadoSeleccionado }}">@endforeach
                     @if ($sinDniActivo)<input type="hidden" name="sin_dni" value="1">@endif
                     <div class="preventivo-estados-opciones">
                         @foreach ($estadosPrev as $codigo => $texto)

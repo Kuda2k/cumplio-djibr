@@ -44,16 +44,16 @@ class SecurityHeaders
         return $response;
     }
 
-    /** La política exacta de PLAN §12; `frame-ancestors` sale de DJI_FRAME_ANCESTORS. */
+    /** La política exacta de PLAN §12; `frame-ancestors` sale de DJIBR_FRAME_ANCESTORS. */
     public static function csp(): string
     {
         return "default-src 'self'; img-src ".self::origenesImagen()."; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; "
-            .'frame-ancestors '.self::ancestros((string) config('dji.frame_ancestors'))."; base-uri 'none'; form-action 'self'";
+            .'frame-ancestors '.self::ancestros((string) config('djibr.frame_ancestors'))."; base-uri 'none'; form-action 'self'";
     }
 
     /**
      * Lista minima de origenes para imagenes institucionales.
-     * DJI ya dispone de /logo local; mientras existan vistas legadas que
+     * DJIBR ya dispone de /logo local; mientras existan vistas legadas que
      * consumen la URL absoluta de CORE, autorizamos solo el origen HTTPS
      * institucional configurado. Nunca se usa wildcard ni unsafe-inline.
      * En local, CORE utiliza el host conocido core.test.
@@ -66,7 +66,7 @@ class SecurityHeaders
             $permitidos[] = 'https://core.test';
         }
 
-        $portal = (string) config('dji.core.portal_url', '');
+        $portal = (string) config('djibr.core.portal_url', '');
         $partes = parse_url($portal);
         if (is_array($partes) && ($partes['scheme'] ?? '') === 'https') {
             $host = (string) ($partes['host'] ?? '');

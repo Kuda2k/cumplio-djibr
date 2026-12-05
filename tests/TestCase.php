@@ -2,7 +2,7 @@
 
 namespace Tests;
 
-use App\Dji\Core\CurrentEntidad;
+use App\Djibr\Core\CurrentEntidad;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase

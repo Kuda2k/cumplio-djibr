@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[ScopedBy([EntidadScope::class])]
 class Carga extends Model
 {
-    protected $table = 'dji_cargas';
+    protected $table = 'djibr_cargas';
 
     protected $fillable = [
         'entidad_id', 'anio', 'mes', 'fecha_corte', 'fecha_emision', 'entidad_reporte', 'periodo_reporte',

@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 use Tests\Support\CreaDatos;
 use Tests\TestCase;
 
-/** PLAN §5: tipos, restricciones e índices exactos, contra PostgreSQL real (dji_test). */
+/** PLAN §5: tipos, restricciones e índices exactos, contra PostgreSQL real (djibr_test). */
 class EsquemaTest extends TestCase
 {
     use CreaDatos;
@@ -39,7 +39,7 @@ class EsquemaTest extends TestCase
     {
         $tablas = array_map(fn ($t) => $t->table_name, DB::select("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'"));
 
-        foreach (['dji_entidades', 'dji_cargas', 'dji_registros', 'dji_feriados', 'dji_auditoria', 'dji_tickets_usados', 'sessions', 'cache', 'cache_locks'] as $tabla) {
+        foreach (['djibr_entidades', 'djibr_cargas', 'djibr_registros', 'djibr_feriados', 'djibr_auditoria', 'djibr_tickets_usados', 'sessions', 'cache', 'cache_locks'] as $tabla) {
             $this->assertContains($tabla, $tablas, $tabla);
         }
         $this->assertNotContains('users', $tablas);
@@ -48,7 +48,7 @@ class EsquemaTest extends TestCase
 
     public function test_entidades(): void
     {
-        $c = $this->columnas('dji_entidades');
+        $c = $this->columnas('djibr_entidades');
 
         $this->assertSame('bigint', $c['id']['type']);
         $this->assertSame('character varying', $c['nombre']['type']);
@@ -62,12 +62,12 @@ class EsquemaTest extends TestCase
         $this->assertCount(18, $c); // las del plan §5.1: id … updated_at
 
         // El id viene del CORE: no es serial
-        $this->assertNull(DB::selectOne("SELECT column_default FROM information_schema.columns WHERE table_name = 'dji_entidades' AND column_name = 'id'")->column_default);
+        $this->assertNull(DB::selectOne("SELECT column_default FROM information_schema.columns WHERE table_name = 'djibr_entidades' AND column_name = 'id'")->column_default);
     }
 
     public function test_cargas(): void
     {
-        $c = $this->columnas('dji_cargas');
+        $c = $this->columnas('djibr_cargas');
 
         $this->assertSame('smallint', $c['anio']['type']);
         $this->assertSame('smallint', $c['mes']['type']);
@@ -83,15 +83,15 @@ class EsquemaTest extends TestCase
         $this->assertSame('bigint', $c['usuario_core_id']['type']);
         $this->assertSame(80, $c['periodo_reporte']['len']);
 
-        $indices = implode("\n", $this->indices('dji_cargas'));
-        $this->assertStringContainsString('UNIQUE INDEX dji_cargas_entidad_id_anio_mes_unique', $indices);
+        $indices = implode("\n", $this->indices('djibr_cargas'));
+        $this->assertStringContainsString('UNIQUE INDEX djibr_cargas_entidad_id_anio_mes_unique', $indices);
         $this->assertStringContainsString('(entidad_id, anio, mes)', $indices);
         $this->assertStringContainsString('(entidad_id)', $indices);
     }
 
     public function test_registros(): void
     {
-        $c = $this->columnas('dji_registros');
+        $c = $this->columnas('djibr_registros');
 
         $this->assertSame(15, $c['dni']['len']);
         $this->assertSame(200, $c['nombre']['len']);
@@ -106,7 +106,7 @@ class EsquemaTest extends TestCase
         $this->assertSame('bigint', $c['entidad_id']['type']);
         $this->assertArrayNotHasKey('updated_at', $c);
 
-        $indices = implode("\n", $this->indices('dji_registros'));
+        $indices = implode("\n", $this->indices('djibr_registros'));
         $this->assertStringContainsString('(carga_id, oportunidad, estado)', $indices);
         $this->assertStringContainsString('(entidad_id, dni)', $indices);
         $this->assertStringContainsString('(entidad_id, anio_presupuestal, oportunidad)', $indices);
@@ -114,13 +114,13 @@ class EsquemaTest extends TestCase
 
     public function test_feriados_y_sus_indices_unicos_parciales(): void
     {
-        $indices = implode("\n", $this->indices('dji_feriados'));
+        $indices = implode("\n", $this->indices('djibr_feriados'));
 
-        $this->assertStringContainsString('UNIQUE INDEX dji_feriados_global_fecha_unique', $indices);
+        $this->assertStringContainsString('UNIQUE INDEX djibr_feriados_global_fecha_unique', $indices);
         $this->assertStringContainsString('(fecha) WHERE (entidad_id IS NULL)', $indices);
         $this->assertStringContainsString('(entidad_id, fecha) WHERE (entidad_id IS NOT NULL)', $indices);
 
-        $c = $this->columnas('dji_feriados');
+        $c = $this->columnas('djibr_feriados');
         $this->assertSame(40, $c['tipo']['len']);
         $this->assertSame(200, $c['motivo']['len']);
         $this->assertSame('YES', $c['entidad_id']['nullable']);
@@ -128,7 +128,7 @@ class EsquemaTest extends TestCase
 
     public function test_auditoria_y_tickets(): void
     {
-        $a = $this->columnas('dji_auditoria');
+        $a = $this->columnas('djibr_auditoria');
         $this->assertSame('inet', $a['ip']['type']);
         $this->assertSame('jsonb', $a['detalle']['type']);
         $this->assertSame(40, $a['accion']['len']);
@@ -137,7 +137,7 @@ class EsquemaTest extends TestCase
         $this->assertSame('YES', $a['usuario_core_id']['nullable']);
         $this->assertArrayNotHasKey('updated_at', $a);
 
-        $t = $this->columnas('dji_tickets_usados');
+        $t = $this->columnas('djibr_tickets_usados');
         $this->assertSame(64, $t['jti']['len']);
         $this->assertSame('timestamp with time zone', $t['exp']['type']);
         $this->assertSame('timestamp with time zone', $t['usado_at']['type']);
@@ -157,7 +157,7 @@ class EsquemaTest extends TestCase
 
         $this->carga(1, 2019, 1);
         $this->carga(1, 2100, 12);
-        $this->assertSame(2, DB::table('dji_cargas')->count());
+        $this->assertSame(2, DB::table('djibr_cargas')->count());
     }
 
     public function test_una_carga_por_entidad_anio_y_mes(): void
@@ -171,7 +171,7 @@ class EsquemaTest extends TestCase
         $this->carga(1, 2026, 11);
         $this->carga(1, 2025, 10);
         $this->carga(2, 2026, 10); // otra entidad, mismo mes: permitido
-        $this->assertSame(4, DB::table('dji_cargas')->count());
+        $this->assertSame(4, DB::table('djibr_cargas')->count());
     }
 
     public function test_la_carga_exige_una_entidad_existente(): void
@@ -190,12 +190,12 @@ class EsquemaTest extends TestCase
             $this->registro($carga, ['oportunidad' => $op]);
         }
         // Insert directo: el cast a enum de Eloquent lo frenaría antes de llegar al CHECK de PostgreSQL
-        $this->violacion(fn () => DB::table('dji_registros')->insert([
+        $this->violacion(fn () => DB::table('djibr_registros')->insert([
             'carga_id' => $carga->id, 'entidad_id' => 1, 'numeral' => 9, 'tipo_doc' => 'D.N.I.', 'dni' => '90000009',
             'nombre' => 'PERSONA DEMO', 'oportunidad' => 'AL INICIO', 'oportunidad_raw' => 'AL INICIO',
             'anio_presupuestal' => 2026, 'estado' => 'PRESENTADO', 'estado_raw' => 'PRESENTADO', 'fila_original' => '{}',
         ]));
-        $this->assertSame(3, DB::table('dji_registros')->count());
+        $this->assertSame(3, DB::table('djibr_registros')->count());
     }
 
     public function test_borrar_la_carga_borra_sus_registros(): void
@@ -209,14 +209,14 @@ class EsquemaTest extends TestCase
             $this->registro($carga, ['numeral' => 1, 'dni' => '90000001']);
             $this->registro($carga, ['numeral' => 2, 'dni' => '90000002']);
         }
-        $this->assertSame(6, DB::table('dji_registros')->count());
+        $this->assertSame(6, DB::table('djibr_registros')->count());
 
-        DB::table('dji_cargas')->where('id', $cargaA->id)->delete(); // cascada de la base de datos, sin pasar por Eloquent
+        DB::table('djibr_cargas')->where('id', $cargaA->id)->delete(); // cascada de la base de datos, sin pasar por Eloquent
 
-        $this->assertSame(4, DB::table('dji_registros')->count());
-        $this->assertSame(0, DB::table('dji_registros')->where('carga_id', $cargaA->id)->count());
-        $this->assertSame(2, DB::table('dji_registros')->where('carga_id', $cargaB->id)->count());
-        $this->assertSame(2, DB::table('dji_registros')->where('carga_id', $otra->id)->count());
+        $this->assertSame(4, DB::table('djibr_registros')->count());
+        $this->assertSame(0, DB::table('djibr_registros')->where('carga_id', $cargaA->id)->count());
+        $this->assertSame(2, DB::table('djibr_registros')->where('carga_id', $cargaB->id)->count());
+        $this->assertSame(2, DB::table('djibr_registros')->where('carga_id', $otra->id)->count());
     }
 
     public function test_el_dni_conserva_los_ceros_a_la_izquierda(): void
@@ -224,24 +224,24 @@ class EsquemaTest extends TestCase
         $this->entidad(1);
         $this->registro($this->carga(1), ['dni' => sprintf('%08d', 12345)]);
 
-        $this->assertSame(sprintf('%08d', 12345), DB::table('dji_registros')->value('dni'));
+        $this->assertSame(sprintf('%08d', 12345), DB::table('djibr_registros')->value('dni'));
     }
 
     public function test_el_ticket_usado_no_se_puede_repetir(): void
     {
         $fila = ['jti' => 'abc-123', 'entidad_id' => 1, 'usuario_core_id' => 5, 'exp' => now()->addMinutes(2), 'usado_at' => now()];
-        DB::table('dji_tickets_usados')->insert($fila);
+        DB::table('djibr_tickets_usados')->insert($fila);
 
-        $e = $this->violacion(fn () => DB::table('dji_tickets_usados')->insert($fila));
+        $e = $this->violacion(fn () => DB::table('djibr_tickets_usados')->insert($fila));
 
         $this->assertSame('23505', $e->getCode()); // unique_violation
-        $this->assertSame(1, DB::table('dji_tickets_usados')->count());
+        $this->assertSame(1, DB::table('djibr_tickets_usados')->count());
     }
 
-    public function test_la_base_de_pruebas_es_postgres_dji_test(): void
+    public function test_la_base_de_pruebas_es_postgres_djibr_test(): void
     {
         $this->assertSame('pgsql', DB::getDriverName());
-        $this->assertSame('dji_test', DB::getDatabaseName());
+        $this->assertSame('djibr_test', DB::getDatabaseName());
         $this->assertSame('America/Lima', DB::selectOne('SHOW TIME ZONE')->TimeZone);
     }
 }

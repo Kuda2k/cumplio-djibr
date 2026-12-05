@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Import\CargaImporter;
+use App\Djibr\Import\CargaImporter;
 use App\Models\Entidad;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
@@ -28,7 +28,7 @@ class DecisionesDeCierreTest extends TestCase
     {
         $ruta = $this->copiaModificada('escenario_png/contraloria_demo_2026.xlsx', $editar);
 
-        app(CargaImporter::class)->importar(1, 2026, 10, $this->subido($ruta, 'reporte.xlsx'), $this->sesion()['dji.ctx'], true);
+        app(CargaImporter::class)->importar(1, 2026, 10, $this->subido($ruta, 'reporte.xlsx'), $this->sesion()['djibr.ctx'], true);
     }
 
     private function panel(): string
@@ -36,7 +36,7 @@ class DecisionesDeCierreTest extends TestCase
         return $this->withSession($this->sesion())->get('/?anio=2026&mes=10')->assertOk()->getContent();
     }
 
-    // ---- «DJI por estado»: siguen 3 barras; los demás estados van en una línea ----
+    // ---- «DJIBR por estado»: siguen 3 barras; los demás estados van en una línea ----
 
     public function test_sin_otros_estados_no_hay_linea(): void
     {

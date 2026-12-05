@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Calc\CorrectivoQuery;
-use App\Dji\Calc\Oportunidad;
-use App\Dji\Calc\PreventivoQuery;
+use App\Djibr\Calc\CorrectivoQuery;
+use App\Djibr\Calc\Oportunidad;
+use App\Djibr\Calc\PreventivoQuery;
 use App\Models\Auditoria;
 use App\Models\Feriado;
 use Illuminate\Foundation\Testing\RefreshDatabase;

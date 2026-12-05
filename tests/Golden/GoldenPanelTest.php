@@ -2,17 +2,17 @@
 
 namespace Tests\Golden;
 
-use App\Dji\Calc\CalendarioHabil;
-use App\Dji\Calc\CargasVigentes;
-use App\Dji\Calc\IndicadorCalculator;
-use App\Dji\Calc\IsciQuery;
-use App\Dji\Calc\Oportunidad;
-use App\Dji\Calc\PlazoCalculator;
-use App\Dji\Calc\PreventivoQuery;
-use App\Dji\Core\ContextoDemo;
-use App\Dji\Core\CurrentEntidad;
-use App\Dji\Import\CargaImporter;
-use App\Dji\Panel\PanelService;
+use App\Djibr\Calc\CalendarioHabil;
+use App\Djibr\Calc\CargasVigentes;
+use App\Djibr\Calc\IndicadorCalculator;
+use App\Djibr\Calc\IsciQuery;
+use App\Djibr\Calc\Oportunidad;
+use App\Djibr\Calc\PlazoCalculator;
+use App\Djibr\Calc\PreventivoQuery;
+use App\Djibr\Core\ContextoDemo;
+use App\Djibr\Core\CurrentEntidad;
+use App\Djibr\Import\CargaImporter;
+use App\Djibr\Panel\PanelService;
 use App\Models\Entidad;
 use App\Models\Registro;
 use Database\Seeders\FeriadosSeeder;
@@ -73,7 +73,7 @@ class GoldenPanelTest extends TestCase
 
         $this->assertSame($esperado['anios_habilitados'], $panel->anios);
         $this->assertSame($esperado['badge_data_total_registros'], $panel->totalRegistros, 'badge del ícono Data');
-        $this->assertEquals($esperado['dji_por_estado_anio_seleccionado'], $panel->porEstado->conteos, 'DJI por estado');
+        $this->assertEquals($esperado['djibr_por_estado_anio_seleccionado'], $panel->porEstado->conteos, 'DJIBR por estado');
 
         foreach ($panel->bloques as $bloque) {
             $b = $esperado['bloques'][$bloque->anio];

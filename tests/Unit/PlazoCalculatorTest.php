@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use App\Dji\Calc\CalendarioHabil;
-use App\Dji\Calc\PlazoCalculator;
+use App\Djibr\Calc\CalendarioHabil;
+use App\Djibr\Calc\PlazoCalculator;
 use App\Models\Registro;
 use Carbon\CarbonImmutable;
 use Tests\TestCase;

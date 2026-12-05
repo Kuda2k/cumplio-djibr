@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\Dji\Support\Numero;
+use App\Djibr\Support\Numero;
 use PHPUnit\Framework\TestCase;
 
 class NumeroTest extends TestCase

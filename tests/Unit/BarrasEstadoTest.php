@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use App\Dji\Panel\BarrasEstado;
-use App\Dji\Panel\EstadoResumenVM;
+use App\Djibr\Panel\BarrasEstado;
+use App\Djibr\Panel\EstadoResumenVM;
 use PHPUnit\Framework\TestCase;
 
 class BarrasEstadoTest extends TestCase

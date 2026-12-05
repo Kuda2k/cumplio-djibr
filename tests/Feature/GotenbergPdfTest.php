@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Dji\Reportes\GotenbergPdf;
-use App\Dji\Reportes\ReporteNoDisponibleException;
+use App\Djibr\Reportes\GotenbergPdf;
+use App\Djibr\Reportes\ReporteNoDisponibleException;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;

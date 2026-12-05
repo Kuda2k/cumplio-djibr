@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Core\LogoCache;
-use App\Dji\Import\CargaExistenteException;
-use App\Dji\Import\CargaImporter;
+use App\Djibr\Core\LogoCache;
+use App\Djibr\Import\CargaExistenteException;
+use App\Djibr\Import\CargaImporter;
 use App\Models\Auditoria;
 use App\Models\Carga;
 use App\Models\Entidad;
@@ -98,7 +98,7 @@ class RevisionFinalTest extends TestCase
     {
         $this->prepararDemo();
         Http::fake(['*' => Http::response("%PDF-1.7\nfalso", 200)]);
-        $ctx = $this->sesion()['dji.ctx']->ctx;
+        $ctx = $this->sesion()['djibr.ctx']->ctx;
         unset($ctx['usuario_nombre']);
 
         $this->withSession($this->sesion('NIVEL_1', 1, ['usuario_nombre' => null] + $ctx))->get('/reportes/2026/inicio-correctivo.pdf')->assertOk();
@@ -178,14 +178,14 @@ class RevisionFinalTest extends TestCase
     {
         Storage::fake('local');
         $this->seed(FeriadosSeeder::class);
-        $ctx = $this->sesion()['dji.ctx'];
+        $ctx = $this->sesion()['djibr.ctx'];
         Entidad::create(['id' => 1, 'nombre' => 'Entidad Demo', 'anios_habilitados' => [2026]]);
 
         // «Otra petición» crea el mes justo antes de que esta inserte (después de su chequeo de confirmación)
         Carga::creating(function () {
             Carga::flushEventListeners();
-            DB::table('dji_cargas')->insert([
-                'entidad_id' => 1, 'anio' => 2026, 'mes' => 10, 'fecha_corte' => now(), 'entidad_reporte' => 'X', 'archivo_path' => 'dji/1/2026/otra.xlsx',
+            DB::table('djibr_cargas')->insert([
+                'entidad_id' => 1, 'anio' => 2026, 'mes' => 10, 'fecha_corte' => now(), 'entidad_reporte' => 'X', 'archivo_path' => 'djibr/1/2026/otra.xlsx',
                 'archivo_nombre' => 'otra.xlsx', 'archivo_sha256' => str_repeat('a', 64), 'archivo_bytes' => 1, 'total_registros' => 0,
                 'resumen' => '{}', 'usuario_core_id' => 9, 'created_at' => now(), 'updated_at' => now(),
             ]);
@@ -206,7 +206,7 @@ class RevisionFinalTest extends TestCase
     public function test_el_reemplazo_se_confirma_otra_vez_con_el_mes_bloqueado(): void
     {
         $this->prepararDemo();
-        $ctx = $this->sesion()['dji.ctx'];
+        $ctx = $this->sesion()['djibr.ctx'];
         $antes = Carga::withoutGlobalScopes()->where('anio', 2026)->sole();
 
         $this->expectException(CargaExistenteException::class);

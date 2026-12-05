@@ -153,18 +153,18 @@ h3.pdf-seccion {
     font-weight: 700;
 }
 
-.pdf-grafico .dji-gauge__svg {
+.pdf-grafico .djibr-gauge__svg {
     width: 118px;
     height: 118px;
 }
 
-.pdf-grafico .dji-pie {
+.pdf-grafico .djibr-pie {
     width: 118px;
     height: 118px;
     overflow: visible;
 }
 
-.pdf-grafico .dji-pie-leyenda {
+.pdf-grafico .djibr-pie-leyenda {
     margin: 6px 0 0;
     padding: 0;
     list-style: none;
@@ -172,12 +172,12 @@ h3.pdf-seccion {
     text-align: left;
 }
 
-.dji-pie-leyenda__item {
+.djibr-pie-leyenda__item {
     margin: 2px 0;
     white-space: nowrap;
 }
 
-.dji-pie-leyenda__cuadro {
+.djibr-pie-leyenda__cuadro {
     display: inline-block;
     width: 8px;
     height: 8px;
@@ -186,21 +186,21 @@ h3.pdf-seccion {
     vertical-align: -1px;
 }
 
-.dji-pie-leyenda__cuadro--NO_PRESENTADO { background: #ff0606; }
-.dji-pie-leyenda__cuadro--PRESENTACION_TARDIA { background: #f2750f; }
-.dji-pie-leyenda__cuadro--PRESENTADO { background: #05bc57; }
-.dji-pie-leyenda__cuadro--OTROS { background: #9aa3ab; }
+.djibr-pie-leyenda__cuadro--NO_PRESENTADO { background: #ff0606; }
+.djibr-pie-leyenda__cuadro--PRESENTACION_TARDIA { background: #f2750f; }
+.djibr-pie-leyenda__cuadro--PRESENTADO { background: #05bc57; }
+.djibr-pie-leyenda__cuadro--OTROS { background: #9aa3ab; }
 
-.dji-gauge__num {
+.djibr-gauge__num {
     font-family: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
     font-size: 22px;
 }
 
-.dji-gauge__num--inicio { fill: #0070c0; }
-.dji-gauge__num--periodica { fill: #f47600; }
-.dji-gauge__num--cese { fill: #e00000; }
+.djibr-gauge__num--inicio { fill: #0070c0; }
+.djibr-gauge__num--periodica { fill: #f47600; }
+.djibr-gauge__num--cese { fill: #e00000; }
 
-.dji-pie__etiqueta {
+.djibr-pie__etiqueta {
     fill: #fff;
     font-family: 'Arimo', Arial, sans-serif;
     font-size: 11px;
@@ -286,7 +286,7 @@ body.pdf:has(.pdf-leyenda) .monitoreo-web-cabecera h2 { text-align:center; }
 .pdf-indicadores { display:flex; flex-direction:column; gap:12px; margin-top:14px; }
 .pdf-aro { width:245px; margin-left:auto; padding:12px; text-align:center; border:1px solid #cbd8e3; border-radius:18px; box-shadow:0 2px 6px #00000020; page-break-inside:avoid; }
 .pdf-aro__titulo { color:#075da7; line-height:1.25; margin-bottom:6px; }
-.pdf-aro .dji-gauge__svg { width:170px; height:170px; }
+.pdf-aro .djibr-gauge__svg { width:170px; height:170px; }
 .pdf-tendencia { border:1px solid #bfcbd5; border-radius:14px; padding:12px; page-break-inside:avoid; }
 .pdf-tendencia h3 { margin:0 0 8px; text-align:center; font-weight:500; font-size:1.12em; }
 .pdf-tendencia__leyenda { display:flex; justify-content:center; gap:16px; margin-bottom:8px; font-size:.85em; }
@@ -314,7 +314,7 @@ body.pdf:has(.pdf-leyenda) .monitoreo-web-cabecera h2 { text-align:center; }
 .pdf-consolidado__barra--fuera { background:linear-gradient(90deg,#ffe2c1,#eca348); }
 .pdf-consolidado__valor { position:relative; z-index:1; display:block; line-height:22px; padding:0 7px; color:#16314a; font-weight:700; }
 .pdf-indicadores .pdf-aro { width:200px; max-width:100%; margin-left:0; padding:9px 10px; border-radius:18px; }
-.pdf-indicadores .pdf-aro .dji-gauge__svg { width:145px; height:145px; }
+.pdf-indicadores .pdf-aro .djibr-gauge__svg { width:145px; height:145px; }
 .pdf-indicadores .pdf-tendencia { width:100%; }
 @media print { .pdf-consolidado { max-width:560px; } .pdf-aro { break-inside:avoid; } }
 
@@ -324,7 +324,7 @@ body.pdf:has(.pdf-leyenda) .monitoreo-web-cabecera h2 { text-align:center; }
 .pdf-resumen-visual .pdf-consolidado__titulo { text-align:center; }
 .pdf-resumen-visual .pdf-aro { flex:0 0 172px; width:172px; max-width:172px; margin:0; padding:7px 7px 5px; text-align:center; border:1px solid #cbd8e3; border-radius:17px; box-shadow:0 2px 6px #0000001c; background:linear-gradient(180deg,#fcfdff 0%,#f7fafc 100%); page-break-inside:avoid; }
 .pdf-resumen-visual .pdf-aro__titulo { color:#075da7; line-height:1.22; margin-bottom:3px; }
-.pdf-resumen-visual .pdf-aro .dji-gauge__svg { width:132px; height:132px; max-width:100%; }
+.pdf-resumen-visual .pdf-aro .djibr-gauge__svg { width:132px; height:132px; max-width:100%; }
 .pdf-tendencia__leyenda { font-size:1.04em; gap:18px; margin:7px 0 12px; flex-wrap:wrap; }
 .pdf-tendencia__muestra::before { width:20px; height:5px; margin-right:6px; }
 .pdf-tendencia { box-shadow:0 1px 4px #142d4310; }
@@ -364,7 +364,7 @@ body.pdf:has(.pdf-leyenda) .monitoreo-web-cabecera h2 { text-align:center; }
   body.pdf:has(.pdf-leyenda) .pdf-consolidado__porcentaje { height:17px; }
   body.pdf:has(.pdf-leyenda) .pdf-consolidado__valor { line-height:17px; padding:0 3px; }
   body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-aro { width:138px; max-width:100%; flex:0 0 auto; margin:0 auto; padding:5px; }
-  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-aro .dji-gauge__svg { width:112px; height:112px; }
+  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-aro .djibr-gauge__svg { width:112px; height:112px; }
   body.pdf:has(.pdf-leyenda) .pdf-aro__titulo { font-size:9px; }
   body.pdf:has(.pdf-leyenda) .pdf-indicadores { margin-top:6px; gap:0; }
   body.pdf:has(.pdf-leyenda) .pdf-tendencia { padding:6px 8px; border-radius:8px; }
@@ -402,7 +402,7 @@ body.pdf:has(.pdf-leyenda) .monitoreo-web-cabecera h2 { text-align:center; }
   body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-consolidado { flex-basis: auto; width: 100%; max-width: 100%; }
   body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-consolidado__titulo { line-height: 1.2; }
   body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-aro { width: 150px; max-width: 150px; margin: 0 auto; padding: 6px 7px 5px; }
-  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-aro .dji-gauge__svg { width: 118px; height: 118px; }
+  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-aro .djibr-gauge__svg { width: 118px; height: 118px; }
   body.pdf:has(.pdf-leyenda) .pdf-aro__titulo { line-height: 1.18; }
 }
 
@@ -422,7 +422,7 @@ body.pdf:has(.pdf-leyenda) .monitoreo-web-cabecera h2 { text-align:center; }
   body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-consolidado { width: 100%; max-width: 100%; margin: 0; padding: 4px 6px 5px; }
   body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-consolidado__titulo { text-align: center; font-size: 10.15px; margin: 0 0 5px; line-height: 1.18; }
   body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-aro { width: 128px; max-width: 128px; margin: 0 auto; padding: 5px 5px 4px; }
-  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-aro .dji-gauge__svg { width: 104px; height: 104px; }
+  body.pdf:has(.pdf-leyenda) .pdf-resumen-visual .pdf-aro .djibr-gauge__svg { width: 104px; height: 104px; }
   body.pdf:has(.pdf-leyenda) .pdf-aro__titulo { font-size: 8.7px; line-height: 1.16; margin-bottom: 2px; }
 }
 
@@ -662,7 +662,7 @@ body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--periodica .pdf-aro {
     justify-self: start;
     align-self: start;
 }
-body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--periodica .pdf-aro .dji-gauge__svg {
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--periodica .pdf-aro .djibr-gauge__svg {
     width: 104px;
     height: 104px;
     max-width: 100%;
@@ -698,7 +698,7 @@ body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--periodica .pdf-aro .dji-gaug
         padding: 5px;
         justify-self: start;
     }
-    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--periodica .pdf-aro .dji-gauge__svg {
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--periodica .pdf-aro .djibr-gauge__svg {
         width: 104px;
         height: 104px;
         max-width: 100%;
@@ -744,7 +744,7 @@ body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--cese .pdf-aro {
     justify-self: start;
     align-self: start;
 }
-body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--cese .pdf-aro .dji-gauge__svg {
+body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--cese .pdf-aro .djibr-gauge__svg {
     width: 104px;
     height: 104px;
     max-width: 100%;
@@ -780,7 +780,7 @@ body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--cese .pdf-aro .dji-gauge__sv
         padding: 5px;
         justify-self: start;
     }
-    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--cese .pdf-aro .dji-gauge__svg {
+    body.pdf:has(.pdf-leyenda) .pdf-evaluacion-resumen--cese .pdf-aro .djibr-gauge__svg {
         width: 104px;
         height: 104px;
         max-width: 100%;
@@ -955,7 +955,7 @@ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .p
     box-shadow:0 2px 6px #0000001c;
     break-inside:avoid;
 }
-body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro .dji-gauge__svg {
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro .djibr-gauge__svg {
     width:118px;
     height:118px;
     max-width:100%;
@@ -1007,7 +1007,7 @@ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .p
  body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro {
      width:100%;max-width:128px;min-width:0;margin:0;padding:4px 3px;
  }
- body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro .dji-gauge__svg {
+ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro .djibr-gauge__svg {
      width:104px;height:104px;max-width:100%;
  }
  body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro .pdf-aro__titulo {
@@ -1080,7 +1080,7 @@ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .p
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     margin:0; padding:4px 3px;
 }
-body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro .dji-gauge__svg {
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro .djibr-gauge__svg {
     width:104px; height:104px; max-width:100%;
 }
 @media print {
@@ -1098,7 +1098,7 @@ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .p
         width:100%; max-width:none; height:auto;
         align-self:stretch; margin:0; padding:3px 2px;
     }
-    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro .dji-gauge__svg {
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-aro .djibr-gauge__svg {
         width:104px; height:104px; max-width:100%;
     }
 }
@@ -1127,7 +1127,7 @@ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .p
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     width:100%; height:100%; min-width:0; max-width:none; margin:0; padding:3px;
 }
-body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual > .pdf-aro .dji-gauge__svg {
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .pdf-resumen-visual > .pdf-aro .djibr-gauge__svg {
     width:104px;height:104px;max-width:100%;
 }
 @media print {
@@ -1198,7 +1198,7 @@ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(
     margin:0;
     padding:5px;
 }
-body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) > .pdf-resumen-visual > .pdf-aro .dji-gauge__svg {
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) > .pdf-resumen-visual > .pdf-aro .djibr-gauge__svg {
     width:126px;
     height:126px;
     max-width:100%;
@@ -1260,7 +1260,7 @@ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-e
         min-height:150px;
         padding:3px;
     }
-    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) > .pdf-resumen-visual > .pdf-aro .dji-gauge__svg {
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas:not(.pdf-evaluacion-resumen--sin-isci) > .pdf-resumen-visual > .pdf-aro .djibr-gauge__svg {
         width:108px;
         height:108px;
         max-width:100%;
@@ -1321,7 +1321,7 @@ body.pdf:has(.pdf-cuadros--tarjetas)
 }
 body.pdf:has(.pdf-cuadros--tarjetas)
 .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese)
-> .pdf-resumen-visual > .pdf-aro .dji-gauge__svg {
+> .pdf-resumen-visual > .pdf-aro .djibr-gauge__svg {
     width: 96px;
     height: 96px;
     max-width: 100%;
@@ -1337,7 +1337,7 @@ body.pdf:has(.pdf-cuadros--tarjetas)
     }
     body.pdf:has(.pdf-cuadros--tarjetas)
     .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese)
-    .pdf-aro .dji-gauge__svg {
+    .pdf-aro .djibr-gauge__svg {
         width: 92px;
         height: 92px;
     }
@@ -2120,7 +2120,7 @@ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas > .p
     padding:6px 4px;
     overflow:visible;
 }
-body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas .pdf-aro .dji-gauge__svg {
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas .pdf-aro .djibr-gauge__svg {
     display:block;
     width:120px;
     height:120px;
@@ -2174,7 +2174,7 @@ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-e
     padding:6px 4px;
     overflow:visible;
 }
-body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) .pdf-aro .dji-gauge__svg {
+body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) .pdf-aro .djibr-gauge__svg {
     width:120px;
     height:120px;
     max-width:100%;
@@ -2229,7 +2229,7 @@ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-tendencia__svg {
         grid-template-columns:minmax(0,1fr) 128px;
         gap:6px;
     }
-    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas .pdf-aro .dji-gauge__svg {
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--tres-columnas .pdf-aro .djibr-gauge__svg {
         width:105px;
         height:105px;
     }
@@ -2238,7 +2238,7 @@ body.pdf:has(.pdf-cuadros--tarjetas) .pdf-tendencia__svg {
         width:min(100%,480px);
         gap:6px;
     }
-    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) .pdf-aro .dji-gauge__svg {
+    body.pdf:has(.pdf-cuadros--tarjetas) .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese) .pdf-aro .djibr-gauge__svg {
         width:105px;
         height:105px;
     }
@@ -2257,14 +2257,14 @@ body.pdf:has(.pdf-cuadros--tarjetas)
 }
 body.pdf:has(.pdf-cuadros--tarjetas)
 .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese)
-> .pdf-resumen-visual > .pdf-aro .dji-gauge__svg {
+> .pdf-resumen-visual > .pdf-aro .djibr-gauge__svg {
     width:120px;
     height:120px;
 }
 @media print {
     body.pdf:has(.pdf-cuadros--tarjetas)
     .pdf-evaluacion-resumen--sin-isci:is(.pdf-evaluacion-resumen--periodica,.pdf-evaluacion-resumen--cese)
-    > .pdf-resumen-visual > .pdf-aro .dji-gauge__svg {
+    > .pdf-resumen-visual > .pdf-aro .djibr-gauge__svg {
         width:105px;
         height:105px;
     }

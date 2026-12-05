@@ -2,7 +2,7 @@
 
 @section('contenido')
     {{-- F09: homologado fielmente con ISCI Inicio: cinco columnas y clases originales. --}}
-    <section class="isci-inicio-web-cabecera" aria-label="Encabezado Seguimiento DJI">
+    <section class="isci-inicio-web-cabecera" aria-label="Encabezado Seguimiento DJIBR">
         <h1>{{ $titulo }}</h1>
         @if ($subtitulo)<h2>{{ $subtitulo }}</h2>@endif
     </section>
@@ -14,7 +14,7 @@
                 <th scope="col" class="isci-col-nombre"><span>Nombres y Apellidos</span></th>
                 <th scope="col" class="isci-col-dni"><span>DNI</span></th>
                 <th scope="col" class="isci-col-organo"><span>Órgano o Unidad Orgánica</span><span>(Cargo)</span></th>
-                <th scope="col" class="isci-col-inicio"><span>{{ $tipo->oportunidad() === \App\Dji\Calc\Oportunidad::CESE ? 'Fecha de Cese' : 'Fecha Inicio en el' }}</span>@if ($tipo->oportunidad() !== \App\Dji\Calc\Oportunidad::CESE)<span>Cargo</span>@endif</th>
+                <th scope="col" class="isci-col-inicio"><span>{{ $tipo->oportunidad() === \App\Djibr\Calc\Oportunidad::CESE ? 'Fecha de Cese' : 'Fecha Inicio en el' }}</span>@if ($tipo->oportunidad() !== \App\Djibr\Calc\Oportunidad::CESE)<span>Cargo</span>@endif</th>
             </tr>
         </thead>
         <tbody>
@@ -36,7 +36,7 @@
                         <span>{{ $sinOrgano ? '-' : $nombreOrgano }}</span>
                         <span>{{ $sinCargo ? '-' : '(' . $cargoVisible . ')' }}</span>
                     </td>
-                    <td>{{ $tipo->oportunidad() === \App\Dji\Calc\Oportunidad::CESE ? ($fila['cese'] ?? '-') : ($fila['inicio'] ?? '-') }}</td>
+                    <td>{{ $tipo->oportunidad() === \App\Djibr\Calc\Oportunidad::CESE ? ($fila['cese'] ?? '-') : ($fila['inicio'] ?? '-') }}</td>
                 </tr>
             @empty
                 <tr><td colspan="5">No hay registros.</td></tr>

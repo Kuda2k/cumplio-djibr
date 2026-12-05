@@ -116,7 +116,7 @@ class SeguridadTest extends TestCase
     #[DataProvider('ancestros')]
     public function test_frame_ancestors_se_normaliza_y_no_admite_inyecciones(string $configurado, string $esperado): void
     {
-        config(['dji.frame_ancestors' => $configurado]);
+        config(['djibr.frame_ancestors' => $configurado]);
 
         $this->assertStringContainsString("frame-ancestors {$esperado}; base-uri 'none'", SecurityHeaders::csp());
         $this->assertSame(1, substr_count(SecurityHeaders::csp(), 'frame-ancestors'));
@@ -158,7 +158,7 @@ class SeguridadTest extends TestCase
 
         foreach ($casos as [$codigo, $testid, $titulo]) {
             $this->withSession($this->sesion())->get("/_prueba/{$codigo}")
-                ->assertStatus($codigo)->assertSee('data-testid="'.$testid.'"', false)->assertSee($titulo)->assertSee('dji-mensaje', false)
+                ->assertStatus($codigo)->assertSee('data-testid="'.$testid.'"', false)->assertSee($titulo)->assertSee('djibr-mensaje', false)
                 ->assertHeader('Content-Security-Policy', self::CSP);
         }
 
@@ -200,7 +200,7 @@ class SeguridadTest extends TestCase
         $ruta = $this->logTemporal();
 
         try {
-            DB::select("select * from dji_registros where dni = '90000444' and nombre = 'GARCIA VILLANUEVA' and columna_que_no_existe = 1");
+            DB::select("select * from djibr_registros where dni = '90000444' and nombre = 'GARCIA VILLANUEVA' and columna_que_no_existe = 1");
         } catch (\Throwable $e) {
             report($e);
         }
@@ -217,7 +217,7 @@ class SeguridadTest extends TestCase
         $ruta = $this->logTemporal();
         Storage::fake('local');
         $this->seed(FeriadosSeeder::class);
-        $this->artisan('dji:demo')->assertExitCode(0);
+        $this->artisan('djibr:demo')->assertExitCode(0);
 
         $log = $this->leer($ruta);
         $auditoria = json_encode(Auditoria::all()->toArray(), JSON_UNESCAPED_UNICODE);
@@ -250,7 +250,7 @@ class SeguridadTest extends TestCase
         $this->assertStringNotContainsString($cuerpo, $auditoria);
         $this->assertStringNotContainsString('Ana Titular', $auditoria);
         $this->assertStringNotContainsString($cuerpo, $this->leer($ruta));
-        $this->assertSame(1, DB::table('dji_tickets_usados')->count(), 'solo el jti');
+        $this->assertSame(1, DB::table('djibr_tickets_usados')->count(), 'solo el jti');
     }
 
     public function test_la_entrada_limita_los_intentos_por_ip(): void

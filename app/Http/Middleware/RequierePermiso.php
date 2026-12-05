@@ -2,8 +2,8 @@
 
 namespace App\Http\Middleware;
 
-use App\Dji\Core\ContextoSesion;
-use App\Dji\Core\DjiPermissions;
+use App\Djibr\Core\ContextoSesion;
+use App\Djibr\Core\DjibrPermissions;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,7 +16,7 @@ class RequierePermiso
 {
     public function handle(Request $request, Closure $next, string $permiso): Response
     {
-        abort_unless(DjiPermissions::desde(ContextoSesion::ctx())->puede($permiso), 403);
+        abort_unless(DjibrPermissions::desde(ContextoSesion::ctx())->puede($permiso), 403);
 
         return $next($request);
     }

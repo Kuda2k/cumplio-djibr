@@ -42,52 +42,52 @@ Route::get('/reportes/{anio}/{tipo}/vista', [ReporteController::class, 'preview'
 Route::post('/salir', [SesionController::class, 'salir'])->withoutMiddleware(EnsureCoreSession::class)->name('salir');
 
 // SSO de la Administración central: no exige entidad ni usa sesión Web Usuario.
-Route::get('/administracion/ingreso', \App\Http\Controllers\Dji\AdminIngresoController::class)
-    ->name('dji.admin.ingreso');
+Route::get('/administracion/ingreso', \App\Http\Controllers\Djibr\AdminIngresoController::class)
+    ->name('djibr.admin.ingreso');
 
-// Administración DJI: ruta separada del Web Usuario, posterior al SSO de sesión.
+// Administración DJIBR: ruta separada del Web Usuario, posterior al SSO de sesión.
 // Solo permiso «administrar» del CORE o vista demo local explícita (sin acciones de escritura).
-Route::get('/adm', \App\Http\Controllers\Dji\AdminDashboardController::class)
-    ->middleware(\App\Http\Middleware\AdminDjiAccess::class)
-    ->name('dji.admin.dashboard');
+Route::get('/adm', \App\Http\Controllers\Djibr\AdminDashboardController::class)
+    ->middleware(\App\Http\Middleware\AdminDjibrAccess::class)
+    ->name('djibr.admin.dashboard');
 
 // Compatibilidad para enlaces administrativos antiguos; el acceso sigue protegido.
-Route::redirect('/administracion', '/adm', 302)->name('dji.admin.legacy');
+Route::redirect('/administracion', '/adm', 302)->name('djibr.admin.legacy');
 
-// Modelo Operativo DJI: CRUD aislado y exclusivamente administrativo.
+// Modelo Operativo DJIBR: CRUD aislado y exclusivamente administrativo.
 // No comparte sesiones ni permisos con Web Usuario.
 Route::prefix('administracion/modelo-operativo')
-    ->name('dji.modelos.')
-    ->middleware([\App\Http\Middleware\AdminDjiAccess::class, 'throttle:60,1'])
+    ->name('djibr.modelos.')
+    ->middleware([\App\Http\Middleware\AdminDjibrAccess::class, 'throttle:60,1'])
     ->group(function () {
-        Route::get('/', [\App\Http\Controllers\Dji\ModeloOperativoController::class, 'index'])->name('index');
-        Route::post('/', [\App\Http\Controllers\Dji\ModeloOperativoController::class, 'store'])->name('store');
-        Route::put('/{modelo}', [\App\Http\Controllers\Dji\ModeloOperativoController::class, 'update'])
+        Route::get('/', [\App\Http\Controllers\Djibr\ModeloOperativoController::class, 'index'])->name('index');
+        Route::post('/', [\App\Http\Controllers\Djibr\ModeloOperativoController::class, 'store'])->name('store');
+        Route::put('/{modelo}', [\App\Http\Controllers\Djibr\ModeloOperativoController::class, 'update'])
             ->whereNumber('modelo')->name('update');
-        Route::delete('/{modelo}', [\App\Http\Controllers\Dji\ModeloOperativoController::class, 'destroy'])
+        Route::delete('/{modelo}', [\App\Http\Controllers\Djibr\ModeloOperativoController::class, 'destroy'])
             ->whereNumber('modelo')->name('destroy');
     });
 
-// Feriados Nacionales DJI: Administración central; sin entidad activa y sin modificar el Modelo Operativo.
+// Feriados Nacionales DJIBR: Administración central; sin entidad activa y sin modificar el Modelo Operativo.
 // El calendario de las entidades hereda estas fechas por entidad_id NULL.
 Route::prefix('administracion/feriados-nacionales')
-    ->name('dji.feriados-nacionales.')
-    ->middleware([\App\Http\Middleware\AdminDjiAccess::class, 'throttle:60,1'])
+    ->name('djibr.feriados-nacionales.')
+    ->middleware([\App\Http\Middleware\AdminDjibrAccess::class, 'throttle:60,1'])
     ->group(function () {
-        Route::get('/', [\App\Http\Controllers\Dji\FeriadosNacionalesController::class, 'index'])->name('index');
-        Route::get('/crear', [\App\Http\Controllers\Dji\FeriadosNacionalesController::class, 'crear'])->name('crear');
-        Route::post('/anios', [\App\Http\Controllers\Dji\FeriadosNacionalesController::class, 'crearAnio'])->name('crear-anio');
-        Route::get('/anios/{anio}', [\App\Http\Controllers\Dji\FeriadosNacionalesController::class, 'anio'])
+        Route::get('/', [\App\Http\Controllers\Djibr\FeriadosNacionalesController::class, 'index'])->name('index');
+        Route::get('/crear', [\App\Http\Controllers\Djibr\FeriadosNacionalesController::class, 'crear'])->name('crear');
+        Route::post('/anios', [\App\Http\Controllers\Djibr\FeriadosNacionalesController::class, 'crearAnio'])->name('crear-anio');
+        Route::get('/anios/{anio}', [\App\Http\Controllers\Djibr\FeriadosNacionalesController::class, 'anio'])
             ->where('anio', '[0-9]{4}')->name('anio');
-        Route::post('/anios/{anio}/guardar', [\App\Http\Controllers\Dji\FeriadosNacionalesController::class, 'guardarAnio'])
+        Route::post('/anios/{anio}/guardar', [\App\Http\Controllers\Djibr\FeriadosNacionalesController::class, 'guardarAnio'])
             ->where('anio', '[0-9]{4}')->name('guardar-anio');
-        Route::post('/', [\App\Http\Controllers\Dji\FeriadosNacionalesController::class, 'store'])->name('store');
-        Route::put('/{feriado}', [\App\Http\Controllers\Dji\FeriadosNacionalesController::class, 'update'])->whereNumber('feriado')->name('update');
-        Route::delete('/{feriado}', [\App\Http\Controllers\Dji\FeriadosNacionalesController::class, 'destroy'])->whereNumber('feriado')->name('destroy');
-        Route::post('/importar', [\App\Http\Controllers\Dji\FeriadosNacionalesController::class, 'import'])->name('import');
+        Route::post('/', [\App\Http\Controllers\Djibr\FeriadosNacionalesController::class, 'store'])->name('store');
+        Route::put('/{feriado}', [\App\Http\Controllers\Djibr\FeriadosNacionalesController::class, 'update'])->whereNumber('feriado')->name('update');
+        Route::delete('/{feriado}', [\App\Http\Controllers\Djibr\FeriadosNacionalesController::class, 'destroy'])->whereNumber('feriado')->name('destroy');
+        Route::post('/importar', [\App\Http\Controllers\Djibr\FeriadosNacionalesController::class, 'import'])->name('import');
     });
 
-// F41B: Directorio institucional DJI, exclusivamente lectura hasta validar el servicio OyUO de CORE.
+// F41B: Directorio institucional DJIBR, exclusivamente lectura hasta validar el servicio OyUO de CORE.
 Route::get('/data/oyuo', [\App\Http\Controllers\SujetosOyuoController::class, 'index'])
     ->middleware('permiso:consultar')->name('data.oyuo');
 

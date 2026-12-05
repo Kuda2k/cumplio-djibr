@@ -2,16 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use App\Dji\Core\AniosHabilitadosResolver;
-use App\Dji\Core\AuditoriaService;
-use App\Dji\Core\ContextoSesion;
-use App\Dji\Core\CoreContext;
-use App\Dji\Data\ResultadoCargaVM;
-use App\Dji\Import\CargaExistenteException;
-use App\Dji\Import\CargaImporter;
-use App\Dji\Import\InvalidReportException;
-use App\Dji\Import\ValidaArchivo;
-use App\Dji\Support\FechaEs;
+use App\Djibr\Core\AniosHabilitadosResolver;
+use App\Djibr\Core\AuditoriaService;
+use App\Djibr\Core\ContextoSesion;
+use App\Djibr\Core\CoreContext;
+use App\Djibr\Data\ResultadoCargaVM;
+use App\Djibr\Import\CargaExistenteException;
+use App\Djibr\Import\CargaImporter;
+use App\Djibr\Import\InvalidReportException;
+use App\Djibr\Import\ValidaArchivo;
+use App\Djibr\Support\FechaEs;
 use App\Models\Carga;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -97,7 +97,7 @@ class CargaController extends Controller
      */
     private function guardar(Request $request, callable $operacion, int $anio, bool $exigeArchivo): RedirectResponse|Response
     {
-        // La redirección debe permanecer en el origen HTTPS del iframe DJI.
+        // La redirección debe permanecer en el origen HTTPS del iframe DJIBR.
         $destino = route('data', ['anio' => $anio, 'tab' => 'cargas'], false);
 
         try {

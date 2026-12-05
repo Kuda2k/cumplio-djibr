@@ -1,0 +1,106 @@
+.djibr-mo-main{min-width:0;overflow:hidden;border-radius:20px 20px 0 0;border:1px solid rgba(125,211,252,.55);background:#e7eef2;color:#07314f;box-shadow:0 24px 52px rgba(0,0,0,.36)}
+    .djibr-mo-head{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;color:#fff;background:linear-gradient(180deg,#0b5f8a 0%,#05a8df 46%,#063956 100%)}
+    .djibr-mo-head h2{margin:0;font-size:24px;font-weight:900}.djibr-mo-head p{margin:6px 0 0;color:#e8fbff;font-size:12px}
+    .djibr-mo-content{padding:16px;background:#fff}.djibr-mo-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.djibr-mo-toolbar h3{margin:0;color:#07314f;font-size:18px;font-weight:900}
+    .djibr-mo-btn{min-height:36px;padding:0 17px;border:0;border-radius:999px;cursor:pointer;font-size:11px;font-weight:700;white-space:nowrap}.djibr-mo-btn--primary{color:#fff;background:linear-gradient(180deg,#38bdf8 0%,#0b6fa4 58%,#074464 100%);box-shadow:0 9px 20px rgba(2,132,199,.24)}.djibr-mo-btn--light{color:#075985;background:#fff;border:1px solid #cfe0e8}.djibr-mo-btn--muted{color:#486a7e;background:#eef5f8;border:1px solid #d4e3eb}.djibr-mo-btn:disabled{opacity:.48;cursor:not-allowed}
+    .djibr-mo-table-wrap{overflow:auto;border:1px solid #d7e4eb;border-radius:14px;background:#fff}.djibr-mo-table{width:100%;min-width:900px;border-collapse:collapse;table-layout:fixed}
+    .djibr-mo-table th{height:44px;padding:8px 10px;background:#e8f2f7;color:#174c67;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;text-align:center;line-height:1.05}.djibr-mo-table td{min-height:72px;padding:12px 10px;border-top:1px solid #e4edf2;color:#173f55;font-size:12px;vertical-align:middle}
+    .djibr-mo-table .col-id{width:70px;text-align:center}.djibr-mo-table .col-years{width:120px;text-align:center}.djibr-mo-table .col-periods{width:180px;text-align:center}.djibr-mo-table .col-entity{width:220px;text-align:center}.djibr-mo-table .col-name{width:auto;text-align:center}.djibr-mo-table .col-actions{width:110px;text-align:center}
+    .djibr-mo-id{display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:600}.djibr-mo-years,.djibr-mo-periods,.djibr-mo-entity,.djibr-mo-name{display:grid;place-items:center;min-height:48px;text-align:center}.djibr-mo-periods{gap:3px;line-height:1.15}.djibr-mo-entity strong,.djibr-mo-name strong{font-weight:600;color:#07314f}.djibr-mo-entity small{margin-top:3px;color:#567488;font-size:10px}.djibr-mo-name strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    .djibr-mo-actions{display:flex;align-items:center;justify-content:center;gap:8px}.djibr-mo-icon{width:34px;height:34px;display:inline-grid;place-items:center;border:1px solid #d4e3eb;border-radius:50%;background:#fff;color:#075985;cursor:pointer;box-shadow:0 5px 12px rgba(7,49,79,.07)}.djibr-mo-icon:hover{border-color:#6bc8e8;background:#f0fbff}.djibr-mo-icon--danger{color:#d13b49;border-color:#f0c7cd}.djibr-mo-icon--danger:hover{background:#fff3f4;border-color:#e797a2}
+    .djibr-mo-empty{padding:28px!important;text-align:center!important;color:#6b8391!important}.djibr-mo-pager{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:10px 0 0;color:#486a7e;font-size:11px}.djibr-mo-page{min-width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:1px solid #d4e3eb;background:#fff;color:#075985}.djibr-mo-page.is-active{color:#fff;border-color:transparent;background:linear-gradient(180deg,#22b9ee,#076d9c 65%,#054666)}
+    .djibr-mo-modal[hidden]{display:none!important}.djibr-mo-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(2,19,30,.76);backdrop-filter:blur(3px)}
+    .djibr-mo-dialog{width:min(1160px,96vw);max-height:92vh;overflow:auto;border:1px solid rgba(125,211,252,.62);border-radius:18px;background:#e7eef2;box-shadow:0 30px 90px rgba(0,0,0,.50)}
+    .djibr-mo-dialog-head{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;color:#fff;background:linear-gradient(180deg,#0b5f8a 0%,#05a8df 46%,#063956 100%)}.djibr-mo-dialog-head h3{margin:0;font-size:21px;font-weight:900}.djibr-mo-dialog-actions{display:flex;align-items:center;gap:10px}
+    .djibr-mo-form{padding:16px}.djibr-mo-card{padding:16px;border:1px solid rgba(7,49,79,.10);border-radius:16px;background:#fff;box-shadow:0 12px 24px rgba(3,27,44,.08)}.djibr-mo-card h4{margin:0 0 12px;color:#07314f;font-size:17px;font-weight:900}
+    .djibr-mo-field{display:grid;gap:6px;min-width:0}.djibr-mo-field label{color:#31596f;font-size:10px;font-weight:500;letter-spacing:.04em}.djibr-mo-field input,.djibr-mo-field select{width:100%;height:40px;padding:0 11px;border:1px solid #cfdfe7;border-radius:10px;background:#fff;color:#092f48;font-size:12px;outline:0}.djibr-mo-field input:focus,.djibr-mo-field select:focus{border-color:#29add8;box-shadow:0 0 0 3px rgba(41,173,216,.12)}
+    .djibr-mo-denomination{margin-bottom:12px}
+    .djibr-mo-period-row{display:grid;grid-template-columns:minmax(160px,1fr) minmax(160px,1fr) 120px minmax(150px,1fr) minmax(150px,1fr) 190px;gap:10px;align-items:end}
+    .djibr-mo-period-actions{display:grid;grid-template-columns:1fr;gap:8px}.djibr-mo-period-actions.is-editing{grid-template-columns:1fr 1fr}.djibr-mo-period-actions .djibr-mo-btn{width:100%;padding:0 12px}
+    .djibr-mo-period-box{margin-top:12px;padding:10px;border:1px solid #8ed7f4;border-radius:13px;background:#edf9fe}.djibr-mo-period-box-title{margin:0 0 8px;color:#083c5e;font-size:12px;font-weight:700}.djibr-mo-period-row-editing{background:#f4fbfe}
+    .djibr-mo-message{display:none;margin-bottom:10px;padding:10px 12px;border-radius:10px;font-size:11px;font-weight:600}.djibr-mo-message.show{display:block}.djibr-mo-message.ok{color:#087a4b;background:#e2f7ec;border:1px solid #9edebc}.djibr-mo-message.error{color:#aa2828;background:#fff0f0;border:1px solid #efbbbb}
+    /* En la portada se utilizan botones; el Modelo Operativo usa enlaces reales
+       para navegar entre rutas. Ambos deben tener la misma identidad visual. */
+    .compliance-admin-nav > a.djibr-mo-nav-link {
+        display: flex;
+        width: 100%;
+        min-height: 42px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 14px;
+        border: 1px solid rgba(125, 211, 252, .18);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .055);
+        color: #ffffff;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 13px;
+        font-weight: 900;
+        line-height: 1.2;
+        text-align: left;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform .18s ease, border-color .18s ease,
+                    background .18s ease, box-shadow .18s ease;
+    }
+    .compliance-admin-nav > a.djibr-mo-nav-link:visited {
+        color: #ffffff;
+        text-decoration: none;
+    }
+    .compliance-admin-nav > a.djibr-mo-nav-link:hover,
+    .compliance-admin-nav > a.djibr-mo-nav-link.is-active {
+        transform: translateY(-1px);
+        border-color: rgba(34, 211, 238, .62);
+        background: rgba(14, 116, 144, .30);
+        color: #ffffff;
+        text-decoration: none;
+        box-shadow: 0 10px 20px rgba(8, 145, 178, .13);
+    }
+    .compliance-admin-nav > a.djibr-mo-nav-link:focus-visible {
+        outline: 2px solid #67e8f9;
+        outline-offset: 3px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .compliance-admin-nav > a.djibr-mo-nav-link { transition: none; }
+    }
+    @media(max-width:1180px){.djibr-mo-period-row{grid-template-columns:1fr 1fr 120px}.djibr-mo-period-actions,.djibr-mo-period-actions.is-editing{grid-template-columns:1fr 1fr}}
+
+    /* Selector institucional de fechas DJIBR; conserva los valores ISO usados por Laravel. */
+    .djibr-mo-date-field .djibr-mo-date-trigger{width:100%;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 11px;border:1px solid #cfdfe7;border-radius:10px;background:#fff;color:#486a7e;font-family:inherit;font-size:12px;font-weight:600;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+    .djibr-mo-date-field .djibr-mo-date-trigger:hover{border-color:#59bfe4;background:#f5fcff}
+    .djibr-mo-date-field .djibr-mo-date-trigger:focus-visible,.djibr-mo-date-field .djibr-mo-date-trigger[aria-expanded="true"]{outline:0;border-color:#0b8cbe;box-shadow:0 0 0 3px rgba(41,173,216,.18)}
+    .djibr-mo-date-field .djibr-mo-date-trigger.has-value{color:#0b3852}
+    .djibr-mo-date-trigger svg{width:18px;height:18px;flex:none;color:#087ca8}
+    .djibr-mo-calendar[hidden]{display:none!important}
+    .djibr-mo-calendar{position:fixed;z-index:1200;width:min(330px,calc(100vw - 24px));padding:13px;border:1px solid #a8d5e9;border-radius:16px;background:#fff;color:#0a344c;box-shadow:0 22px 65px rgba(0,28,48,.32);font:13px/1.35 Arial,Helvetica,sans-serif}
+    .djibr-mo-calendar-head{display:flex;align-items:center;gap:6px;margin-bottom:13px}
+    .djibr-mo-calendar-nav{width:33px;height:34px;flex:none;border:1px solid #d1e4ec;border-radius:9px;background:#f3fbff;color:#0b719a;font-size:19px;cursor:pointer}
+    .djibr-mo-calendar-nav:hover,.djibr-mo-calendar-action:hover{background:#dff3fb}
+    .djibr-mo-calendar-nav:disabled{opacity:.35;cursor:not-allowed}
+    .djibr-mo-calendar-select{min-width:0;flex:1;height:34px;padding:0 5px;border:1px solid #d1e4ec;border-radius:8px;background:#fff;color:#073b58;font-weight:700;font-size:12px}
+    .djibr-mo-calendar-select.year{flex:0 0 80px}
+    .djibr-mo-calendar-week,.djibr-mo-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+    .djibr-mo-calendar-week{margin-bottom:6px}.djibr-mo-calendar-week span{padding:5px 0;color:#647e8c;font-size:11px;font-weight:700}
+    .djibr-mo-calendar-day{aspect-ratio:1;min-height:36px;border:1px solid transparent;border-radius:10px;background:transparent;color:#103d54;font-weight:700;font-size:12px;cursor:pointer}
+    .djibr-mo-calendar-day.is-outside{color:#95aeba}.djibr-mo-calendar-day.is-today{border-color:#21a5ce;color:#0475a8}
+    .djibr-mo-calendar-day.is-selected{background:#087fab;color:#fff;box-shadow:0 4px 12px rgba(5,120,161,.28)}
+    .djibr-mo-calendar-day:hover:not(.is-selected){background:#e5f6fd}
+    .djibr-mo-calendar-day:focus-visible,.djibr-mo-calendar-select:focus-visible,.djibr-mo-calendar-action:focus-visible{outline:2px solid #0b8cbe;outline-offset:1px}
+    .djibr-mo-calendar-footer{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #e0eef4}
+    .djibr-mo-calendar-action{padding:7px 10px;border:1px solid #c5deea;border-radius:9px;background:#f5fbfe;color:#086f95;font-size:12px;font-weight:700;cursor:pointer}
+    .djibr-mo-calendar-hint{color:#718d9e;font-size:11px;align-self:center}
+    @media(max-width:680px){.djibr-mo-calendar{padding:10px}.djibr-mo-calendar-day{min-height:33px}.djibr-mo-period-row{grid-template-columns:1fr 1fr}}
+
+/* Períodos: una línea por año, con anchura suficiente y legibilidad institucional. */
+.djibr-mo-table .col-periods{width:315px;text-align:center}
+.djibr-mo-periods{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:48px}
+.djibr-mo-period-range{white-space:nowrap;display:block;font-size:12px;font-weight:700;line-height:1.6;color:#103d54;font-variant-numeric:tabular-nums}
+.djibr-mo-period-range + .djibr-mo-period-range{padding-top:4px;border-top:1px solid #e5eff4}
+.djibr-mo-table .col-entity{width:185px}
+.djibr-mo-table .col-years{width:108px}
+.djibr-mo-table .col-actions{width:105px}
+.djibr-mo-period-cell{text-align:center}
+.djibr-mo-delete-dialog{width:min(560px,94vw)}
+.djibr-mo-delete-description{margin:0;color:#31596f;font-size:13px;line-height:1.55}
+.djibr-mo-delete-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+@media(max-width:1020px){.djibr-mo-table{min-width:1020px}}

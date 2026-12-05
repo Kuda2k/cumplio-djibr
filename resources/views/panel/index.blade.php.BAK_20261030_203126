@@ -1,53 +1,53 @@
 @extends('layouts.shell')
 
 @section('contenido')
-@if(session('dji.embedded', false) === true)
+@if(session('djibr.embedded', false) === true)
     @php
-        $djiCtx = \App\Dji\Core\ContextoSesion::ctx();
-        $djiDatos = $panel->entidad;
-        $djiEstado = $panel->porEstado;
-        $djiTotalEstados = $djiEstado->total();
-        $djiEstados = [
-            ['clave' => 'presentado', 'nombre' => 'Presentado', 'valor' => $djiEstado->n(\App\Dji\Calc\Estado::PRESENTADO)],
-            ['clave' => 'tardia', 'nombre' => 'Presentación tardía', 'valor' => $djiEstado->n(\App\Dji\Calc\Estado::PRESENTACION_TARDIA)],
-            ['clave' => 'no-presentado', 'nombre' => 'No presentado', 'valor' => $djiEstado->n(\App\Dji\Calc\Estado::NO_PRESENTADO)],
+        $djibrCtx = \App\Djibr\Core\ContextoSesion::ctx();
+        $djibrDatos = $panel->entidad;
+        $djibrEstado = $panel->porEstado;
+        $djibrTotalEstados = $djibrEstado->total();
+        $djibrEstados = [
+            ['clave' => 'presentado', 'nombre' => 'Presentado', 'valor' => $djibrEstado->n(\App\Djibr\Calc\Estado::PRESENTADO)],
+            ['clave' => 'tardia', 'nombre' => 'Presentación tardía', 'valor' => $djibrEstado->n(\App\Djibr\Calc\Estado::PRESENTACION_TARDIA)],
+            ['clave' => 'no-presentado', 'nombre' => 'No presentado', 'valor' => $djibrEstado->n(\App\Djibr\Calc\Estado::NO_PRESENTADO)],
         ];
-        // Logo desde ticket firmado por CORE, igual que GIA. El caché DJI queda como alternativa.
-        $djiLogoFirmado = trim((string) ($djiCtx['entidad_logo_url'] ?? ''));
-        $djiLogoHost = strtolower((string) (parse_url($djiLogoFirmado, PHP_URL_HOST) ?: ''));
-        $djiLogoValido = str_starts_with($djiLogoFirmado, 'https://')
-            && $djiLogoHost === (app()->environment('local') ? 'core.test' : (string) (parse_url((string) config('dji.core.portal_url'), PHP_URL_HOST) ?: ''));
-        $djiLogo = $djiLogoValido ? $djiLogoFirmado : ($djiDatos->logoPropio ? route('logo') : null);
-        $djiModeloNombre = trim((string) ($djiCtx['modelo_operativo_nombre'] ?? ''));
-        $djiNombreOperador = trim((string) ($djiCtx['operador'] ?? $djiDatos->operador));
-        $djiFilasInstitucion = [
-            ['Entidad', $djiDatos->nombre],
-            ['Titular', $djiDatos->titular],
-            ['Funcionario Resp.', $djiDatos->funcionarioResponsable],
-            ['Operador', $djiNombreOperador !== '' ? $djiNombreOperador : '—'],
+        // Logo desde ticket firmado por CORE, igual que GIA. El caché DJIBR queda como alternativa.
+        $djibrLogoFirmado = trim((string) ($djibrCtx['entidad_logo_url'] ?? ''));
+        $djibrLogoHost = strtolower((string) (parse_url($djibrLogoFirmado, PHP_URL_HOST) ?: ''));
+        $djibrLogoValido = str_starts_with($djibrLogoFirmado, 'https://')
+            && $djibrLogoHost === (app()->environment('local') ? 'core.test' : (string) (parse_url((string) config('djibr.core.portal_url'), PHP_URL_HOST) ?: ''));
+        $djibrLogo = $djibrLogoValido ? $djibrLogoFirmado : ($djibrDatos->logoPropio ? route('logo') : null);
+        $djibrModeloNombre = trim((string) ($djibrCtx['modelo_operativo_nombre'] ?? ''));
+        $djibrNombreOperador = trim((string) ($djibrCtx['operador'] ?? $djibrDatos->operador));
+        $djibrFilasInstitucion = [
+            ['Entidad', $djibrDatos->nombre],
+            ['Titular', $djibrDatos->titular],
+            ['Funcionario Resp.', $djibrDatos->funcionarioResponsable],
+            ['Operador', $djibrNombreOperador !== '' ? $djibrNombreOperador : '—'],
         ];
-        $djiMaxAnual = max([1, ...array_map(fn ($bloque) => (int) $bloque->total, $panel->bloques)]);
-        $djiMaxEstado = max(1, ...array_map(fn ($e) => (int) $e['valor'], $djiEstados));
+        $djibrMaxAnual = max([1, ...array_map(fn ($bloque) => (int) $bloque->total, $panel->bloques)]);
+        $djibrMaxEstado = max(1, ...array_map(fn ($e) => (int) $e['valor'], $djibrEstados));
         // PanelService ya limita los bloques a 5 años habilitados. Ningún año de demostración se agrega aquí.
     @endphp
-    <div class="dji-gia" data-dji-gia-root data-testid="dji-panel-embebido">
-        <section class="dji-gia__institucion" aria-label="Información institucional y gráficos DJI">
-            <div class="dji-gia__identidad">
-                <dl class="dji-gia__datos">
-                    @foreach($djiFilasInstitucion as $dato)
+    <div class="djibr-gia" data-djibr-gia-root data-testid="djibr-panel-embebido">
+        <section class="djibr-gia__institucion" aria-label="Información institucional y gráficos DJIBR">
+            <div class="djibr-gia__identidad">
+                <dl class="djibr-gia__datos">
+                    @foreach($djibrFilasInstitucion as $dato)
                         @php([$campo, $valor] = $dato)
-                        <div class="dji-gia__dato"><dt>{{ $campo }}</dt><dd>{{ $valor !== '' ? $valor : '—' }}</dd></div>
+                        <div class="djibr-gia__dato"><dt>{{ $campo }}</dt><dd>{{ $valor !== '' ? $valor : '—' }}</dd></div>
                     @endforeach
                 </dl>
             </div>
 
-            <article class="dji-gia__chart" aria-label="Gráfico 1: DJI por estado">
-                <div class="dji-gia__chart-head"><div><span>Gráfico 1</span><strong>DJI por estado · {{ $panel->anio }}</strong></div><b>{{ $djiTotalEstados }}</b></div>
-                <svg class="dji-gia__bar-chart" viewBox="0 0 330 148" role="img" aria-label="Estados de DJI del año {{ $panel->anio }}">
-                    <line x1="8" y1="119" x2="325" y2="119" class="dji-gia__chart-axis" />
-                    @foreach($djiEstados as $i => $estado)
+            <article class="djibr-gia__chart" aria-label="Gráfico 1: DJIBR por estado">
+                <div class="djibr-gia__chart-head"><div><span>Gráfico 1</span><strong>DJIBR por estado · {{ $panel->anio }}</strong></div><b>{{ $djibrTotalEstados }}</b></div>
+                <svg class="djibr-gia__bar-chart" viewBox="0 0 330 148" role="img" aria-label="Estados de DJIBR del año {{ $panel->anio }}">
+                    <line x1="8" y1="119" x2="325" y2="119" class="djibr-gia__chart-axis" />
+                    @foreach($djibrEstados as $i => $estado)
                         @php
-                            $barHeight = (int) round(89 * (int) $estado['valor'] / $djiMaxEstado);
+                            $barHeight = (int) round(89 * (int) $estado['valor'] / $djibrMaxEstado);
                             $barX = 38 + $i * 105;
                             $estadoAbreviado = match ($estado['clave']) {
                                 'tardia' => 'Tardía',
@@ -55,106 +55,106 @@
                                 default => 'Presentado',
                             };
                         @endphp
-                        <rect class="dji-gia__chart-bar" x="{{ $barX }}" y="{{ 119 - $barHeight }}" width="36" height="{{ $barHeight }}" rx="2" />
-                        <text class="dji-gia__chart-number" x="{{ $barX + 18 }}" y="{{ max(15, 114 - $barHeight) }}" text-anchor="middle">{{ $estado['valor'] }}</text>
-                        <text class="dji-gia__chart-caption" x="{{ $barX + 18 }}" y="137" text-anchor="middle">{{ $estadoAbreviado }}</text>
+                        <rect class="djibr-gia__chart-bar" x="{{ $barX }}" y="{{ 119 - $barHeight }}" width="36" height="{{ $barHeight }}" rx="2" />
+                        <text class="djibr-gia__chart-number" x="{{ $barX + 18 }}" y="{{ max(15, 114 - $barHeight) }}" text-anchor="middle">{{ $estado['valor'] }}</text>
+                        <text class="djibr-gia__chart-caption" x="{{ $barX + 18 }}" y="137" text-anchor="middle">{{ $estadoAbreviado }}</text>
                     @endforeach
                 </svg>
             </article>
 
-            <article class="dji-gia__chart" aria-label="Gráfico 2: Registros DJI por año">
-                <div class="dji-gia__chart-head"><div><span>Gráfico 2</span><strong>Registros DJI por año</strong></div><b>{{ $panel->totalRegistros }}</b></div>
-                <svg class="dji-gia__bar-chart" viewBox="0 0 360 148" role="img" aria-label="Registros DJI por años habilitados">
-                    <line x1="8" y1="119" x2="355" y2="119" class="dji-gia__chart-axis" />
+            <article class="djibr-gia__chart" aria-label="Gráfico 2: Registros DJIBR por año">
+                <div class="djibr-gia__chart-head"><div><span>Gráfico 2</span><strong>Registros DJIBR por año</strong></div><b>{{ $panel->totalRegistros }}</b></div>
+                <svg class="djibr-gia__bar-chart" viewBox="0 0 360 148" role="img" aria-label="Registros DJIBR por años habilitados">
+                    <line x1="8" y1="119" x2="355" y2="119" class="djibr-gia__chart-axis" />
                     @foreach($panel->bloques as $i => $bloque)
                         @php
-                            $barHeight = (int) round(89 * $bloque->total / $djiMaxAnual);
+                            $barHeight = (int) round(89 * $bloque->total / $djibrMaxAnual);
                             $barX = 14 + $i * 70;
                         @endphp
-                        <rect class="dji-gia__chart-bar" x="{{ $barX }}" y="{{ 119 - $barHeight }}" width="34" height="{{ $barHeight }}" rx="2" />
-                        <text class="dji-gia__chart-number" x="{{ $barX + 17 }}" y="{{ max(15, 114 - $barHeight) }}" text-anchor="middle">{{ $bloque->total }}</text>
-                        <text class="dji-gia__chart-caption" x="{{ $barX + 17 }}" y="137" text-anchor="middle">{{ $bloque->anio }}</text>
+                        <rect class="djibr-gia__chart-bar" x="{{ $barX }}" y="{{ 119 - $barHeight }}" width="34" height="{{ $barHeight }}" rx="2" />
+                        <text class="djibr-gia__chart-number" x="{{ $barX + 17 }}" y="{{ max(15, 114 - $barHeight) }}" text-anchor="middle">{{ $bloque->total }}</text>
+                        <text class="djibr-gia__chart-caption" x="{{ $barX + 17 }}" y="137" text-anchor="middle">{{ $bloque->anio }}</text>
                     @endforeach
                 </svg>
             </article>
 
-            <div class="dji-gia__escudo" aria-label="Identidad visual de la entidad">
-                @if($djiLogo)
-                    <img src="{{ $djiLogo }}" alt="Logo institucional de {{ $djiDatos->nombre }}" loading="eager" referrerpolicy="no-referrer" />
+            <div class="djibr-gia__escudo" aria-label="Identidad visual de la entidad">
+                @if($djibrLogo)
+                    <img src="{{ $djibrLogo }}" alt="Logo institucional de {{ $djibrDatos->nombre }}" loading="eager" referrerpolicy="no-referrer" />
                 @else
-                    <div class="dji-gia__escudo-pendiente" role="img" aria-label="Logo institucional no disponible">Logo institucional no disponible</div>
+                    <div class="djibr-gia__escudo-pendiente" role="img" aria-label="Logo institucional no disponible">Logo institucional no disponible</div>
                 @endif
             </div>
         </section>
 
-        <section class="dji-gia__funcional" aria-label="Reportes DJI por año habilitado">
-            <div class="dji-gia__anios" aria-label="Reportes y formularios por año" data-testid="bloques" data-years-count="{{ count($panel->bloques) }}" tabindex="0">
+        <section class="djibr-gia__funcional" aria-label="Reportes DJIBR por año habilitado">
+            <div class="djibr-gia__anios" aria-label="Reportes y formularios por año" data-testid="bloques" data-years-count="{{ count($panel->bloques) }}" tabindex="0">
                 @forelse($panel->bloques as $bloque)
-                    <section class="dji-gia__anio" aria-label="Año habilitado {{ $bloque->anio }}">
-                        <h2 class="dji-gia__anio-titulo"><a href="{{ route('data', ['anio' => $bloque->anio]) }}" title="Abrir Data del año {{ $bloque->anio }}" aria-label="Año {{ $bloque->anio }}, {{ $bloque->total }} registros; ir a Gestión de Data">{{ $bloque->anio }} ({{ $bloque->total }})</a></h2>
-                        <div class="dji-gia__anio-filas">
+                    <section class="djibr-gia__anio" aria-label="Año habilitado {{ $bloque->anio }}">
+                        <h2 class="djibr-gia__anio-titulo"><a href="{{ route('data', ['anio' => $bloque->anio]) }}" title="Abrir Data del año {{ $bloque->anio }}" aria-label="Año {{ $bloque->anio }}, {{ $bloque->total }} registros; ir a Gestión de Data">{{ $bloque->anio }} ({{ $bloque->total }})</a></h2>
+                        <div class="djibr-gia__anio-filas">
                             @foreach($bloque->filas as $fila)
                                 @php
                                     $op = $fila->op;
-                                    $djiPosiciones = collect($fila->botones)->keyBy('posicion');
+                                    $djibrPosiciones = collect($fila->botones)->keyBy('posicion');
                                 @endphp
-                                <div class="dji-gia__fila" data-oportunidad="{{ $op->slug() }}">
-                                    <div class="dji-gia__oportunidad">{{ $op->pestana() }}</div>
-                                    <div class="dji-gia__botones">
+                                <div class="djibr-gia__fila" data-oportunidad="{{ $op->slug() }}">
+                                    <div class="djibr-gia__oportunidad">{{ $op->pestana() }}</div>
+                                    <div class="djibr-gia__botones">
                                         @foreach(['izq','centro','der'] as $posicion)
-                                            @if($djiPosiciones->has($posicion))
-                                                @php($boton = $djiPosiciones->get($posicion))
-                                                <x-dji.report-button :boton="$boton" :tema="$op->slug()" :testid="'bloque-'.$bloque->anio.'-btn-'.$op->value.'-'.$boton->tipo"/>
+                                            @if($djibrPosiciones->has($posicion))
+                                                @php($boton = $djibrPosiciones->get($posicion))
+                                                <x-djibr.report-button :boton="$boton" :tema="$op->slug()" :testid="'bloque-'.$bloque->anio.'-btn-'.$op->value.'-'.$boton->tipo"/>
                                             @elseif($op->slug() === 'inicio' && $posicion === 'centro')
                                                 {{-- Antes del inicio normativo de ISCI, es No aplica y NO se fabrica un PDF. --}}
-                                                <span class="dji-gia__report-na" aria-label="ISCI no aplicable en el año {{ $bloque->anio }}">
-                                                    <span class="dji-gia__report-na-icon" aria-hidden="true">—</span>
+                                                <span class="djibr-gia__report-na" aria-label="ISCI no aplicable en el año {{ $bloque->anio }}">
+                                                    <span class="djibr-gia__report-na-icon" aria-hidden="true">—</span>
                                                     <span>ISCI</span>
                                                 </span>
                                             @else
-                                                <span class="dji-gia__report-empty" aria-hidden="true"></span>
+                                                <span class="djibr-gia__report-empty" aria-hidden="true"></span>
                                             @endif
                                         @endforeach
                                     </div>
-                                    <div class="dji-gia__gauge" aria-label="Indicador {{ $op->pestana() }} del año {{ $bloque->anio }}">
-                                        <x-dji.gauge :pct="$fila->pct" :valor="$fila->gauge" :op="$op"/>
+                                    <div class="djibr-gia__gauge" aria-label="Indicador {{ $op->pestana() }} del año {{ $bloque->anio }}">
+                                        <x-djibr.gauge :pct="$fila->pct" :valor="$fila->gauge" :op="$op"/>
                                     </div>
                                 </div>
                             @endforeach
                         </div>
                     </section>
                 @empty
-                    <p class="dji-gia__vacio">Esta entidad no tiene años habilitados para DJI.</p>
+                    <p class="djibr-gia__vacio">Esta entidad no tiene años habilitados para DJIBR.</p>
                 @endforelse
             </div>
         </section>
     </div>
 @else
-    <div class="dji-card" data-testid="panel-card"></div>
+    <div class="djibr-card" data-testid="panel-card"></div>
 
-    <x-dji.info-block :panel="$panel"/>
-    <x-dji.estado-chart :panel="$panel"/>
+    <x-djibr.info-block :panel="$panel"/>
+    <x-djibr.estado-chart :panel="$panel"/>
 
-    <div class="dji-logo" data-testid="entidad-logo">
+    <div class="djibr-logo" data-testid="entidad-logo">
         <img src="{{ $panel->entidad->logoSrc() }}" alt="Logo de {{ $panel->entidad->nombre }}">
     </div>
-    <x-dji.menu-icons :total="$panel->totalRegistros"/>
+    <x-djibr.menu-icons :total="$panel->totalRegistros"/>
 
-    <div class="dji-reportes" data-testid="reportes-label">Reportes<br>Cuantitativo<br>&amp; Cualitativo</div>
+    <div class="djibr-reportes" data-testid="reportes-label">Reportes<br>Cuantitativo<br>&amp; Cualitativo</div>
 
     @if (collect($panel->bloques)->every(fn ($b) => $b->sinCarga))
-        <div class="dji-sin-reportes" data-testid="panel-sin-reportes">
-            <p class="dji-sin-reportes__texto">Aún no hay reportes cargados</p>
+        <div class="djibr-sin-reportes" data-testid="panel-sin-reportes">
+            <p class="djibr-sin-reportes__texto">Aún no hay reportes cargados</p>
             @if ($panel->puede->operar)
-                <a class="dji-boton dji-boton--primario" href="{{ url('/data') }}" data-testid="panel-ir-a-data">Ir a Data</a>
+                <a class="djibr-boton djibr-boton--primario" href="{{ url('/data') }}" data-testid="panel-ir-a-data">Ir a Data</a>
             @endif
         </div>
     @endif
 
-    <div class="dji-bloques" data-testid="bloques">
-        <div class="dji-bloques__interior" @if ($panel->zoomBloques()) data-zoom="{{ $panel->zoomBloques() }}" @endif>
+    <div class="djibr-bloques" data-testid="bloques">
+        <div class="djibr-bloques__interior" @if ($panel->zoomBloques()) data-zoom="{{ $panel->zoomBloques() }}" @endif>
             @foreach ($panel->bloques as $i => $bloque)
-                <x-dji.year-block :bloque="$bloque" :indice="$i"/>
+                <x-djibr.year-block :bloque="$bloque" :indice="$i"/>
             @endforeach
         </div>
     </div>

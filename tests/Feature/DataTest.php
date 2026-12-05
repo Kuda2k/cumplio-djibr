@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Dji\Core\CurrentEntidad;
+use App\Djibr\Core\CurrentEntidad;
 use App\Models\Carga;
 use App\Models\Feriado;
 use App\Models\Registro;
@@ -11,7 +11,7 @@ use Illuminate\Testing\TestResponse;
 use Tests\Support\ConDatosDemo;
 use Tests\TestCase;
 
-/** /data (PLAN §9.3) leyendo solo de la base de datos, con las cargas reales de dji:demo. */
+/** /data (PLAN §9.3) leyendo solo de la base de datos, con las cargas reales de djibr:demo. */
 class DataTest extends TestCase
 {
     use ConDatosDemo;
@@ -181,7 +181,7 @@ class DataTest extends TestCase
         $this->assertSame([
             'NUMERAL', 'TIPO DOC.', 'N° DOCUMENTO', 'NOMBRE DEL DECLARANTE', 'CARGO', 'TIPO FIRMA', 'OPORTUNIDAD',
             'AÑO PRESUPUESTAL', 'FECHA DE INICIO DEL CARGO', 'FECHA CESE DEL CARGO', 'FECHA PRESENTACIÓN',
-            'FECHA DE OBSERVACIÓN DJI Y COMUNICACIÓN', 'ESTADOS DJI', 'ROL', 'DÍAS DE PRESENTACIÓN', 'TIPO CESE',
+            'FECHA DE OBSERVACIÓN DJIBR Y COMUNICACIÓN', 'ESTADOS DJIBR', 'ROL', 'DÍAS DE PRESENTACIÓN', 'TIPO CESE',
         ], array_map('html_entity_decode', $m[1]));
     }
 

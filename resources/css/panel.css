@@ -1,32 +1,32 @@
 /* Lienzo de 1663 × 935 y shell (PLAN §3.4 y §9.1). Medidas en px de diseño; el zoom lo aplica panel-zoom.js. */
 
 :root {
-    --dji-zoom: 1;
+    --djibr-zoom: 1;
 }
 
-.dji-body {
+.djibr-body {
     margin: 0;
     min-height: 100vh;
     font-family: var(--font-sans);
     background-color: #edf6fa;
-    background-image: linear-gradient(180deg, #edf6fa calc(860px * var(--dji-zoom)), #d0dadf calc(935px * var(--dji-zoom)));
+    background-image: linear-gradient(180deg, #edf6fa calc(860px * var(--djibr-zoom)), #d0dadf calc(935px * var(--djibr-zoom)));
     background-repeat: no-repeat;
-    background-size: 100% max(100%, calc(935px * var(--dji-zoom)));
+    background-size: 100% max(100%, calc(935px * var(--djibr-zoom)));
 }
 
 /* Prolonga la cabecera si la ventana es más ancha que el lienzo (zoom máximo 1,3). */
-.dji-topband {
+.djibr-topband {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     box-sizing: border-box;
-    height: calc(77px * var(--dji-zoom));
-    border-bottom: calc(3px * var(--dji-zoom)) solid #05374f;
+    height: calc(77px * var(--djibr-zoom));
+    border-bottom: calc(3px * var(--djibr-zoom)) solid #05374f;
     background: #0d80aa;
 }
 
-.dji-stage {
+.djibr-stage {
     position: relative;
     width: 1663px;
     height: 935px;
@@ -38,7 +38,7 @@
 
 /* ---- Cabecera ---- */
 
-.dji-header {
+.djibr-header {
     position: absolute;
     top: 0;
     left: 0;
@@ -51,13 +51,13 @@
     font-family: 'Arimo', Arial, sans-serif;
 }
 
-.dji-header > * {
+.djibr-header > * {
     position: absolute;
     margin: 0;
     white-space: nowrap;
 }
 
-.dji-header__sistema {
+.djibr-header__sistema {
     top: 12px;
     left: 33px;
     font-size: 9px;
@@ -66,7 +66,7 @@
     letter-spacing: 3px;
 }
 
-.dji-header__titulo {
+.djibr-header__titulo {
     top: 24px;
     left: 33px;
     font-size: 22px;
@@ -74,7 +74,7 @@
     line-height: 26px;
 }
 
-.dji-header__subtitulo {
+.djibr-header__subtitulo {
     top: 52px;
     left: 33px;
     font-size: 12px;
@@ -82,11 +82,11 @@
     line-height: 14px;
 }
 
-.dji-header__sep {
+.djibr-header__sep {
     margin: 0 5px;
 }
 
-.dji-header__avatar {
+.djibr-header__avatar {
     top: 13px;
     left: 1389px;
     box-sizing: border-box;
@@ -102,7 +102,7 @@
     font-weight: 700;
 }
 
-.dji-header__usuario {
+.djibr-header__usuario {
     top: 2px;
     left: 1452px;
     font-size: 13px;
@@ -110,7 +110,7 @@
     line-height: 14px;
 }
 
-.dji-header__pildora {
+.djibr-header__pildora {
     left: 1452px;
     box-sizing: border-box;
     width: 143px;
@@ -125,22 +125,22 @@
     text-overflow: ellipsis;
 }
 
-.dji-header__pildora--rol {
+.djibr-header__pildora--rol {
     top: 20px;
 }
 
-.dji-header__pildora--web {
+.djibr-header__pildora--web {
     top: 49px;
 }
 
-.dji-header form {
+.djibr-header form {
     position: absolute;
     top: 5px;
     left: 1610px;
     margin: 0;
 }
 
-.dji-header__salir {
+.djibr-header__salir {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -154,7 +154,7 @@
     cursor: pointer;
 }
 
-.dji-header__campana {
+.djibr-header__campana {
     top: 45px;
     left: 1612px;
     display: flex;
@@ -170,7 +170,7 @@
 
 /* ---- Riel ---- */
 
-.dji-rail {
+.djibr-rail {
     position: absolute;
     top: 77px;
     left: 0;
@@ -181,7 +181,7 @@
 
 /* ---- Panel: tarjeta ---- */
 
-.dji-card {
+.djibr-card {
     position: absolute;
     top: 84px;
     left: 160px;
@@ -199,7 +199,7 @@
 
 /* ---- Panel: bloque de datos (posiciones en coordenadas del lienzo) ---- */
 
-.dji-info__fila {
+.djibr-info__fila {
     position: absolute;
     left: 190px;
     width: 300px;
@@ -210,44 +210,44 @@
     color: #2b3a48;
 }
 
-.dji-info__fila--1 { top: 113px; }
-.dji-info__fila--2 { top: 134px; }
-.dji-info__fila--3 { top: 155px; }
-.dji-info__fila--4 { top: 176px; }
-.dji-info__fila--5 { top: 199px; }
-.dji-info__fila--6 { top: 224px; }
-.dji-info__fila--7 { top: 248px; }
-.dji-info__fila--8 { top: 269px; }
+.djibr-info__fila--1 { top: 113px; }
+.djibr-info__fila--2 { top: 134px; }
+.djibr-info__fila--3 { top: 155px; }
+.djibr-info__fila--4 { top: 176px; }
+.djibr-info__fila--5 { top: 199px; }
+.djibr-info__fila--6 { top: 224px; }
+.djibr-info__fila--7 { top: 248px; }
+.djibr-info__fila--8 { top: 269px; }
 
-.dji-info__fila > * {
+.djibr-info__fila > * {
     position: absolute;
     top: 0;
     white-space: nowrap;
 }
 
-.dji-info__vineta {
+.djibr-info__vineta {
     left: 0;
     font-size: 10px;
     font-weight: 700;
     color: #6a7a89;
 }
 
-.dji-info__etiqueta {
+.djibr-info__etiqueta {
     left: 16px;
     font-weight: 700;
     color: #1b2a38;
 }
 
-.dji-info__dos-puntos {
+.djibr-info__dos-puntos {
     left: 172px;
     color: #7a8a99;
 }
 
-.dji-info__valor {
+.djibr-info__valor {
     left: 186px;
 }
 
-.dji-info__select {
+.djibr-info__select {
     top: -2px;
     left: 186px;
     box-sizing: border-box;
@@ -263,10 +263,10 @@
     appearance: none;
 }
 
-.dji-info__select--anio { height: 21px; }
-.dji-info__select--mes { height: 20px; }
+.djibr-info__select--anio { height: 21px; }
+.djibr-info__select--mes { height: 20px; }
 
-.dji-info__flecha {
+.djibr-info__flecha {
     top: 6px;
     left: 251px;
     pointer-events: none;
@@ -277,9 +277,9 @@
     stroke-linejoin: round;
 }
 
-/* ---- Panel: DJI por estado ---- */
+/* ---- Panel: DJIBR por estado ---- */
 
-.dji-estado {
+.djibr-estado {
     position: absolute;
     top: 97px;
     left: 637px;
@@ -289,7 +289,7 @@
     box-shadow: 0 5px 6px -4px rgb(0 0 0 / 14%);
 }
 
-.dji-estado__titulo {
+.djibr-estado__titulo {
     position: absolute;
     top: 129px;
     left: 595px;
@@ -302,7 +302,7 @@
     white-space: nowrap;
 }
 
-.dji-estado__badge {
+.djibr-estado__badge {
     position: absolute;
     top: 121px;
     left: 850px;
@@ -319,7 +319,7 @@
     font-size: 15px;
 }
 
-.dji-estado__otros {
+.djibr-estado__otros {
     position: absolute;
     top: 284px;
     left: 664px;
@@ -330,46 +330,46 @@
     text-align: right;
 }
 
-.dji-barras {
+.djibr-barras {
     position: absolute;
     top: 97px;
     left: 637px;
 }
 
-.dji-barras__rotulo {
+.djibr-barras__rotulo {
     fill: #666;
     font-family: 'Arimo', Arial, sans-serif;
     font-size: 11px;
 }
 
-.dji-barras__valor {
+.djibr-barras__valor {
     fill: #222;
     font-family: 'Arimo', Arial, sans-serif;
     font-size: 11px;
 }
 
-.dji-barras__eje {
+.djibr-barras__eje {
     stroke: #c8ced3;
     stroke-width: 1;
 }
 
-.dji-barras__separador {
+.djibr-barras__separador {
     stroke: #d5dbe0;
     stroke-width: 1;
 }
 
-.dji-barras__tapa--verde { fill: #0a6b34; }
-.dji-barras__tapa--naranja { fill: #7a3805; }
-.dji-barras__tapa--rojo { fill: #330000; }
+.djibr-barras__tapa--verde { fill: #0a6b34; }
+.djibr-barras__tapa--naranja { fill: #7a3805; }
+.djibr-barras__tapa--rojo { fill: #330000; }
 
-.dji-pie {
+.djibr-pie {
     position: absolute;
     top: 125px;
     left: 912px;
     overflow: visible;
 }
 
-.dji-pie__etiqueta {
+.djibr-pie__etiqueta {
     fill: #fff;
     font-family: 'Arimo', Arial, sans-serif;
     font-size: 11px;
@@ -377,7 +377,7 @@
 
 /* ---- Panel: logo, íconos de menú y rótulo ---- */
 
-.dji-logo {
+.djibr-logo {
     position: absolute;
     top: 112px;
     left: 1304px;
@@ -385,14 +385,14 @@
     height: 132px;
 }
 
-.dji-logo img {
+.djibr-logo img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
 
-.dji-menu-data {
+.djibr-menu-data {
     position: absolute;
     top: 257px;
     left: 1310px;
@@ -403,7 +403,7 @@
     background: linear-gradient(#c9cfd4, #9aa3ab);
 }
 
-.dji-menu-data__icono {
+.djibr-menu-data__icono {
     position: absolute;
     top: 1px;
     left: 8px;
@@ -414,7 +414,7 @@
     background: #fff;
 }
 
-.dji-menu-data__badge {
+.djibr-menu-data__badge {
     position: absolute;
     top: 50px;
     left: 5px;
@@ -430,7 +430,7 @@
     font-size: 13px;
 }
 
-.dji-menu-dashboard {
+.djibr-menu-dashboard {
     position: absolute;
     top: 257px;
     left: 1391px;
@@ -440,7 +440,7 @@
 }
 
 /* La caja mide 46 px (solo la tinta); el PNG separa las líneas 18 px. */
-.dji-reportes {
+.djibr-reportes {
     position: absolute;
     top: 539px;
     left: 245px;
@@ -455,7 +455,7 @@
 
 /* ---- Panel: bloques por año (cada bloque se desplaza 354 px) ---- */
 
-.dji-bloques {
+.djibr-bloques {
     position: absolute;
     top: 407px;
     left: 342px;
@@ -463,26 +463,26 @@
     height: 1px;
 }
 
-.dji-bloques__interior {
+.djibr-bloques__interior {
     position: relative;
     width: 1px;
     height: 1px;
 }
 
-.dji-bloque {
+.djibr-bloque {
     position: absolute;
     top: 0;
     width: 344px;
     height: 302px;
 }
 
-.dji-bloque--0 { left: 0; }
-.dji-bloque--1 { left: 354px; }
-.dji-bloque--2 { left: 708px; }
-.dji-bloque--3 { left: 1062px; }
-.dji-bloque--4 { left: 1416px; }
+.djibr-bloque--0 { left: 0; }
+.djibr-bloque--1 { left: 354px; }
+.djibr-bloque--2 { left: 708px; }
+.djibr-bloque--3 { left: 1062px; }
+.djibr-bloque--4 { left: 1416px; }
 
-.dji-bloque__header {
+.djibr-bloque__header {
     position: absolute;
     top: 0;
     left: 36px;
@@ -500,7 +500,7 @@
     text-align: center;
 }
 
-.dji-bloque__sin-carga {
+.djibr-bloque__sin-carga {
     position: absolute;
     top: 306px;
     left: 36px;
@@ -509,18 +509,18 @@
     font-size: 11px;
 }
 
-.dji-fila {
+.djibr-fila {
     position: absolute;
     left: 0;
     width: 344px;
     height: 83px;
 }
 
-.dji-fila--inicio { top: 45px; }
-.dji-fila--periodica { top: 132px; }
-.dji-fila--cese { top: 219px; }
+.djibr-fila--inicio { top: 45px; }
+.djibr-fila--periodica { top: 132px; }
+.djibr-fila--cese { top: 219px; }
 
-.dji-fila__tab {
+.djibr-fila__tab {
     position: absolute;
     top: 0;
     left: 0;
@@ -535,16 +535,16 @@
     font-size: 15px;
 }
 
-.dji-fila__tab span {
+.djibr-fila__tab span {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
 }
 
-.dji-fila__tab--inicio { background: linear-gradient(#2a96e0, #087fd1); }
-.dji-fila__tab--periodica { background: linear-gradient(#ff9a3d, #ff7b00); }
-.dji-fila__tab--cese { background: linear-gradient(#ff2a2a, #e00000); }
+.djibr-fila__tab--inicio { background: linear-gradient(#2a96e0, #087fd1); }
+.djibr-fila__tab--periodica { background: linear-gradient(#ff9a3d, #ff7b00); }
+.djibr-fila__tab--cese { background: linear-gradient(#ff2a2a, #e00000); }
 
-.dji-fila__box {
+.djibr-fila__box {
     position: absolute;
     top: 0;
     left: 37px;
@@ -555,11 +555,11 @@
     background: #fff;
 }
 
-.dji-fila__box--inicio { border-color: #087ac8; }
-.dji-fila__box--periodica { border-color: #f47600; }
-.dji-fila__box--cese { border-color: #d60000; }
+.djibr-fila__box--inicio { border-color: #087ac8; }
+.djibr-fila__box--periodica { border-color: #f47600; }
+.djibr-fila__box--cese { border-color: #d60000; }
 
-.dji-fila__gauge {
+.djibr-fila__gauge {
     position: absolute;
     top: 0;
     left: 260px;
@@ -570,24 +570,24 @@
     box-shadow: 0 2px 4px rgb(0 0 0 / 25%);
 }
 
-.dji-gauge__svg {
+.djibr-gauge__svg {
     position: absolute;
     top: 9px;
     left: 10px;
 }
 
-.dji-gauge__num {
+.djibr-gauge__num {
     font-family: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
     font-size: 22px;
 }
 
-.dji-gauge__num--inicio { fill: #0070c0; }
-.dji-gauge__num--periodica { fill: #f47600; }
-.dji-gauge__num--cese { fill: #e00000; }
+.djibr-gauge__num--inicio { fill: #0070c0; }
+.djibr-gauge__num--periodica { fill: #f47600; }
+.djibr-gauge__num--cese { fill: #e00000; }
 
 /* Botón PDF: el ícono mide 36 × 48 y su centro cae a +40, +110 y +180 de la caja (izq, centro, der). */
 
-.dji-btn {
+.djibr-btn {
     position: absolute;
     top: 9px;
     width: 70px;
@@ -596,23 +596,23 @@
     text-decoration: none;
 }
 
-.dji-btn--izq { left: 42px; }
-.dji-btn--centro { left: 112px; }
-.dji-btn--der { left: 182px; }
+.djibr-btn--izq { left: 42px; }
+.djibr-btn--centro { left: 112px; }
+.djibr-btn--der { left: 182px; }
 
-.dji-btn--deshabilitado {
+.djibr-btn--deshabilitado {
     opacity: 0.4;
     pointer-events: none;
 }
 
-.dji-btn .dji-pdf {
+.djibr-btn .djibr-pdf {
     position: absolute;
     top: 0;
     left: 17px;
     overflow: visible;
 }
 
-.dji-btn__rotulo {
+.djibr-btn__rotulo {
     position: absolute;
     top: 50px;
     left: 0;
@@ -624,61 +624,61 @@
     white-space: nowrap;
 }
 
-.dji-btn__rotulo--isci {
+.djibr-btn__rotulo--isci {
     color: #0b5cad;
     font-weight: 700;
 }
 
 /* ---- Ícono PDF ---- */
 
-.dji-pdf__hoja {
+.djibr-pdf__hoja {
     fill: #fff;
     stroke: #222;
     stroke-width: 1.5;
 }
 
-.dji-pdf__doblez {
+.djibr-pdf__doblez {
     fill: #dfe3e6;
     stroke: #aeb4b9;
     stroke-width: 0.6;
 }
 
-.dji-pdf__etiqueta { fill: #e3120b; }
+.djibr-pdf__etiqueta { fill: #e3120b; }
 
-.dji-pdf__borde-etiqueta {
+.djibr-pdf__borde-etiqueta {
     fill: #8f0a06;
     opacity: 0.55;
 }
 
-.dji-pdf__brillo {
+.djibr-pdf__brillo {
     fill: #fff;
     opacity: 0.18;
 }
 
-.dji-pdf__pdf {
+.djibr-pdf__pdf {
     fill: #fff;
     font-family: 'Arimo', Arial, sans-serif;
     font-size: 8px;
     font-weight: 700;
 }
 
-.dji-pdf__num {
+.djibr-pdf__num {
     font-family: 'Arimo', Arial, sans-serif;
     font-size: 15px;
 }
 
-.dji-pdf__num--inicio { fill: #0070c0; }
-.dji-pdf__num--periodica { fill: #f47600; }
-.dji-pdf__num--cese { fill: #e00000; }
+.djibr-pdf__num--inicio { fill: #0070c0; }
+.djibr-pdf__num--periodica { fill: #f47600; }
+.djibr-pdf__num--cese { fill: #e00000; }
 
-.dji-pdf--isci .dji-pdf__num { font-size: 14px; }
+.djibr-pdf--isci .djibr-pdf__num { font-size: 14px; }
 
-.dji-pdf--preventivo .dji-pdf__hoja { stroke: #f08a3c; }
-.dji-pdf--preventivo .dji-pdf__etiqueta { fill: #f2a36b; }
+.djibr-pdf--preventivo .djibr-pdf__hoja { stroke: #f08a3c; }
+.djibr-pdf--preventivo .djibr-pdf__etiqueta { fill: #f2a36b; }
 
 /* ---- Panel sin ningún año cargado (PLAN §9.2.8) ---- */
 
-.dji-sin-reportes {
+.djibr-sin-reportes {
     position: absolute;
     top: 745px;
     left: 342px;
@@ -686,7 +686,7 @@
     text-align: center;
 }
 
-.dji-sin-reportes__texto {
+.djibr-sin-reportes__texto {
     margin: 0 0 10px;
     color: #16779a;
     font-size: 15px;

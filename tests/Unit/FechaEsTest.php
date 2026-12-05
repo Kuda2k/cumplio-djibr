@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\Dji\Support\FechaEs;
+use App\Djibr\Support\FechaEs;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 

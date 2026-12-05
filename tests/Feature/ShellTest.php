@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Dji\Core\ContextoDemo;
-use App\Dji\Core\CoreContext;
+use App\Djibr\Core\ContextoDemo;
+use App\Djibr\Core\CoreContext;
 use App\Http\Middleware\DevFakeContext;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -22,10 +22,10 @@ class ShellTest extends TestCase
 
     public function test_muestra_cabecera_y_riel_con_el_ctx_demo(): void
     {
-        $this->withSession(['dji.ctx' => ContextoDemo::contexto()])
+        $this->withSession(['djibr.ctx' => ContextoDemo::contexto()])
             ->get('/')
             ->assertOk()
-            ->assertSeeInOrder(['data-testid="shell-header"', 'Declaración Jurada de Intereses (DJI)'], false)
+            ->assertSeeInOrder(['data-testid="shell-header"', 'Declaración Jurada de Ingresos, Bienes y Rentas (DJIBR)'], false)
             ->assertSee('Usuario Demo')
             ->assertSee('>UD<', false)
             ->assertSee('>Operador<', false)
@@ -38,7 +38,7 @@ class ShellTest extends TestCase
 
     public function test_con_un_ctx_vacio_usa_los_respaldos(): void
     {
-        $this->withSession(['dji.ctx' => new CoreContext(1, 1, 1, time() + 60, 'x', ['permisos' => ['consultar' => true]])])
+        $this->withSession(['djibr.ctx' => new CoreContext(1, 1, 1, time() + 60, 'x', ['permisos' => ['consultar' => true]])])
             ->get('/')
             ->assertOk()
             ->assertSee('>U<', false)
@@ -49,18 +49,18 @@ class ShellTest extends TestCase
 
     public function test_embebido_oculta_cabecera_y_riel(): void
     {
-        config(['dji.embebido' => true]);
+        config(['djibr.embebido' => true]);
 
-        $this->withSession(['dji.ctx' => ContextoDemo::contexto()])->get('/')
+        $this->withSession(['djibr.ctx' => ContextoDemo::contexto()])->get('/')
             ->assertOk()
             ->assertDontSee('shell-header')
             ->assertDontSee('shell-rail')
-            ->assertSee('id="dji-stage"', false);
+            ->assertSee('id="djibr-stage"', false);
     }
 
     public function test_la_pagina_no_lleva_estilos_ni_scripts_en_linea(): void
     {
-        $html = $this->withSession(['dji.ctx' => ContextoDemo::contexto()])->get('/')->getContent();
+        $html = $this->withSession(['djibr.ctx' => ContextoDemo::contexto()])->get('/')->getContent();
 
         $this->assertDoesNotMatchRegularExpression('/\sstyle\s*=/i', $html);
         $this->assertDoesNotMatchRegularExpression('/<script(?![^>]*\ssrc=)[^>]*>/i', $html);

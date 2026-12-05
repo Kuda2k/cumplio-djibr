@@ -12,7 +12,7 @@ class Auditoria extends Model
 {
     public const UPDATED_AT = null;
 
-    protected $table = 'dji_auditoria';
+    protected $table = 'djibr_auditoria';
 
     protected $fillable = ['entidad_id', 'usuario_core_id', 'accion', 'detalle', 'ip', 'user_agent'];
 

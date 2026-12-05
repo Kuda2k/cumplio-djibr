@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Core\LogoCache;
+use App\Djibr\Core\LogoCache;
 use App\Models\Auditoria;
 use App\Models\Entidad;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -171,11 +171,11 @@ class LogoYSesionTest extends TestCase
 
         $this->conCookieDe($entrada)->post('/salir')->assertOk()
             ->assertSee('Sesión cerrada')
-            ->assertSee('href="'.config('dji.core.portal_url').'"', false)
+            ->assertSee('href="'.config('djibr.core.portal_url').'"', false)
             ->assertSee('data-testid="ir-a-cumplio"', false);
 
         $this->assertSame(1, Auditoria::where('accion', 'SALIDA')->count());
-        $this->assertNull(session('dji.ctx'));
+        $this->assertNull(session('djibr.ctx'));
         $this->get('/')->assertUnauthorized();
     }
 

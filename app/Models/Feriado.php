@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Feriado extends Model
 {
-    protected $table = 'dji_feriados';
+    protected $table = 'djibr_feriados';
 
     protected $fillable = ['entidad_id', 'fecha', 'tipo', 'motivo', 'creado_por'];
 

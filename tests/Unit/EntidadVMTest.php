@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use App\Dji\Core\ContextoDemo;
-use App\Dji\Panel\EntidadVM;
+use App\Djibr\Core\ContextoDemo;
+use App\Djibr\Panel\EntidadVM;
 use PHPUnit\Framework\TestCase;
 
 class EntidadVMTest extends TestCase

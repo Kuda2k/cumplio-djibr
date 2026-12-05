@@ -2,11 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Dji\Core\ContextoDemo;
-use App\Dji\Core\CoreContext;
-use App\Dji\Core\CurrentEntidad;
-use App\Dji\Import\CargaImporter;
-use App\Dji\Support\Numero;
+use App\Djibr\Core\ContextoDemo;
+use App\Djibr\Core\CoreContext;
+use App\Djibr\Core\CurrentEntidad;
+use App\Djibr\Import\CargaImporter;
+use App\Djibr\Support\Numero;
 use App\Models\Carga;
 use Database\Seeders\FeriadosSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -25,12 +25,12 @@ class PanelTest extends TestCase
         $this->withoutVite();
         Storage::fake('local');
         $this->seed(FeriadosSeeder::class);
-        $this->artisan('dji:demo')->assertExitCode(0); // las cargas reales de 2024, 2025 y 2026
+        $this->artisan('djibr:demo')->assertExitCode(0); // las cargas reales de 2024, 2025 y 2026
     }
 
     private function panel(string $url = '/'): TestResponse
     {
-        return $this->withSession(['dji.ctx' => ContextoDemo::contexto()])->get($url);
+        return $this->withSession(['djibr.ctx' => ContextoDemo::contexto()])->get($url);
     }
 
     public function test_cada_caja_de_panel_geometria_json_existe_como_data_testid(): void
@@ -58,7 +58,7 @@ class PanelTest extends TestCase
             ->assertSee('Operador Demo')
             ->assertSee('01/01/2026')
             ->assertSee('31/12/2026')
-            ->assertSee('DJI por estado 2026')
+            ->assertSee('DJIBR por estado 2026')
             ->assertSee('2024 (209)')
             ->assertSee('2025 (287)')
             ->assertSee('2026 (228)')
@@ -124,7 +124,7 @@ class PanelTest extends TestCase
     public function test_cambiar_de_anio(): void
     {
         $this->panel('/?anio=2025&mes=3')
-            ->assertSee('DJI por estado 2025')
+            ->assertSee('DJIBR por estado 2025')
             ->assertSee('01/01/2025')
             ->assertSee('<option value="2025" selected>2025</option>', false)
             ->assertSee('<option value="3" selected>Marzo</option>', false)
@@ -135,13 +135,13 @@ class PanelTest extends TestCase
     {
         $this->panel('/?anio=abc&mes=99')
             ->assertOk()
-            ->assertSee('DJI por estado 2026');
+            ->assertSee('DJIBR por estado 2026');
     }
 
     public function test_con_un_ctx_vacio_las_etiquetas_salen_con_raya(): void
     {
         // Entidad 7: no tiene datos en la base, así que lo que no trae el ctx sale como raya (solo trae el permiso de consultar)
-        $this->withSession(['dji.ctx' => new CoreContext(1, 7, 1, time() + 60, 'x', ['permisos' => ['consultar' => true]])])
+        $this->withSession(['djibr.ctx' => new CoreContext(1, 7, 1, time() + 60, 'x', ['permisos' => ['consultar' => true]])])
             ->get('/')
             ->assertOk()
             ->assertSee('>—<', false);
@@ -149,8 +149,8 @@ class PanelTest extends TestCase
 
     public function test_sin_permiso_de_consulta_el_panel_es_403(): void
     {
-        $this->withSession(['dji.ctx' => new CoreContext(1, 1, 1, time() + 60, 'x', ['permisos' => ['operar' => true]])])->get('/')->assertForbidden();
-        $this->withSession(['dji.ctx' => new CoreContext(1, 1, 1, time() + 60, 'x', [])])->get('/')->assertForbidden();
+        $this->withSession(['djibr.ctx' => new CoreContext(1, 1, 1, time() + 60, 'x', ['permisos' => ['operar' => true]])])->get('/')->assertForbidden();
+        $this->withSession(['djibr.ctx' => new CoreContext(1, 1, 1, time() + 60, 'x', [])])->get('/')->assertForbidden();
     }
 
     public function test_sin_estilos_ni_scripts_en_linea_y_sin_html_sin_escapar(): void
@@ -168,7 +168,7 @@ class PanelTest extends TestCase
         $ctx['entidad_nombre'] = '<script>alert(1)</script>';
         $contexto = new CoreContext(1, 1, 1, time() + 60, 'x', $ctx);
 
-        $html = $this->withSession(['dji.ctx' => $contexto])->get('/')->getContent();
+        $html = $this->withSession(['djibr.ctx' => $contexto])->get('/')->getContent();
 
         $this->assertStringNotContainsString('<script>alert(1)', $html);
         $this->assertStringContainsString('&lt;script&gt;alert(1)', $html);
@@ -176,7 +176,7 @@ class PanelTest extends TestCase
 
     public function test_sin_ningun_ano_cargado_el_panel_se_dibuja_vacio_y_ofrece_ir_a_data(): void
     {
-        $ctx = fn (string $nivel) => ['dji.ctx' => new CoreContext(1, 7, 1, time() + 60, 'x', ContextoDemo::ctx($nivel))]; // entidad 7: sin cargas
+        $ctx = fn (string $nivel) => ['djibr.ctx' => new CoreContext(1, 7, 1, time() + 60, 'x', ContextoDemo::ctx($nivel))]; // entidad 7: sin cargas
 
         $html = $this->withSession($ctx('NIVEL_1'))->get('/')->assertOk()
             ->assertSee('data-testid="panel-sin-reportes"', false)
@@ -187,7 +187,7 @@ class PanelTest extends TestCase
             ->assertSee('2026 (0)')
             ->assertSee('Sin carga — súbela en Data')
             ->assertSee('aria-label="Indicador —"', false)
-            ->assertSee('dji-btn--deshabilitado', false)
+            ->assertSee('djibr-btn--deshabilitado', false)
             ->assertSee('>0<', false)
             ->getContent();
 

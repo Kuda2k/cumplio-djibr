@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use App\Dji\Calc\Oportunidad;
-use App\Dji\Panel\GaugeSegmentos;
+use App\Djibr\Calc\Oportunidad;
+use App\Djibr\Panel\GaugeSegmentos;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

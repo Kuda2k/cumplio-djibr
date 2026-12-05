@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Dji\Core\AniosHabilitadosResolver;
-use App\Dji\Core\AuditoriaService;
-use App\Dji\Core\ContextoSesion;
-use App\Dji\Core\CurrentEntidad;
+use App\Djibr\Core\AniosHabilitadosResolver;
+use App\Djibr\Core\AuditoriaService;
+use App\Djibr\Core\ContextoSesion;
+use App\Djibr\Core\CurrentEntidad;
 use App\Models\Feriado;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;

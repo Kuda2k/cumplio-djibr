@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * DJI no tiene usuarios propios: el login lo hace el CORE. Solo se guarda la sesión.
+     * DJIBR no tiene usuarios propios: el login lo hace el CORE. Solo se guarda la sesión.
      */
     public function up(): void
     {

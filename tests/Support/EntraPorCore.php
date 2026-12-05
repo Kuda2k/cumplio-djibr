@@ -2,10 +2,10 @@
 
 namespace Tests\Support;
 
-use App\Dji\Core\CoreTicketFirmador;
+use App\Djibr\Core\CoreTicketFirmador;
 use Illuminate\Testing\TestResponse;
 
-/** Entrar a DJI como lo hace el navegador: ticket firmado → 302 → cookie `dji_session` en las peticiones siguientes. */
+/** Entrar a DJIBR como lo hace el navegador: ticket firmado → 302 → cookie `djibr_session` en las peticiones siguientes. */
 trait EntraPorCore
 {
     /** @param array<string, mixed> $ctx */
@@ -16,7 +16,7 @@ trait EntraPorCore
             'permisos' => ['consultar' => true, 'reportar' => true, 'operar' => true]];
         $ctx = array_filter($ctx, fn ($valor) => $valor !== null);
 
-        return app(CoreTicketFirmador::class)->emitir((string) config('dji.core.key'), $entidad, $usuario, 3, $ctx, $ttl);
+        return app(CoreTicketFirmador::class)->emitir((string) config('djibr.core.key'), $entidad, $usuario, 3, $ctx, $ttl);
     }
 
     /** La respuesta 302 de la entrada; las peticiones siguientes se hacen con {@see conCookieDe()}. */
@@ -28,12 +28,12 @@ trait EntraPorCore
         return $respuesta;
     }
 
-    /** Hace la petición siguiente con la cookie `dji_session` que dejó la respuesta (la que usaría el navegador). */
+    /** Hace la petición siguiente con la cookie `djibr_session` que dejó la respuesta (la que usaría el navegador). */
     protected function conCookieDe(TestResponse $respuesta): static
     {
-        $cookie = $respuesta->getCookie('dji_session', false);
-        $this->assertNotNull($cookie, 'la respuesta debe dejar la cookie dji_session');
+        $cookie = $respuesta->getCookie('djibr_session', false);
+        $this->assertNotNull($cookie, 'la respuesta debe dejar la cookie djibr_session');
 
-        return $this->withUnencryptedCookie('dji_session', $cookie->getValue());
+        return $this->withUnencryptedCookie('djibr_session', $cookie->getValue());
     }
 }

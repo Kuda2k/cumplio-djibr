@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Reportes\ReporteNoDisponibleException;
-use App\Dji\Reportes\ReporteTipo;
+use App\Djibr\Reportes\ReporteNoDisponibleException;
+use App\Djibr\Reportes\ReporteTipo;
 use App\Models\Auditoria;
 use App\Models\Entidad;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -66,7 +66,7 @@ class ReporteControllerTest extends TestCase
             $r = $this->pdf($tipo->value);
 
             $r->assertOk()->assertHeader('Content-Type', 'application/pdf');
-            $this->assertStringContainsString('inline; filename="DJI_2026_'.$tipo->value.'_', $r->headers->get('Content-Disposition'));
+            $this->assertStringContainsString('inline; filename="DJIBR_2026_'.$tipo->value.'_', $r->headers->get('Content-Disposition'));
             $this->assertStringContainsString('no-store', $r->headers->get('Cache-Control'));
             $this->assertStringStartsWith('%PDF', $r->getContent());
         }
@@ -78,7 +78,7 @@ class ReporteControllerTest extends TestCase
         $html = $this->htmlEnviado();
 
         $this->assertStringContainsString('<title>'.e(ReporteTipo::INICIO_CORRECTIVO->titulo(2026)).'</title>', $html);
-        $this->assertStringContainsString(': : Sujetos Obligados que no presentaron su DJI Inicio: 3', $html);
+        $this->assertStringContainsString(': : Sujetos Obligados que no presentaron su DJIBR Inicio: 3', $html);
         foreach (['90000444', '90003404', '90003626'] as $dni) {
             $this->assertStringContainsString($dni, $html);
         }

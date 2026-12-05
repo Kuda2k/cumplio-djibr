@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\Dji\Core\SiglasEntidad;
+use App\Djibr\Core\SiglasEntidad;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

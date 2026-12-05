@@ -30,13 +30,13 @@
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>
-        <env name="CORE_CONTEXT_KEY_DJI" value="clave-de-pruebas-dji-0123456789abcdef0123456789abcdef" force="true"/>
+        <env name="CORE_CONTEXT_KEY_DJIBR" value="clave-de-pruebas-djibr-0123456789abcdef0123456789abcdef" force="true"/>
         <env name="CORE_CONTEXT_ISSUER" value="cumplio-core" force="true"/>
-        <env name="DJI_DEV_CTX" value="" force="true"/>
-        <env name="DJI_DEV_NIVEL" value="NIVEL_1" force="true"/>
-        <env name="DJI_EMBEBIDO" value="false" force="true"/>
+        <env name="DJIBR_DEV_CTX" value="" force="true"/>
+        <env name="DJIBR_DEV_NIVEL" value="NIVEL_1" force="true"/>
+        <env name="DJIBR_EMBEBIDO" value="false" force="true"/>
         <env name="DB_CONNECTION" value="pgsql" force="true"/>
-        <env name="DB_DATABASE" value="dji_test" force="true"/>
+        <env name="DB_DATABASE" value="djibr_test" force="true"/>
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>

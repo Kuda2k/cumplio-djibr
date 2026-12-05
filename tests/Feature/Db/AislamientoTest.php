@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Core\ContextoDemo;
-use App\Dji\Core\CoreContext;
-use App\Dji\Core\CurrentEntidad;
-use App\Dji\Core\EntidadSync;
+use App\Djibr\Core\ContextoDemo;
+use App\Djibr\Core\CoreContext;
+use App\Djibr\Core\CurrentEntidad;
+use App\Djibr\Core\EntidadSync;
 use App\Models\Carga;
 use App\Models\Entidad;
 use App\Models\Feriado;

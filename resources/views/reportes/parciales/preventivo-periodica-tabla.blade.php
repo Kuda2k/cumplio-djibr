@@ -1,5 +1,5 @@
 <p class="pdf-linea preventivo-periodica-total">{{ $linea }}</p>
-<table class="pdf-tabla pdf-tabla--preventivo-periodica {{ ($sinDni ?? false) ? 'pdf-tabla--sin-dni' : '' }}" data-dji-preventivo>
+<table class="pdf-tabla pdf-tabla--preventivo-periodica {{ ($sinDni ?? false) ? 'pdf-tabla--sin-dni' : '' }}" data-djibr-preventivo>
     <thead>
         <tr class="preventivo-fecha-agrupada">
             <th rowspan="2" scope="col">ID</th>
@@ -7,7 +7,7 @@
             @unless($sinDni ?? false)<th rowspan="2" scope="col">DNI</th>@endunless
             <th rowspan="2" scope="col">Órgano o Unidad Orgánica<br>(Cargo)</th>
             <th colspan="3" scope="colgroup" class="prev-col-fecha">F e c h a</th>
-            <th rowspan="2" scope="col" class="prev-col-estado">Estado DJI</th>
+            <th rowspan="2" scope="col" class="prev-col-estado">Estado DJIBR</th>
         </tr>
         <tr class="preventivo-fecha-subcolumnas">
             <th scope="col" class="prev-col-inicio">Inicio<br>en el Cargo</th>
@@ -22,8 +22,8 @@
                 <td class="prev-celda-nombre">{{ str_replace(['—', '–'], '-', $fila['nombre']) }}</td>
                 @unless($sinDni ?? false)<td>{{ $fila['dni'] }}</td>@endunless
                 <td class="prev-celda-organo">
-                    {{ str_replace(['—', '–'], '-', \App\Dji\Support\NombrePropio::formatear((string) ($fila['organo']['organo'] ?? '-'))) }}
-                    <span>({{ str_replace(['—', '–'], '-', \App\Dji\Support\NombrePropio::formatear(trim((string) ($fila['organo']['cargo'] ?? '-'), ' ()'))) }})</span>
+                    {{ str_replace(['—', '–'], '-', \App\Djibr\Support\NombrePropio::formatear((string) ($fila['organo']['organo'] ?? '-'))) }}
+                    <span>({{ str_replace(['—', '–'], '-', \App\Djibr\Support\NombrePropio::formatear(trim((string) ($fila['organo']['cargo'] ?? '-'), ' ()'))) }})</span>
                 </td>
                 <td>{{ $fila['inicio'] }}</td>
                 <td>{{ $fila['cumple'] }}</td>

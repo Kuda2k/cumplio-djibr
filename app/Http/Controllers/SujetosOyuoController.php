@@ -1,10 +1,10 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Dji\Core\CatalogoOyuoCore;
-use App\Dji\Core\AniosHabilitadosResolver;
-use App\Dji\Core\ContextoSesion;
-use App\Dji\Core\CurrentEntidad;
+use App\Djibr\Core\CatalogoOyuoCore;
+use App\Djibr\Core\AniosHabilitadosResolver;
+use App\Djibr\Core\ContextoSesion;
+use App\Djibr\Core\CurrentEntidad;
 use App\Models\Carga;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\JsonResponse;
@@ -32,11 +32,11 @@ final class SujetosOyuoController extends Controller
     public function index(Request $request, CatalogoOyuoCore $core, AniosHabilitadosResolver $periodos): View
     {
         $entidadId=CurrentEntidad::id();
-        abort_unless(Schema::hasTable('dji_sujetos_oyuo'),503);
+        abort_unless(Schema::hasTable('djibr_sujetos_oyuo'),503);
         [$anio,$buscar,$estado]=$this->filtro($request);
         $anios=$periodos->paraEntidadDeSesion($entidadId);
         abort_unless(in_array($anio,$anios,true),403,'Año no habilitado para la entidad.');
-        $base=DB::table('dji_sujetos_oyuo')->where('entidad_id',$entidadId);
+        $base=DB::table('djibr_sujetos_oyuo')->where('entidad_id',$entidadId);
         $total=(clone $base)->count();
         $vinculados=(clone $base)->whereNotNull('oyuo_core_id')->count();
         if ($estado==='pendientes') $base->whereNull('oyuo_core_id');
@@ -68,14 +68,14 @@ final class SujetosOyuoController extends Controller
         $catalogo=$core->obtener($entidadId);
         abort_unless(isset($catalogo[$id]),422,'La unidad seleccionada no pertenece al catálogo vigente de la entidad.');
         DB::transaction(function() use ($entidadId,$sujeto,$ctx,$id) {
-            $fila=DB::table('dji_sujetos_oyuo')->where('entidad_id',$entidadId)
+            $fila=DB::table('djibr_sujetos_oyuo')->where('entidad_id',$entidadId)
                 ->where('id',$sujeto)->lockForUpdate()->first();
             abort_unless($fila,404);
             $anterior=$fila->oyuo_core_id===null?null:(int)$fila->oyuo_core_id;
             if($anterior===$id) return;
-            DB::table('dji_sujetos_oyuo')->where('id',$sujeto)->where('entidad_id',$entidadId)
+            DB::table('djibr_sujetos_oyuo')->where('id',$sujeto)->where('entidad_id',$entidadId)
                 ->update(['oyuo_core_id'=>$id,'updated_at'=>now()]);
-            DB::table('dji_sujetos_oyuo_historial')->insert([
+            DB::table('djibr_sujetos_oyuo_historial')->insert([
                 'sujeto_oyuo_id'=>$sujeto,'entidad_id'=>$entidadId,
                 'oyuo_core_id_anterior'=>$anterior,'oyuo_core_id_nuevo'=>$id,
                 'usuario_core_id'=>$ctx->usuarioId,'motivo'=>$anterior===null?'ASIGNACION':'REASIGNACION',
@@ -85,7 +85,7 @@ final class SujetosOyuoController extends Controller
         // F71: JSON solo para solicitudes asíncronas; el POST tradicional sigue disponible.
         // Contar DESPUÉS del commit y del bloqueo: nunca devolver éxito anticipado.
         if ($request->expectsJson()) {
-            $base=DB::table('dji_sujetos_oyuo')->where('entidad_id',$entidadId);
+            $base=DB::table('djibr_sujetos_oyuo')->where('entidad_id',$entidadId);
             $total=(clone $base)->count();
             $vinculados=(clone $base)->whereNotNull('oyuo_core_id')->count();
             return response()->json([

@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Dji\Core\ContextoDemo;
+use App\Djibr\Core\ContextoDemo;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -24,31 +24,31 @@ class EnsureCoreSessionTest extends TestCase
                 ->assertUnauthorized()
                 ->assertSee('Ingresa desde Cumplio')
                 ->assertSee('data-testid="ir-a-cumplio"', false)
-                ->assertSee('href="'.config('dji.core.portal_url').'"', false)
+                ->assertSee('href="'.config('djibr.core.portal_url').'"', false)
                 ->assertDontSee('data-testid="shell-header"', false);
         }
     }
 
     public function test_el_boton_apunta_al_portal_configurado(): void
     {
-        config(['dji.core.portal_url' => 'https://cumplio.example/mis-sistemas']);
+        config(['djibr.core.portal_url' => 'https://cumplio.example/mis-sistemas']);
 
         $this->get('/')->assertSee('href="https://cumplio.example/mis-sistemas"', false);
     }
 
     public function test_con_ctx_pasa(): void
     {
-        $this->withSession(['dji.ctx' => ContextoDemo::contexto()])->get('/')->assertOk();
+        $this->withSession(['djibr.ctx' => ContextoDemo::contexto()])->get('/')->assertOk();
     }
 
     public function test_la_sesion_se_cierra_a_las_8_horas(): void
     {
-        $sesion = ['dji.ctx' => ContextoDemo::contexto(), 'dji.login_at' => time() - 8 * 3600 - 5];
+        $sesion = ['djibr.ctx' => ContextoDemo::contexto(), 'djibr.login_at' => time() - 8 * 3600 - 5];
 
         $this->withSession($sesion)->get('/')->assertUnauthorized();
-        $this->assertNull(session('dji.ctx'));
+        $this->assertNull(session('djibr.ctx'));
 
-        $this->withSession(['dji.ctx' => ContextoDemo::contexto(), 'dji.login_at' => time() - 7 * 3600])->get('/')->assertOk();
+        $this->withSession(['djibr.ctx' => ContextoDemo::contexto(), 'djibr.login_at' => time() - 7 * 3600])->get('/')->assertOk();
     }
 
     public function test_salud_no_exige_sesion(): void

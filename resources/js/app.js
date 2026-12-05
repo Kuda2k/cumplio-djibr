@@ -176,7 +176,7 @@ Alpine.data('formularioFeriado', () => ({
     },
 }));
 
-// DJI / Data acumulada: aplicar los filtros de chips en cuanto cambian.
+// DJIBR / Data acumulada: aplicar los filtros de chips en cuanto cambian.
 // Delegacion en document evita atributos inline y respeta la CSP del sistema.
 // Los parametros GET mantienen las demas selecciones y el boton Buscar sirve para q.
 document.addEventListener('change', (event) => {

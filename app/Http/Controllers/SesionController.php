@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Dji\Core\AuditoriaService;
-use App\Dji\Core\ContextoSesion;
-use App\Dji\Core\CurrentEntidad;
-use App\Dji\Core\LogoCache;
+use App\Djibr\Core\AuditoriaService;
+use App\Djibr\Core\ContextoSesion;
+use App\Djibr\Core\CurrentEntidad;
+use App\Djibr\Core\LogoCache;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -29,7 +29,7 @@ class SesionController extends Controller
         ])->setPrivate()->setAutoEtag(); // BinaryFileResponse es «public» por defecto: un logo por entidad nunca puede ir a una caché compartida
     }
 
-    /** POST /salir: cierra la sesión de DJI (no la del CORE) y ofrece volver a Cumplio. */
+    /** POST /salir: cierra la sesión de DJIBR (no la del CORE) y ofrece volver a Cumplio. */
     public function salir(Request $request, AuditoriaService $auditoria): Response
     {
         $contexto = ContextoSesion::contexto();

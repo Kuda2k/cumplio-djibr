@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\Dji\Calc\ExcelDate;
+use App\Djibr\Calc\ExcelDate;
 use PHPUnit\Framework\TestCase;
 
 class ExcelDateTest extends TestCase

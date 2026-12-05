@@ -7,7 +7,7 @@
  * Origen : Core2.Oct.26/app/Core/Services/CoreContextIssuer.php (commit eb6fd76 del CORE)
  * SHA-256: 6154ba36978d93d387148bbdac28214c5cf14f05bd9d77277c32de938de5ccb9 (del archivo original)
  *
- * ÚNICOS CAMBIOS respecto del original (cada uno marcado en el código con «CAMBIO DJI»):
+ * ÚNICOS CAMBIOS respecto del original (cada uno marcado en el código con «CAMBIO DJIBR»):
  *  1. `namespace` App\Core\Services → Tests\Fixtures\Core.
  *  2. Las 9 llamadas a `config('core_context....')` del CORE se reemplazaron por `$this->config('core_context....')`,
  *     un método nuevo respaldado por un arreglo que recibe el constructor (el CORE lee config/core_context.php).
@@ -15,18 +15,18 @@
  *  Nada más: ni la lógica de firma ni la lista blanca de `sanitizeContext()` se tocaron.
  */
 
-namespace Tests\Fixtures\Core; // CAMBIO DJI (1): namespace
+namespace Tests\Fixtures\Core; // CAMBIO DJIBR (1): namespace
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 
 class CoreContextIssuer
 {
-    // CAMBIO DJI (3): el CORE lee config/core_context.php; aquí se recibe un arreglo con las mismas claves.
+    // CAMBIO DJIBR (3): el CORE lee config/core_context.php; aquí se recibe un arreglo con las mismas claves.
     /** @param array<string, mixed> $configuracion */
     public function __construct(private readonly array $configuracion = []) {}
 
-    // CAMBIO DJI (3): reemplazo de config(): admite claves con puntos ("core_context.systems.dji.key").
+    // CAMBIO DJIBR (3): reemplazo de config(): admite claves con puntos ("core_context.systems.djibr.key").
     private function config(string $clave, mixed $porDefecto = null): mixed
     {
         return Arr::get($this->configuracion, $clave, $porDefecto);
@@ -45,18 +45,18 @@ class CoreContextIssuer
             return null;
         }
 
-        $key = (string) $this->config("core_context.systems.{$slug}.key", '') /* CAMBIO DJI (2) */;
+        $key = (string) $this->config("core_context.systems.{$slug}.key", '') /* CAMBIO DJIBR (2) */;
 
         if ($key === '') {
             return null;
         }
 
-        $ttl = max(30, min(600, (int) $this->config('core_context.ttl_seconds', 120) /* CAMBIO DJI (2) */));
+        $ttl = max(30, min(600, (int) $this->config('core_context.ttl_seconds', 120) /* CAMBIO DJIBR (2) */));
         $now = now()->timestamp;
 
         $payload = [
             'v' => 1,
-            'iss' => (string) $this->config('core_context.issuer', 'cumplio-core') /* CAMBIO DJI (2) */,
+            'iss' => (string) $this->config('core_context.issuer', 'cumplio-core') /* CAMBIO DJIBR (2) */,
             'aud' => $slug,
             'sub' => $userId,
             'entidad_id' => $entityId,
@@ -85,15 +85,15 @@ class CoreContextIssuer
         if ($userId <= 0) {
             return null;
         }
-        $key = (string) $this->config('core_context.systems.compliance.key', '') /* CAMBIO DJI (2) */;
+        $key = (string) $this->config('core_context.systems.compliance.key', '') /* CAMBIO DJIBR (2) */;
         if (strlen($key) < 32) {
             return null;
         }
         $now = now()->timestamp;
-        $ttl = max(30, min(120, (int) $this->config('core_context.ttl_seconds', 120) /* CAMBIO DJI (2) */));
+        $ttl = max(30, min(120, (int) $this->config('core_context.ttl_seconds', 120) /* CAMBIO DJIBR (2) */));
         $payload = [
             'v' => 1,
-            'iss' => (string) $this->config('core_context.issuer', 'cumplio-core') /* CAMBIO DJI (2) */,
+            'iss' => (string) $this->config('core_context.issuer', 'cumplio-core') /* CAMBIO DJIBR (2) */,
             'aud' => 'compliance',
             'sub' => $userId,
             'scope' => 'core:compliance:modelos:eliminar',
@@ -118,16 +118,16 @@ class CoreContextIssuer
             return null;
         }
 
-        $key = (string) $this->config('core_context.systems.integridad.key', '') /* CAMBIO DJI (2) */;
+        $key = (string) $this->config('core_context.systems.integridad.key', '') /* CAMBIO DJIBR (2) */;
         if (strlen($key) < 32) {
             return null;
         }
 
         $now = now()->timestamp;
-        $ttl = max(30, min(120, (int) $this->config('core_context.ttl_seconds', 120) /* CAMBIO DJI (2) */));
+        $ttl = max(30, min(120, (int) $this->config('core_context.ttl_seconds', 120) /* CAMBIO DJIBR (2) */));
         $payload = [
             'v' => 1,
-            'iss' => (string) $this->config('core_context.issuer', 'cumplio-core') /* CAMBIO DJI (2) */,
+            'iss' => (string) $this->config('core_context.issuer', 'cumplio-core') /* CAMBIO DJIBR (2) */,
             'aud' => 'integridad',
             'sub' => $userId,
             'scope' => 'core:integridad:administracion',

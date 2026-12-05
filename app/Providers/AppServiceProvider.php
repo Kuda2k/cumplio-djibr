@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use App\Dji\Core\ContextoSesion;
+use App\Djibr\Core\ContextoSesion;
 use App\Http\Middleware\CoreContextEntry;
 use App\Http\Middleware\DevFakeContext;
 use App\Http\Middleware\EnsureCoreSession;
@@ -43,10 +43,10 @@ class AppServiceProvider extends ServiceProvider
             return;
         }
 
-        // Solo en local y con DJI_DEV_CTX=demo; en cualquier otro entorno ni se registra (PLAN §8.2).
+        // Solo en local y con DJIBR_DEV_CTX=demo; en cualquier otro entorno ni se registra (PLAN §8.2).
         // Va antes de EnsureCoreSession para que esta ya encuentre el ctx. Se hace aquí y no en
         // bootstrap/app.php porque allí el .env todavía no está cargado.
-        if (DevFakeContext::habilitado($this->app->environment(), config('dji.dev_ctx'))) {
+        if (DevFakeContext::habilitado($this->app->environment(), config('djibr.dev_ctx'))) {
             $kernel->appendMiddlewareToGroup('web', DevFakeContext::class);
         }
 

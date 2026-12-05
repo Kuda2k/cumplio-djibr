@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use App\Dji\Calc\Oportunidad;
-use App\Dji\Reportes\ReporteTipo;
+use App\Djibr\Calc\Oportunidad;
+use App\Djibr\Reportes\ReporteTipo;
 use PHPUnit\Framework\TestCase;
 
 /** Los 8 títulos son los literales de PLAN §9.5 (comillas rectas en «"No presentaron"»). */
@@ -21,14 +21,14 @@ class ReporteTipoTest extends TestCase
     public function test_titulos_literales(): void
     {
         $esperados = [
-            'inicio-monitoreo' => 'Reporte: Monitoreo de presentación Declaración Jurada de Intereses (DJI) Inicio 2026',
-            'inicio-correctivo' => 'Reporte: Seguimiento de Sujetos Obligados que "No presentaron" su DJI al Inicio del Cargo 2026',
-            'inicio-isci' => 'Reporte de registro DJI de los sujetos obligados (funcionarios y servidores) 2026',
-            'periodica-monitoreo' => 'Reporte: Monitoreo de presentación Declaración Jurada de Intereses (DJI) Periódica 2026',
-            'periodica-preventivo' => 'Reporte de Alerta: Sujetos Obligados que deben presentar DJI – Periódica Año 2026',
-            'periodica-correctivo' => 'Reporte: Seguimiento de Sujetos Obligados que "No presentaron" su DJI Periódica 2026',
-            'cese-monitoreo' => 'Reporte: Monitoreo de presentación Declaración Jurada de Intereses (DJI) Cese 2026',
-            'cese-correctivo' => 'Reporte: Seguimiento de Sujetos Obligados que "No presentaron" su DJI Cese 2026',
+            'inicio-monitoreo' => 'Reporte: Monitoreo de presentación Declaración Jurada de Ingresos, Bienes y Rentas (DJIBR) Inicio 2026',
+            'inicio-correctivo' => 'Reporte: Seguimiento de Sujetos Obligados que "No presentaron" su DJIBR al Inicio del Cargo 2026',
+            'inicio-isci' => 'Reporte de registro DJIBR de los sujetos obligados (funcionarios y servidores) 2026',
+            'periodica-monitoreo' => 'Reporte: Monitoreo de presentación Declaración Jurada de Ingresos, Bienes y Rentas (DJIBR) Periódica 2026',
+            'periodica-preventivo' => 'Reporte de Alerta: Sujetos Obligados que deben presentar DJIBR – Periódica Año 2026',
+            'periodica-correctivo' => 'Reporte: Seguimiento de Sujetos Obligados que "No presentaron" su DJIBR Periódica 2026',
+            'cese-monitoreo' => 'Reporte: Monitoreo de presentación Declaración Jurada de Ingresos, Bienes y Rentas (DJIBR) Cese 2026',
+            'cese-correctivo' => 'Reporte: Seguimiento de Sujetos Obligados que "No presentaron" su DJIBR Cese 2026',
         ];
 
         foreach (ReporteTipo::cases() as $tipo) {

@@ -2,12 +2,12 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Calc\CargasVigentes;
-use App\Dji\Calc\IsciQuery;
-use App\Dji\Calc\MensualQuery;
-use App\Dji\Calc\Oportunidad;
-use App\Dji\Calc\TendenciaQuery;
-use App\Dji\Core\CurrentEntidad;
+use App\Djibr\Calc\CargasVigentes;
+use App\Djibr\Calc\IsciQuery;
+use App\Djibr\Calc\MensualQuery;
+use App\Djibr\Calc\Oportunidad;
+use App\Djibr\Calc\TendenciaQuery;
+use App\Djibr\Core\CurrentEntidad;
 use App\Models\Carga;
 use Database\Seeders\FeriadosSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;

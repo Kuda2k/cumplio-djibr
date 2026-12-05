@@ -1,12 +1,12 @@
 @extends('layouts.shell')
 @push('cabecera')
-<link rel="stylesheet" href="{{ asset('dji/dashboard/dashboard-demo.css') }}?v=5714">
-<link rel="stylesheet" href="{{ asset('dji/dashboard/dashboard-historico.css') }}?v=5714">
-<link rel="stylesheet" href="{{ asset('dji/dashboard/dashboard-analitico.css') }}?v=20261114001453">
-<script src="{{ asset('dji/dashboard/dashboard-analitico.js') }}?v=2026111402" defer></script>
+<link rel="stylesheet" href="{{ asset('djibr/dashboard/dashboard-demo.css') }}?v=5714">
+<link rel="stylesheet" href="{{ asset('djibr/dashboard/dashboard-historico.css') }}?v=5714">
+<link rel="stylesheet" href="{{ asset('djibr/dashboard/dashboard-analitico.css') }}?v=20261114001453">
+<script src="{{ asset('djibr/dashboard/dashboard-analitico.js') }}?v=2026111402" defer></script>
 @endpush
 @section('contenido')
-<main class="dji-dash-v3 dji-dash-analitico" data-testid="dashboard-analitico" data-vista="{{ $vistaActiva }}" aria-label="Dashboard DJI {{ $vistaActiva }}">
+<main class="djibr-dash-v3 djibr-dash-analitico" data-testid="dashboard-analitico" data-vista="{{ $vistaActiva }}" aria-label="Dashboard DJIBR {{ $vistaActiva }}">
  <div class="dash-shell-layout">
    @include('dashboard.partials.selector', ['vistaActiva' => $vistaActiva, 'anioActivo' => $anio])
    <div class="dash-shell-content">
@@ -16,9 +16,9 @@
        <a class="dash-return" href="{{ route('panel') }}">Regresar</a>
      </div></div>
      @if ($vistaActiva === '03')
-       <header class="dash-head"><h1>Dashboard 03: Monitoreo omisos de presentación Declaración Jurada de Intereses (DJI) · {{ min($anios) }} - {{ max($anios) }}</h1></header>
+       <header class="dash-head"><h1>Dashboard 03: Monitoreo omisos de presentación Declaración Jurada de Ingresos, Bienes y Rentas (DJIBR) · {{ min($anios) }} - {{ max($anios) }}</h1></header>
      @else
-       <header class="dash-head"><h1>Dashboard 04: Ranking de órganos y unidades orgánicas DJI · {{ $anio }}</h1></header>
+       <header class="dash-head"><h1>Dashboard 04: Ranking de órganos y unidades orgánicas DJIBR · {{ $anio }}</h1></header>
      @endif
      @if ($vistaActiva === '04')
        <div class="dash-analytic-years dash-no-print" aria-label="Año seleccionado">
@@ -38,14 +38,14 @@
        <div class="dash-analytic-note">Consolidado de todos los años habilitados. Los totales suman obligaciones por período y oportunidad; no son personas únicas. El estado «No presentado (CGR)» no acredita por sí solo omisión vencida ni equivale a pendiente dentro del plazo. Si una fuente anual no está disponible, los totales de períodos disponibles pueden quedar incompletos.</div>
      @elseif ($rankingDisponible)
        <div class="dash-ranking" data-ranking-content>
-         <section class="dash-ranking-kpis" aria-label="Resumen de ranking DJI">
+         <section class="dash-ranking-kpis" aria-label="Resumen de ranking DJIBR">
            <article><small>Órganos y unidades CORE</small><strong>{{ $ranking['cantidadOrganos'] }}</strong></article>
            <article><small>Con obligaciones</small><strong>{{ $ranking['conObligaciones'] }}</strong></article>
            <article><small>Total obligaciones</small><strong>{{ number_format($ranking['totales']['total'], 0, ',', '.') }}</strong></article>
            <article class="dash-ranking-kpi--pending"><small>Obligaciones sin asignación</small><strong>{{ number_format($ranking['sinAsignacion']['total'], 0, ',', '.') }}</strong></article>
          </section>
          <div class="dash-ranking-table-scroll">
-           <table class="dash-ranking-table" aria-label="Ranking de órganos y unidades orgánicas DJI del año {{ $anio }}">
+           <table class="dash-ranking-table" aria-label="Ranking de órganos y unidades orgánicas DJIBR del año {{ $anio }}">
              <thead><tr>
                <th scope="col">Puesto</th><th scope="col">Órgano / Unidad Orgánica</th>
                <th scope="col" title="Presentadas dentro del plazo"><span class="dash-ranking-head-pill dash-ranking-head-pill--plazo">En plazo</span></th>

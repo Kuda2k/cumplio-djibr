@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Reportes\ReporteService;
-use App\Dji\Reportes\ReporteSinCargaException;
-use App\Dji\Reportes\ReporteTipo;
+use App\Djibr\Reportes\ReporteService;
+use App\Djibr\Reportes\ReporteSinCargaException;
+use App\Djibr\Reportes\ReporteTipo;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\ConDatosDemo;
 use Tests\TestCase;
@@ -46,9 +46,9 @@ class ReporteServiceTest extends TestCase
         $this->assertSame($e['indicador_dentro'], $d['cuadros'][1]['total']);
         $this->assertSame($e['indicador_fuera'], $d['cuadros'][2]['total']);
         $this->assertSame($e['gauge'], $d['indicador']->gauge);
-        $this->assertSame('Universo – Obligados Registrados para DJI 2026', $d['cuadros'][0]['titulo']);
-        $this->assertSame('Presentación DJI – Dentro del Plazo', $d['cuadros'][1]['titulo']);
-        $this->assertSame('Presentación DJI – No Presentaron', $d['cuadros'][2]['titulo']);
+        $this->assertSame('Universo – Obligados Registrados para DJIBR 2026', $d['cuadros'][0]['titulo']);
+        $this->assertSame('Presentación DJIBR – Dentro del Plazo', $d['cuadros'][1]['titulo']);
+        $this->assertSame('Presentación DJIBR – No Presentaron', $d['cuadros'][2]['titulo']);
         $this->assertSame([['estado' => 'PRESENTADO', 'n' => 54], ['estado' => 'PRESENTACIÓN TARDIA', 'n' => 36], ['estado' => 'NO PRESENTADO', 'n' => 3]], $d['cuadros'][0]['filas']);
         $this->assertSame(['Dentro del plazo', 'Fuera del plazo', 'Total'], array_column($d['presentacion'], 'etiqueta'));
         $this->assertSame('58,06', $d['presentacion'][0]['pct']);
@@ -66,8 +66,8 @@ class ReporteServiceTest extends TestCase
         $c = $this->datos(ReporteTipo::CESE_MONITOREO);
         $this->assertSame([78, 67, 11], [$c['cuadros'][0]['total'], $c['cuadros'][1]['total'], $c['cuadros'][2]['total']]);
         $this->assertSame('85,90', $c['presentacion'][0]['pct']);
-        $this->assertSame('Universo DJI Cese – Sujetos Obligados Registrados', $c['cuadros'][0]['titulo']);
-        $this->assertSame('Presentación DJI Cese – No Presentaron', $c['cuadros'][2]['titulo']);
+        $this->assertSame('Universo DJIBR Cese – Sujetos Obligados Registrados', $c['cuadros'][0]['titulo']);
+        $this->assertSame('Presentación DJIBR Cese – No Presentaron', $c['cuadros'][2]['titulo']);
     }
 
     public function test_correctivo_inicio_dnis_dorados_y_columnas(): void
@@ -75,8 +75,8 @@ class ReporteServiceTest extends TestCase
         $d = $this->datos(ReporteTipo::INICIO_CORRECTIVO);
         $detalle = collect($this->esperado['INICIO']['correctivo_detalle']);
 
-        $this->assertSame(': : Sujetos Obligados que no presentaron su DJI Inicio: 3', $d['linea']);
-        $this->assertSame(['ID', 'Nombres y Apellidos (Sujetos Obligados)', 'DNI', 'Órgano o Unidad Orgánica (Cargo)', 'Inicio en el Cargo', 'Debió Presentación DJI', 'Días restantes Presentación DJI', 'Días retraso Presentación DJI'], $this->titulos($d));
+        $this->assertSame(': : Sujetos Obligados que no presentaron su DJIBR Inicio: 3', $d['linea']);
+        $this->assertSame(['ID', 'Nombres y Apellidos (Sujetos Obligados)', 'DNI', 'Órgano o Unidad Orgánica (Cargo)', 'Inicio en el Cargo', 'Debió Presentación DJIBR', 'Días restantes Presentación DJIBR', 'Días retraso Presentación DJIBR'], $this->titulos($d));
         $this->assertEqualsCanonicalizing($detalle->pluck('dni')->all(), array_column($d['filas'], 'dni'));
 
         foreach ($d['filas'] as $fila) {
@@ -91,7 +91,7 @@ class ReporteServiceTest extends TestCase
     {
         $p = $this->datos(ReporteTipo::PERIODICA_CORRECTIVO);
         $this->assertCount($this->esperado['PERIODICA']['correctivo'], $p['filas']);
-        $this->assertSame('Debió Presentar DJI', $this->titulos($p)[5]);
+        $this->assertSame('Debió Presentar DJIBR', $this->titulos($p)[5]);
 
         $plazos = array_map(fn ($f) => implode('-', array_reverse(explode('/', $f['debio']))), $p['filas']);
         $ordenados = $plazos;
@@ -99,7 +99,7 @@ class ReporteServiceTest extends TestCase
         $this->assertSame($ordenados, $plazos, 'por plazo ascendente');
 
         $c = $this->datos(ReporteTipo::CESE_CORRECTIVO);
-        $this->assertSame(': : Sujetos Obligados que no presentaron su DJI Cese: 2', $c['linea']);
+        $this->assertSame(': : Sujetos Obligados que no presentaron su DJIBR Cese: 2', $c['linea']);
         $this->assertSame(['ID', 'Nombres y Apellidos (Sujetos Obligados)', 'DNI', 'Órgano o Unidad Orgánica (Cargo)', 'Inicio en el Cargo', 'Cese en el Cargo'], $this->titulos($c));
         $this->assertEqualsCanonicalizing(array_column($this->esperado['CESE']['correctivo_detalle'], 'dni'), array_column($c['filas'], 'dni'));
     }
@@ -110,7 +110,7 @@ class ReporteServiceTest extends TestCase
         $detalle = collect($this->esperado['PERIODICA']['preventivo_detalle']);
 
         $this->assertSame('Octubre', $d['mesReferencia']);
-        $this->assertSame(': : Sujetos Obligados que deben presentar su DJI Periódica: 6', $d['linea']);
+        $this->assertSame(': : Sujetos Obligados que deben presentar su DJIBR Periódica: 6', $d['linea']);
         $this->assertSame(['ID', 'Nombres y Apellidos', 'DNI', 'Órgano o Unidad Orgánica (Cargo)', 'Inicio en el Cargo', 'Cumple año', 'Plazo Máximo Presentar'], $this->titulos($d));
         $this->assertCount(6, $d['filas']);
 
@@ -129,7 +129,7 @@ class ReporteServiceTest extends TestCase
     {
         $d = $this->datos(ReporteTipo::INICIO_ISCI);
 
-        $this->assertSame(': : Sujetos obligados con DJI de Inicio registrada en 2026: 93', $d['linea']);
+        $this->assertSame(': : Sujetos obligados con DJIBR de Inicio registrada en 2026: 93', $d['linea']);
         $this->assertCount(93, $d['filas']);
         $this->assertSame('Fecha Inicio en el Cargo', $this->titulos($d)[4]);
         $this->assertSame('Sistema de Declaraciones Juradas para la Gestión de Conflicto de Intereses', $d['subtitulo']);

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
-    <title>Sesión administrativa | DJI</title>
+    <title>Sesión administrativa | DJIBR</title>
     <style>
         *{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(135deg,#041827,#073049);color:#173a52;font:15px Arial,Helvetica,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
         main{max-width:650px;width:100%;border:1px solid #c5deeb;border-radius:18px;background:#fff;box-shadow:0 16px 45px #00132250;overflow:hidden}
@@ -14,10 +14,10 @@
 </head>
 <body>
 <main role="main">
-    <header><h1>Administración DJI</h1><p>Gestión de Declaraciones Juradas de Intereses</p></header>
+    <header><h1>Administración DJIBR</h1><p>Gestión de Declaraciones Juradas de Ingresos, Bienes y Rentas</p></header>
     <section>
         <h2>La sesión administrativa no está disponible</h2>
-        <p>Tu autorización administrativa ha vencido o no está presente. Para continuar, vuelve a ingresar a <strong>Administración DJI</strong> desde la Plataforma CORE con un acceso administrativo autorizado.</p>
+        <p>Tu autorización administrativa ha vencido o no está presente. Para continuar, vuelve a ingresar a <strong>Administración DJIBR</strong> desde la Plataforma CORE con un acceso administrativo autorizado.</p>
         <small>No se ha abierto Web Usuario ni se ha modificado ningún dato. Esta pantalla no admite una sesión operativa como sustituto del ticket administrativo.</small>
     </section>
 </main>

@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Dji\Import\ContraloriaParser;
-use App\Dji\Import\InvalidReportException;
+use App\Djibr\Import\ContraloriaParser;
+use App\Djibr\Import\InvalidReportException;
 use Carbon\CarbonImmutable;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -121,7 +121,7 @@ class ContraloriaParserTest extends TestCase
         $this->assertCount(16, $original);
         $this->assertSame(['NUMERAL', 'TIPO DOC.', 'N° DOCUMENTO', 'NOMBRE DEL DECLARANTE', 'CARGO', 'TIPO FIRMA', 'OPORTUNIDAD',
             'AÑO PRESUPUESTAL', 'FECHA DE INICIO DEL CARGO', 'FECHA CESE DEL CARGO', 'FECHA PRESENTACIÓN',
-            'FECHA DE OBSERVACIÓN DJI Y COMUNICACIÓN', 'ESTADOS DJI', 'ROL', 'DÍAS DE PRESENTACIÓN', 'TIPO CESE'], array_keys($original));
+            'FECHA DE OBSERVACIÓN DJIBR Y COMUNICACIÓN', 'ESTADOS DJIBR', 'ROL', 'DÍAS DE PRESENTACIÓN', 'TIPO CESE'], array_keys($original));
         $this->assertSame('90000037', $original['N° DOCUMENTO']);
         $this->assertSame('27/07/2023', $original['FECHA DE INICIO DEL CARGO']);
         $this->assertSame('1', $original['NUMERAL']);
@@ -169,7 +169,7 @@ class ContraloriaParserTest extends TestCase
         $this->assertSame(['VALOR_DESCONOCIDO'], $e->codigos());
         $this->assertSame('Fila 10: el estado «ESTADO RARO» no es reconocido.', $e->errores[0]->mensaje);
         $this->assertSame(10, $e->errores[0]->fila);
-        $this->assertSame('ESTADOS DJI', $e->errores[0]->columna);
+        $this->assertSame('ESTADOS DJIBR', $e->errores[0]->columna);
     }
 
     // ---- variantes armadas copiando un fixture ----
@@ -294,6 +294,26 @@ class ContraloriaParserTest extends TestCase
 
         $this->assertSame(['VACIO'], $e->codigos());
         $this->assertSame('El archivo no tiene registros.', $e->errores[0]->mensaje);
+    }
+
+    public function test_acepta_las_columnas_con_el_rotulo_antiguo_dji(): void
+    {
+        $r = $this->parsear($this->xlsxConFilas(3, 2026, [
+            11 => 'FECHA DE OBSERVACIÓN DJI Y COMUNICACIÓN',
+            12 => 'ESTADOS DJI',
+        ]));
+
+        $this->assertCount(3, $r->filas);
+        // fila_original se guarda siempre con los títulos oficiales DJIBR.
+        $this->assertArrayHasKey('ESTADOS DJIBR', $r->filas[0]->original);
+        $this->assertSame('PRESENTADO', $r->filas[0]->original['ESTADOS DJIBR']);
+    }
+
+    public function test_rechaza_una_columna_con_otro_nombre(): void
+    {
+        $e = $this->error($this->xlsxConFilas(3, 2026, [12 => 'ESTADOS OTRO SISTEMA']));
+
+        $this->assertSame(['CABECERA'], $e->codigos());
     }
 
     public function test_demasiadas_filas(): void

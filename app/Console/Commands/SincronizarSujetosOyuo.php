@@ -2,9 +2,9 @@
 
 namespace App\Console\Commands;
 
-use App\Dji\Calc\CargasVigentes;
-use App\Dji\Core\CurrentEntidad;
-use App\Dji\Core\VinculadorAutomatico;
+use App\Djibr\Calc\CargasVigentes;
+use App\Djibr\Core\CurrentEntidad;
+use App\Djibr\Core\VinculadorAutomatico;
 use App\Models\Carga;
 use App\Models\Registro;
 use Illuminate\Console\Command;
@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Log;
 /** Sincroniza NUEVAS identidades, sin reemplazar vinculaciones ni modificar Excel. */
 final class SincronizarSujetosOyuo extends Command
 {
-    protected $signature = 'dji:oyuo-sincronizar {--entidad= : ID obligatorio de entidad CORE} {--aplicar : Confirma inserción de nuevos sujetos}';
+    protected $signature = 'djibr:oyuo-sincronizar {--entidad= : ID obligatorio de entidad CORE} {--aplicar : Confirma inserción de nuevos sujetos}';
     protected $description = 'Previsualiza o sincroniza Sujetos obligados + OyUO (sin alterar asignaciones)';
 
     public function handle(VinculadorAutomatico $vinculador): int
@@ -26,12 +26,12 @@ final class SincronizarSujetosOyuo extends Command
             return self::FAILURE;
         }
         $id = (int) $id;
-        if (!Schema::hasTable('dji_sujetos_oyuo')) {
+        if (!Schema::hasTable('djibr_sujetos_oyuo')) {
             $this->error('F41A requiere primero la migración del directorio.');
             return self::FAILURE;
         }
-        if (!DB::table('dji_entidades')->where('id', $id)->exists()) {
-            $this->error('Entidad inexistente en DJI.');
+        if (!DB::table('djibr_entidades')->where('id', $id)->exists()) {
+            $this->error('Entidad inexistente en DJIBR.');
             return self::FAILURE;
         }
 
@@ -77,7 +77,7 @@ final class SincronizarSujetosOyuo extends Command
             return array_values($resultado);
         });
 
-        $existentes = DB::table('dji_sujetos_oyuo')->where('entidad_id', $id)
+        $existentes = DB::table('djibr_sujetos_oyuo')->where('entidad_id', $id)
             ->get(['dni', 'cargo_clave'])->mapWithKeys(fn ($r) => [$r->dni.'|'.$r->cargo_clave => true])->all();
         $nuevos = array_values(array_filter($candidatos, fn ($r) => !isset($existentes[$r['dni'].'|'.$r['cargo_clave']])));
         $this->line('F41A_CONTEO entidad='.$id.' activos_candidatos='.count($candidatos).' existentes='.count($existentes).' nuevos='.count($nuevos));
@@ -86,7 +86,7 @@ final class SincronizarSujetosOyuo extends Command
                 $plan = $vinculador->ejecutar($id, false);
                 $this->line($this->resumenVinculos($id, $plan));
             } catch (\Throwable $e) {
-                Log::warning('DJI_R114_OYUO_PREVIEW_FALLO', [
+                Log::warning('DJIBR_R114_OYUO_PREVIEW_FALLO', [
                     'entidad_id' => $id, 'clase' => get_class($e),
                 ]);
                 $this->error('R114_PREVIEW_BLOQUEADO: CORE no pudo validar los cargos.');
@@ -99,18 +99,18 @@ final class SincronizarSujetosOyuo extends Command
         DB::transaction(function () use ($id, $nuevos, &$insertados) {
             // Serializa las altas de una misma entidad. Verifica otra vez dentro
             // del bloqueo porque una importación y la tarea diaria pueden coincidir.
-            DB::table('dji_entidades')->where('id', $id)->lockForUpdate()->first(['id']);
+            DB::table('djibr_entidades')->where('id', $id)->lockForUpdate()->first(['id']);
             foreach ($nuevos as $item) {
                 // Clave estable: entidad + DNI + cargo normalizado. Nunca
                 // reemplazar registros existentes ni modificar oyuo_core_id.
-                $yaExiste = DB::table('dji_sujetos_oyuo')
+                $yaExiste = DB::table('djibr_sujetos_oyuo')
                     ->where('entidad_id', $id)
                     ->where('dni', $item['dni'])
                     ->where('cargo_clave', $item['cargo_clave'])
                     ->exists();
                 if ($yaExiste) { continue; }
                 $ahora = now();
-                $insertados += DB::table('dji_sujetos_oyuo')->insertOrIgnore($item + [
+                $insertados += DB::table('djibr_sujetos_oyuo')->insertOrIgnore($item + [
                     'oyuo_core_id' => null, 'created_at' => $ahora, 'updated_at' => $ahora,
                 ]) ? 1 : 0;
             }
@@ -122,7 +122,7 @@ final class SincronizarSujetosOyuo extends Command
             $plan = $vinculador->ejecutar($id, true);
             $this->info($this->resumenVinculos($id, $plan));
         } catch (\Throwable $e) {
-            Log::warning('DJI_R114_OYUO_VINCULACION_FALLO', [
+            Log::warning('DJIBR_R114_OYUO_VINCULACION_FALLO', [
                 'entidad_id' => $id, 'clase' => get_class($e),
             ]);
             $this->error('R114_VINCULACION_BLOQUEADA: no se aplicaron relaciones inseguras.');

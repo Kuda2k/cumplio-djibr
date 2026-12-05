@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Core\CoreTicketFirmador;
+use App\Djibr\Core\CoreTicketFirmador;
 use App\Models\Auditoria;
 use App\Models\Entidad;
 use App\Models\TicketUsado;
@@ -12,7 +12,7 @@ use Tests\Support\ConDatosDemo;
 use Tests\Support\EntraPorCore;
 use Tests\TestCase;
 
-/** Entrada desde el CORE (PLAN §13.3): el ticket abre la sesión de DJI, se quita de la URL y no se puede reutilizar. */
+/** Entrada desde el CORE (PLAN §13.3): el ticket abre la sesión de DJIBR, se quita de la URL y no se puede reutilizar. */
 class EntradaCoreTest extends TestCase
 {
     use ConDatosDemo;
@@ -39,13 +39,13 @@ class EntradaCoreTest extends TestCase
         $this->conCookieDe($respuesta)->get('/')->assertOk()->assertSee('Municipalidad Demo de Prueba')->assertSee('panel-card', false);
     }
 
-    public function test_la_cookie_es_dji_session_http_only_y_host_only(): void
+    public function test_la_cookie_es_djibr_session_http_only_y_host_only(): void
     {
-        $cookie = $this->get('/?core_context='.$this->ticketCore())->getCookie('dji_session', false);
+        $cookie = $this->get('/?core_context='.$this->ticketCore())->getCookie('djibr_session', false);
 
         $this->assertNotNull($cookie);
         $this->assertTrue($cookie->isHttpOnly());
-        $this->assertNull($cookie->getDomain(), 'sin Domain: solo el host de DJI, nunca .cumplio.pe');
+        $this->assertNull($cookie->getDomain(), 'sin Domain: solo el host de DJIBR, nunca .cumplio.pe');
         $this->assertSame('lax', $cookie->getSameSite());
     }
 
@@ -105,7 +105,7 @@ class EntradaCoreTest extends TestCase
         foreach ([
             'firma' => "{$v}.{$cuerpo}.".str_repeat('A', 43),
             'malformado' => 'basura',
-            'vencido' => app(CoreTicketFirmador::class)->emitir((string) config('dji.core.key'), 1, 7, 3, [], 120, time() - 1000),
+            'vencido' => app(CoreTicketFirmador::class)->emitir((string) config('djibr.core.key'), 1, 7, 3, [], 120, time() - 1000),
         ] as $motivo => $ticket) {
             $this->get('/?core_context='.$ticket)->assertForbidden()->assertSee(self::MENSAJE);
             $this->assertTrue(Auditoria::where('accion', 'ACCESO_DENEGADO')->get()->contains(fn ($a) => $a->detalle === ['motivo' => $motivo]), $motivo);
@@ -129,7 +129,7 @@ class EntradaCoreTest extends TestCase
         $uno = $this->get('/?core_context='.$this->ticketCore(['entidad_nombre' => 'Entidad Uno'], entidad: 1));
         $dos = $this->conCookieDe($uno)->get('/?core_context='.$this->ticketCore(['entidad_nombre' => 'Entidad Dos'], entidad: 2, usuario: 9));
 
-        $this->assertNotSame($uno->getCookie('dji_session', false)->getValue(), $dos->getCookie('dji_session', false)->getValue());
+        $this->assertNotSame($uno->getCookie('djibr_session', false)->getValue(), $dos->getCookie('djibr_session', false)->getValue());
         $this->conCookieDe($dos)->get('/')->assertOk()->assertSee('Entidad Dos')->assertDontSee('Entidad Uno');
     }
 
@@ -154,7 +154,7 @@ class EntradaCoreTest extends TestCase
     {
         $this->get('/')->assertUnauthorized()
             ->assertSee('Ingresa desde Cumplio')
-            ->assertSee('href="'.config('dji.core.portal_url').'"', false)
+            ->assertSee('href="'.config('djibr.core.portal_url').'"', false)
             ->assertSee('data-testid="ir-a-cumplio"', false);
         $this->get('/data')->assertUnauthorized();
         $this->get('/reportes/2026/inicio-monitoreo.pdf')->assertUnauthorized();
@@ -162,9 +162,9 @@ class EntradaCoreTest extends TestCase
 
     public function test_sin_clave_en_el_servidor_el_ingreso_es_403(): void
     {
-        config(['dji.core.key' => '']);
+        config(['djibr.core.key' => '']);
         $ticket = $this->ticketCore();
-        config(['dji.core.key' => '']);
+        config(['djibr.core.key' => '']);
 
         $this->get('/?core_context='.$ticket)->assertForbidden();
         $this->assertSame(['motivo' => 'sin_clave'], Auditoria::where('accion', 'ACCESO_DENEGADO')->sole()->detalle);
@@ -176,7 +176,7 @@ class EntradaCoreTest extends TestCase
 
         $this->conCookieDe($entrada)->get('/')->assertOk();
 
-        session()->put('dji.login_at', time() - 8 * 3600 - 60); // ingresó hace 8 h y 1 min
+        session()->put('djibr.login_at', time() - 8 * 3600 - 60); // ingresó hace 8 h y 1 min
         session()->save();
 
         $this->conCookieDe($entrada)->get('/')->assertUnauthorized()->assertSee('Ingresa desde Cumplio');
@@ -187,7 +187,7 @@ class EntradaCoreTest extends TestCase
         $this->get('/?core_context='.$this->ticketCore(['titular' => 'Ana Titular']));
 
         $this->assertSame('json', config('session.serialization'));
-        $guardado = session('dji.ctx');
+        $guardado = session('djibr.ctx');
         $this->assertIsArray($guardado);
         $this->assertSame(1, $guardado['entidad_id']);
         $this->assertSame('Ana Titular', $guardado['ctx']['titular']);

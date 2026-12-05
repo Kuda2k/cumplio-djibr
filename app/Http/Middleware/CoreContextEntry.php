@@ -2,11 +2,11 @@
 
 namespace App\Http\Middleware;
 
-use App\Dji\Core\AuditoriaService;
-use App\Dji\Core\CoreContextVerifier;
-use App\Dji\Core\EntidadSync;
-use App\Dji\Core\LogoCache;
-use App\Dji\Core\TicketInvalidoException;
+use App\Djibr\Core\AuditoriaService;
+use App\Djibr\Core\CoreContextVerifier;
+use App\Djibr\Core\EntidadSync;
+use App\Djibr\Core\LogoCache;
+use App\Djibr\Core\TicketInvalidoException;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
 /**
- * Entrada desde el CORE (PLAN §8.2): una petición GET con `?core_context=<ticket>` abre la sesión propia de DJI y
+ * Entrada desde el CORE (PLAN §8.2): una petición GET con `?core_context=<ticket>` abre la sesión propia de DJIBR y
  * redirige a la misma ruta SIN el ticket (así no queda en el historial, en logs ni en el Referer). Va al final del grupo
  * `web` —después de StartSession— porque necesita `session()->invalidate()`, y antes de EnsureCoreSession.
  * Un ticket inválido, vencido o reutilizado responde 403 con un mensaje genérico; el motivo técnico solo va a la auditoría.
@@ -64,10 +64,10 @@ class CoreContextEntry
         $sesion = $request->session();
         $sesion->invalidate();
         $sesion->regenerate();
-        $sesion->put('dji.ctx', $contexto->aArreglo());
-        $sesion->put('dji.login_at', time());
+        $sesion->put('djibr.ctx', $contexto->aArreglo());
+        $sesion->put('djibr.login_at', time());
         // Solo un ticket CORE autentico puede activar modo embebido; no se acepta por una URL suelta.
-        $sesion->put('dji.embedded', $request->query('embed') === 'entidad');
+        $sesion->put('djibr.embedded', $request->query('embed') === 'entidad');
 
         $entidad->forceFill(['ultimo_ingreso_at' => now()])->save();
 
@@ -89,7 +89,7 @@ class CoreContextEntry
     /**
      * Saca el ticket de la petición ANTES de que algo más la mire: StartSession guarda `fullUrl()` como «URL anterior»
      * en la sesión (tabla `sessions`) y los logs y excepciones suelen citar la URL. Así el ticket completo no queda en
-     * ningún lado de DJI; solo su `jti` en dji_tickets_usados.
+     * ningún lado de DJIBR; solo su `jti` en djibr_tickets_usados.
      */
     private function ocultarTicket(Request $request): void
     {

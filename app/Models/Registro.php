@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use App\Dji\Calc\Estado;
-use App\Dji\Calc\Oportunidad;
+use App\Djibr\Calc\Estado;
+use App\Djibr\Calc\Oportunidad;
 use App\Models\Scopes\EntidadScope;
 use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Model;
@@ -15,7 +15,7 @@ class Registro extends Model
 {
     public const UPDATED_AT = null;
 
-    protected $table = 'dji_registros';
+    protected $table = 'djibr_registros';
 
     protected $fillable = [
         'carga_id', 'entidad_id', 'numeral', 'tipo_doc', 'dni', 'nombre', 'cargo', 'tipo_firma',

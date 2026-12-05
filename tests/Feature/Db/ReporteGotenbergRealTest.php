@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Reportes\ReporteTipo;
+use App\Djibr\Reportes\ReporteTipo;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -32,9 +32,9 @@ class ReporteGotenbergRealTest extends TestCase
         }
 
         try {
-            $salud = Http::timeout(3)->get(rtrim((string) config('dji.gotenberg_url'), '/').'/health');
+            $salud = Http::timeout(3)->get(rtrim((string) config('djibr.gotenberg_url'), '/').'/health');
         } catch (\Throwable) {
-            $this->markTestSkipped('Gotenberg no responde en '.config('dji.gotenberg_url'));
+            $this->markTestSkipped('Gotenberg no responde en '.config('djibr.gotenberg_url'));
         }
         if (! $salud->ok()) {
             $this->markTestSkipped('Gotenberg no está sano.');
@@ -48,17 +48,17 @@ class ReporteGotenbergRealTest extends TestCase
     public static function reportes(): array
     {
         return [
-            'inicio-monitoreo' => ['inicio-monitoreo', '', ['Universo – Obligados Registrados para DJI 2026', 'Evaluación Implementación del Sistema de Control Interno', 'Cumple parcialmente: criterio específico 2', '58,06'],
+            'inicio-monitoreo' => ['inicio-monitoreo', '', ['Universo – Obligados Registrados para DJIBR 2026', 'Evaluación Implementación del Sistema de Control Interno', 'Cumple parcialmente: criterio específico 2', '58,06'],
                 ['/PRESENTADO\s+54\b/', '/PRESENTACIÓN TARDIA\s+36\b/', '/NO PRESENTADO\s+3\b/', '/Total\s+54\s+Presentación|Total\s+54\b/', '/Dentro del plazo\s+54\s+58,06/', '/Fuera del plazo\s+39\s+41,94/', '/Total\s+93\s+100/', '/registrada en 2026: 93/']],
-            'inicio-correctivo' => ['inicio-correctivo', '', [': : Sujetos Obligados que no presentaron su DJI Inicio: 3', '90000444', '90003404', '90003626', '25/09/2026'], ['/\s-12\b/']],
-            'inicio-isci' => ['inicio-isci', '', [': : Sujetos obligados con DJI de Inicio registrada en 2026: 93', 'Sistema de Declaraciones Juradas para la Gestión de Conflicto de Intereses', '90001221'], ['/\n\s*93\s+\S/']],
-            'periodica-monitoreo' => ['periodica-monitoreo', '', ['Presentación DJI Periódica – Dentro del Plazo', '68,42'],
+            'inicio-correctivo' => ['inicio-correctivo', '', [': : Sujetos Obligados que no presentaron su DJIBR Inicio: 3', '90000444', '90003404', '90003626', '25/09/2026'], ['/\s-12\b/']],
+            'inicio-isci' => ['inicio-isci', '', [': : Sujetos obligados con DJIBR de Inicio registrada en 2026: 93', 'Sistema de Declaraciones Juradas para la Gestión de Conflicto de Intereses', '90001221'], ['/\n\s*93\s+\S/']],
+            'periodica-monitoreo' => ['periodica-monitoreo', '', ['Presentación DJIBR Periódica – Dentro del Plazo', '68,42'],
                 ['/Dentro del plazo\s+39\s+68,42/', '/Fuera del plazo\s+18\s+31,58/', '/Total\s+57\s+100/']],
-            'periodica-preventivo' => ['periodica-preventivo', '?mes=10', ['Mes de referencia: Octubre', ': : Sujetos Obligados que deben presentar su DJI Periódica: 6', 'mar, 01.Set.2026', '90000888', '90004033', '90002886'], []],
-            'periodica-correctivo' => ['periodica-correctivo', '', [': : Sujetos Obligados que no presentaron su DJI Periódica: 7', '90000888', '90001887', '90002035', 'Debió Presentar DJI'], []],
-            'cese-monitoreo' => ['cese-monitoreo', '', ['Universo DJI Cese – Sujetos Obligados Registrados', '85,90'],
+            'periodica-preventivo' => ['periodica-preventivo', '?mes=10', ['Mes de referencia: Octubre', ': : Sujetos Obligados que deben presentar su DJIBR Periódica: 6', 'mar, 01.Set.2026', '90000888', '90004033', '90002886'], []],
+            'periodica-correctivo' => ['periodica-correctivo', '', [': : Sujetos Obligados que no presentaron su DJIBR Periódica: 7', '90000888', '90001887', '90002035', 'Debió Presentar DJIBR'], []],
+            'cese-monitoreo' => ['cese-monitoreo', '', ['Universo DJIBR Cese – Sujetos Obligados Registrados', '85,90'],
                 ['/Dentro del plazo\s+67\s+85,90/', '/Fuera del plazo\s+11\s+14,10/', '/Total\s+78\s+100/']],
-            'cese-correctivo' => ['cese-correctivo', '', [': : Sujetos Obligados que no presentaron su DJI Cese: 2', '90002072', '90003663', 'Cese en el Cargo'], []],
+            'cese-correctivo' => ['cese-correctivo', '', [': : Sujetos Obligados que no presentaron su DJIBR Cese: 2', '90002072', '90003663', 'Cese en el Cargo'], []],
         ];
     }
 
@@ -77,7 +77,7 @@ class ReporteGotenbergRealTest extends TestCase
 
         $titulo = ReporteTipo::from($tipo)->titulo(2026);
         $this->assertStringContainsString($titulo, $plano, "título de {$tipo}");
-        $this->assertMatchesRegularExpression('/Cumplio · DJI · Generado el \d{2}\/\d{2}\/\d{4} \d{2}:\d{2} por Usuario Demo · Página 1 de \d+/', $plano, 'pie con Página X de Y');
+        $this->assertMatchesRegularExpression('/Cumplio · DJIBR · Generado el \d{2}\/\d{2}\/\d{4} \d{2}:\d{2} por Usuario Demo · Página 1 de \d+/', $plano, 'pie con Página X de Y');
 
         foreach ($literales as $literal) {
             $this->assertStringContainsString($literal, $plano, "«{$literal}» en {$tipo}");

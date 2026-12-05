@@ -3,5 +3,5 @@
 @section('sin-cabecera', '1')
 
 @section('contenido')
-    <x-dji.error-pagina codigo="404" titulo="Página no encontrada" texto="No encontramos lo que buscas. Puede que el enlace sea antiguo o que ese recurso no sea de tu entidad."/>
+    <x-djibr.error-pagina codigo="404" titulo="Página no encontrada" texto="No encontramos lo que buscas. Puede que el enlace sea antiguo o que ese recurso no sea de tu entidad."/>
 @endsection

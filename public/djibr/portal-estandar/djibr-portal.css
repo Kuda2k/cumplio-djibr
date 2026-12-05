@@ -1,0 +1,67 @@
+/* CUMPLIÓ / DJIBR · Web Usuario · Diseño GIA homologado y encapsulado.
+ * El panel original sigue usando las clases .djibr-* dentro de #djibr-stage.
+ * Estos estilos no redefinen componentes de GIA, CORE o Administración DJIBR.
+ */
+.djibr-body.djibr-portal{margin:0;min-height:100vh;background:#e4f1f7;background-image:none;color:#07314f;font-family:Arimo,Arial,Helvetica,sans-serif;}
+.djibr-portal,.djibr-portal *{box-sizing:border-box}
+.djibr-portal__shell{--djibr-navy:#08324c;--djibr-cyan:#048fc2;--djibr-ink:#07314f;display:grid;min-height:100vh;grid-template-columns:214px minmax(0,1fr);grid-template-rows:88px minmax(0,1fr);}
+.djibr-portal__topbar{grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:9px 23px;background:linear-gradient(110deg,#07283f 0%,#075376 48%,#0694c2 75%,#07314a 100%);color:#fff;border-bottom:3px solid #07344e;box-shadow:0 9px 25px rgba(2,32,52,.16);position:relative;z-index:2;}
+.djibr-portal__brand{display:flex;align-items:center;gap:13px;min-width:0;}
+.djibr-portal__shield{display:grid;place-items:center;flex:none;width:53px;height:57px;border:1px solid #6fc6e4;border-radius:13px;color:#9ae6fd;background:rgba(4,23,37,.25);}
+.djibr-portal__brand-label{display:grid;gap:3px;min-width:0;}
+.djibr-portal__brand-super{font-size:10px;font-weight:800;letter-spacing:.16em;color:#b6e8f6;}
+.djibr-portal__brand-label strong{font-size:clamp(14px,1.4vw,21px);font-weight:800;letter-spacing:-.025em;color:#fff;white-space:normal;}
+.djibr-portal__brand-label small{font-size:11px;color:#d2eef7;}
+.djibr-portal__top-right{display:flex;align-items:center;gap:15px;min-width:0;}
+.djibr-portal__institution{display:flex;gap:10px;align-items:center;max-width:390px;min-width:0;border-right:1px solid rgba(255,255,255,.28);padding-right:16px;}
+.djibr-portal__institution img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;flex:none;}
+.djibr-portal__institution-text{display:grid;gap:3px;min-width:0;}
+.djibr-portal__institution-text span{font-size:9px;font-weight:800;letter-spacing:.1em;color:#c1effb;}
+.djibr-portal__institution-text strong{font-size:12px;line-height:1.3;font-weight:750;overflow-wrap:anywhere;max-height:42px;overflow:hidden;}
+.djibr-portal__identity{display:flex;align-items:center;gap:9px;max-width:230px;min-width:0;}
+.djibr-portal__avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(180deg,#46c5ee,#0876ac);border:2px solid rgba(255,255,255,.65);flex:none;font-size:17px;font-weight:800;color:#fff;}
+.djibr-portal__identity-text{display:grid;gap:3px;min-width:0;}
+.djibr-portal__identity-text strong,.djibr-portal__identity-text small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.djibr-portal__identity-text strong{font-size:12px;font-weight:800;}
+.djibr-portal__identity-text small{font-size:10px;color:#d0f2fa;}
+.djibr-portal__logout{margin:0;}
+.djibr-portal__logout button{width:34px;height:34px;border:0;border-radius:50%;background:#df413c;color:#fff;display:grid;place-items:center;cursor:pointer;}
+.djibr-portal__logout button:hover,.djibr-portal__logout button:focus-visible{background:#ba2522;outline:2px solid #d8f7ff;outline-offset:2px;}
+.djibr-portal__sidebar{grid-column:1;grid-row:2;display:flex;flex-direction:column;background:linear-gradient(180deg,#082f48,#064461);color:#e6f6fc;padding:22px 12px 16px;border-right:1px solid #0f607d;min-width:0;}
+.djibr-portal__sidebar-heading{font-size:11px;letter-spacing:.18em;font-weight:850;color:#8ed6f2;margin:0 12px 15px;}
+.djibr-portal__nav{display:grid;gap:7px;}
+.djibr-portal__nav a,.djibr-portal__core-link{display:flex;align-items:center;gap:13px;padding:11px 12px;min-height:46px;border-radius:10px;color:#dceefa;text-decoration:none;font-size:13px;font-weight:700;transition:background-color .15s ease;}
+.djibr-portal__nav a>span:first-child,.djibr-portal__core-link>span:first-child{width:23px;text-align:center;font-size:21px;color:#abdef2;flex:none;}
+.djibr-portal__nav a:hover,.djibr-portal__nav a:focus-visible,.djibr-portal__core-link:hover,.djibr-portal__core-link:focus-visible{background:#245c7a;color:#fff;outline:none;}
+.djibr-portal__nav a.is-active{background:linear-gradient(90deg,#0d8abf,#106083);box-shadow:inset 3px 0 0 #61d8ff;color:#fff;}
+.djibr-portal__sidebar-bottom{margin-top:auto;display:grid;gap:15px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);}
+.djibr-portal__sidebar-bottom small{font-size:10px;color:#9ed1e4;padding-left:10px;}
+.djibr-portal__main{grid-column:2;grid-row:2;min-width:0;padding:23px clamp(12px,2.2vw,32px) 40px;background:radial-gradient(circle at 20% 1%,#d2edfa 0,transparent 30%),linear-gradient(180deg,#f1f9fc,#ddecf5);}
+.djibr-portal__context{min-height:102px;border:1px solid #cae5f0;border-radius:15px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 23px;margin-bottom:16px;background:linear-gradient(110deg,#fcfeff,#e8f5fb);box-shadow:0 4px 18px rgba(9,52,77,.07);}
+.djibr-portal__eyebrow{font-size:10px;font-weight:850;letter-spacing:.13em;color:#1b8cb5;margin:0 0 6px;}
+.djibr-portal__context h1{font-size:clamp(18px,1.55vw,23px);line-height:1.2;color:#08334f;margin:0 0 6px;font-weight:800;}
+.djibr-portal__context p{font-size:12px;color:#446e87;margin:0;}
+.djibr-portal__context-right{display:grid;justify-items:end;gap:8px;text-align:right;max-width:350px;}
+.djibr-portal__model{font-weight:750;color:#074666;font-size:12px;overflow-wrap:anywhere;}
+.djibr-portal__version{color:#446e87;font-size:11px;}
+.djibr-portal__workspace{min-width:0;border:1px solid #cde2ec;background:linear-gradient(180deg,#f9fcff,#eaf1f5);border-radius:16px;padding:13px;box-shadow:0 16px 32px rgba(18,55,82,.1);}
+.djibr-portal__viewport{width:100%;min-width:0;position:relative;overflow:hidden;border-radius:10px;background:#e7eef2;min-height:340px;--djibr-portal-scale:.7;}
+/* Encapsulación del lienzo legado: evita que panel-zoom.js reescale por ventana. */
+.djibr-portal .djibr-stage{position:absolute!important;top:0!important;left:0!important;margin:0!important;zoom:1!important;transform-origin:0 0!important;transform:scale(var(--djibr-portal-scale))!important;overflow:hidden;}
+.djibr-portal[data-djibr-mode="panel"] .djibr-stage{transform:scale(var(--djibr-portal-scale)) translate(-160px,-84px)!important;}
+.djibr-portal .djibr-topband,.djibr-portal .djibr-header,.djibr-portal .djibr-rail{display:none!important;}
+@media(max-width:1250px){.djibr-portal__shell{grid-template-columns:70px minmax(0,1fr);}.djibr-portal__sidebar{padding:17px 7px;}.djibr-portal__sidebar-heading{margin-inline:auto;}.djibr-portal__nav a,.djibr-portal__core-link{justify-content:center;padding:10px 5px;}.djibr-portal__nav a>span:nth-child(2),.djibr-portal__core-link>span:nth-child(2){display:none;}.djibr-portal__sidebar-bottom small{display:none;}.djibr-portal__institution{max-width:280px;}}
+@media(max-width:850px){.djibr-portal__topbar{padding:10px 13px;gap:12px;}.djibr-portal__institution-text{display:none;}.djibr-portal__institution{padding-right:10px;}.djibr-portal__identity-text{display:none;}.djibr-portal__brand-label small{display:none;}.djibr-portal__brand-super{font-size:9px;}.djibr-portal__main{padding:14px 9px 24px;}.djibr-portal__context{padding:13px;min-height:80px;}.djibr-portal__workspace{padding:7px;}}
+@media(max-width:590px){.djibr-portal__shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);}.djibr-portal__topbar{grid-column:1;grid-row:1;min-height:80px;}.djibr-portal__brand-label strong{font-size:14px;}.djibr-portal__shield{width:40px;height:47px;}.djibr-portal__top-right{gap:8px;}.djibr-portal__institution{display:none;}.djibr-portal__sidebar{grid-column:1;grid-row:2;display:flex;flex-direction:row;padding:6px 10px;gap:10px;align-items:center;}.djibr-portal__sidebar-heading{display:none;}.djibr-portal__nav{display:flex;flex:1;justify-content:space-between;}.djibr-portal__nav a{min-height:39px;}.djibr-portal__sidebar-bottom{margin:0;padding:0;border:0;}.djibr-portal__main{grid-column:1;grid-row:3;}.djibr-portal__context-right{display:none;}}
+@media(prefers-reduced-motion:reduce){.djibr-portal__nav a,.djibr-portal__core-link{transition:none;}}
+
+/* Modo Web Usuario de CORE: el iframe contiene SOLO el espacio funcional DJIBR.
+ * CORE es responsable de encabezado, identidad, sistema y navegación.
+ * No altera la página independiente ni los formularios del sistema. */
+.djibr-portal[data-djibr-embed="entidad"] .djibr-portal__shell{display:block;min-height:100vh;}
+.djibr-portal[data-djibr-embed="entidad"] .djibr-portal__topbar,
+.djibr-portal[data-djibr-embed="entidad"] .djibr-portal__sidebar,
+.djibr-portal[data-djibr-embed="entidad"] .djibr-portal__context{display:none!important;}
+.djibr-portal[data-djibr-embed="entidad"] .djibr-portal__main{display:block;width:100%;min-height:100vh;padding:8px;background:#e7eef2;}
+.djibr-portal[data-djibr-embed="entidad"] .djibr-portal__workspace{border:0;border-radius:8px;box-shadow:none;padding:4px;background:transparent;}
+.djibr-portal[data-djibr-embed="entidad"] .djibr-portal__viewport{background:#e7eef2;}

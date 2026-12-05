@@ -26,7 +26,7 @@ trait CreaDatos
             'mes' => $mes,
             'fecha_corte' => "{$anio}-{$mes}-14 03:00:00",
             'entidad_reporte' => 'ENTIDAD DEMO',
-            'archivo_path' => "dji/{$entidadId}/{$anio}/demo.xlsx",
+            'archivo_path' => "djibr/{$entidadId}/{$anio}/demo.xlsx",
             'archivo_nombre' => 'demo.xlsx',
             'archivo_sha256' => str_repeat('a', 64),
             'archivo_bytes' => 1000,

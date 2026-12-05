@@ -2,17 +2,17 @@
 
 namespace Tests\Contract;
 
-use App\Dji\Core\Base64Url;
-use App\Dji\Core\CoreContextVerifier;
-use App\Dji\Core\CoreTicketFirmador;
-use App\Dji\Core\TicketInvalidoException;
+use App\Djibr\Core\Base64Url;
+use App\Djibr\Core\CoreContextVerifier;
+use App\Djibr\Core\CoreTicketFirmador;
+use App\Djibr\Core\TicketInvalidoException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Fixtures\Core\CoreContextIssuer;
 use Tests\TestCase;
 
 /**
  * Contrato con el CORE (PLAN §13.4): los tickets los emite una COPIA LITERAL de CoreContextIssuer.php del CORE
- * (tests/Fixtures/Core/) y DJI los verifica con CoreContextVerifier. Si el CORE cambia el formato (firma, claims, base64url,
+ * (tests/Fixtures/Core/) y DJIBR los verifica con CoreContextVerifier. Si el CORE cambia el formato (firma, claims, base64url,
  * lista blanca del ctx) y se vuelve a copiar el archivo, estas pruebas dicen qué se rompió.
  */
 class CoreIssuerContractTest extends TestCase
@@ -21,21 +21,21 @@ class CoreIssuerContractTest extends TestCase
 
     private function clave(): string
     {
-        return (string) config('dji.core.key');
+        return (string) config('djibr.core.key');
     }
 
-    /** El emisor del CORE con la configuración de config/core_context.php (la clave de DJI es la de las pruebas). */
+    /** El emisor del CORE con la configuración de config/core_context.php (la clave de DJIBR es la de las pruebas). */
     private function core(int $ttl = 120): CoreContextIssuer
     {
         return new CoreContextIssuer(['core_context' => [
-            'issuer' => config('dji.core.issuer'),
+            'issuer' => config('djibr.core.issuer'),
             'ttl_seconds' => $ttl,
-            'systems' => ['dji' => ['key' => $this->clave()], 'gia' => ['key' => $this->clave()]],
+            'systems' => ['djibr' => ['key' => $this->clave()], 'gia' => ['key' => $this->clave()]],
         ]]);
     }
 
     /**
-     * El ctx que HOY manda la rama genérica del CORE a DJI (PortalEntidadController.php:5115-5131): entidad_logo_url va
+     * El ctx que HOY manda la rama genérica del CORE a DJIBR (PortalEntidadController.php:5115-5131): entidad_logo_url va
      * vacío salvo en Integridad.
      *
      * @return array<string, mixed>
@@ -55,7 +55,7 @@ class CoreIssuerContractTest extends TestCase
     }
 
     /**
-     * El ctx de GIA (PortalEntidadController.php:5044-5084), que es el que se le pide a Jaime para DJI.
+     * El ctx de GIA (PortalEntidadController.php:5044-5084), que es el que se le pide a Jaime para DJIBR.
      *
      * @return array<string, mixed>
      */
@@ -74,8 +74,8 @@ class CoreIssuerContractTest extends TestCase
             'nivel_acceso_id' => 1,
             'nivel_acceso_nombre' => 'Edicion, consultas y reportes',
             'rol_nombre' => 'Operador',
-            'modelo_operativo' => 'DJI_24_26',
-            'modelo_operativo_nombre' => 'DJI 24-26 - M.Demo',
+            'modelo_operativo' => 'DJIBR_24_26',
+            'modelo_operativo_nombre' => 'DJIBR 24-26 - M.Demo',
         ];
     }
 
@@ -87,7 +87,7 @@ class CoreIssuerContractTest extends TestCase
 
     public function test_un_ticket_del_core_con_el_ctx_de_hoy_se_verifica(): void
     {
-        $ticket = $this->core()->issue('dji', 42, 7, 3, $this->ctxActualDelCore());
+        $ticket = $this->core()->issue('djibr', 42, 7, 3, $this->ctxActualDelCore());
 
         $contexto = app(CoreContextVerifier::class)->verify($ticket);
 
@@ -101,7 +101,7 @@ class CoreIssuerContractTest extends TestCase
 
     public function test_un_ticket_del_core_con_el_ctx_de_gia_conserva_todos_sus_campos(): void
     {
-        $ticket = $this->core()->issue('dji', 42, 7, 3, $this->ctxDeGia());
+        $ticket = $this->core()->issue('djibr', 42, 7, 3, $this->ctxDeGia());
 
         $ctx = app(CoreContextVerifier::class)->verify($ticket)->ctx;
 
@@ -116,7 +116,7 @@ class CoreIssuerContractTest extends TestCase
         // Esta prueba documenta una brecha real (docs/NOTAS_CORE.md): la lista blanca de sanitizeContext() del CORE
         // (CoreContextIssuer.php:126-147) no incluye los tres campos nuevos. Cuando Jaime los agregue y se vuelva a
         // copiar el emisor, esta prueba fallará: es la señal para invertirla y quitar el aviso del README.
-        $ticket = $this->core()->issue('dji', 42, 7, 3, $this->ctxDeGia() + [
+        $ticket = $this->core()->issue('djibr', 42, 7, 3, $this->ctxDeGia() + [
             'usuario_nombre' => 'Usuario Demo', 'entidad_siglas' => 'MDP', 'anios_habilitados' => [2024, 2025, 2026],
         ]);
 
@@ -127,9 +127,9 @@ class CoreIssuerContractTest extends TestCase
         }
     }
 
-    public function test_el_firmador_de_dji_ticket_produce_byte_por_byte_lo_mismo_que_el_core(): void
+    public function test_el_firmador_de_djibr_ticket_produce_byte_por_byte_lo_mismo_que_el_core(): void
     {
-        $delCore = $this->core()->issue('dji', 42, 7, 3, $this->ctxDeGia());
+        $delCore = $this->core()->issue('djibr', 42, 7, 3, $this->ctxDeGia());
         $p = $this->decodificar($delCore);
 
         $nuestro = app(CoreTicketFirmador::class)->emitir($this->clave(), $p['entidad_id'], $p['sub'], $p['sistema_id'], $p['ctx'], $p['exp'] - $p['iat'], $p['iat'], $p['jti']);
@@ -139,7 +139,7 @@ class CoreIssuerContractTest extends TestCase
 
     public function test_formato_del_ticket_del_core(): void
     {
-        $ticket = $this->core()->issue('dji', 42, 7, 3, $this->ctxActualDelCore());
+        $ticket = $this->core()->issue('djibr', 42, 7, 3, $this->ctxActualDelCore());
         [$version, $cuerpo, $firma] = explode('.', $ticket);
 
         $this->assertSame('v1', $version);
@@ -154,23 +154,23 @@ class CoreIssuerContractTest extends TestCase
 
     public function test_ttl_por_defecto_120_y_maximo_600(): void
     {
-        $normal = $this->decodificar($this->core(120)->issue('dji', 1, 1, 1, []));
+        $normal = $this->decodificar($this->core(120)->issue('djibr', 1, 1, 1, []));
         $this->assertSame(120, $normal['exp'] - $normal['iat']);
 
-        $tope = $this->core(99999)->issue('dji', 1, 1, 1, []);
+        $tope = $this->core(99999)->issue('djibr', 1, 1, 1, []);
         $this->assertSame(600, $this->decodificar($tope)['exp'] - $this->decodificar($tope)['iat']);
-        app(CoreContextVerifier::class)->verify($tope); // el máximo del CORE es justo el máximo que DJI acepta
+        app(CoreContextVerifier::class)->verify($tope); // el máximo del CORE es justo el máximo que DJIBR acepta
         $this->addToAssertionCount(1);
     }
 
-    public function test_el_core_no_emite_sin_clave_y_dji_lo_trata_como_ingreso_no_valido(): void
+    public function test_el_core_no_emite_sin_clave_y_djibr_lo_trata_como_ingreso_no_valido(): void
     {
-        $sinClave = new CoreContextIssuer(['core_context' => ['systems' => ['dji' => ['key' => '']]]]);
+        $sinClave = new CoreContextIssuer(['core_context' => ['systems' => ['djibr' => ['key' => '']]]]);
 
-        $this->assertNull($sinClave->issue('dji', 1, 1, 1, []), 'sin clave el CORE redirige sin ticket');
+        $this->assertNull($sinClave->issue('djibr', 1, 1, 1, []), 'sin clave el CORE redirige sin ticket');
     }
 
-    public function test_un_ticket_de_otro_sistema_no_sirve_en_dji(): void
+    public function test_un_ticket_de_otro_sistema_no_sirve_en_djibr(): void
     {
         $deGia = $this->core()->issue('gia', 42, 7, 3, $this->ctxActualDelCore());
 
@@ -179,7 +179,7 @@ class CoreIssuerContractTest extends TestCase
         app(CoreContextVerifier::class)->verify($deGia);
     }
 
-    public function test_el_ticket_de_administracion_central_de_integridad_no_sirve_en_dji(): void
+    public function test_el_ticket_de_administracion_central_de_integridad_no_sirve_en_djibr(): void
     {
         $admin = new CoreContextIssuer(['core_context' => ['issuer' => 'cumplio-core', 'systems' => ['integridad' => ['key' => str_repeat('k', 40)]]]]);
         $ticket = (string) $admin->issueIntegridadSuperadmin(1);

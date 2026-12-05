@@ -10,7 +10,7 @@ export function calcularZoom(anchoVentana) {
 }
 
 export function aplicarZoom() {
-    const lienzo = document.getElementById('dji-stage');
+    const lienzo = document.getElementById('djibr-stage');
 
     if (!lienzo) {
         return;
@@ -19,12 +19,12 @@ export function aplicarZoom() {
     const zoom = calcularZoom(window.innerWidth);
 
     lienzo.style.setProperty('zoom', String(zoom));
-    document.documentElement.style.setProperty('--dji-zoom', String(zoom));
+    document.documentElement.style.setProperty('--djibr-zoom', String(zoom));
 }
 
 // Con 4 o 5 años el contenedor de bloques se achica; el servidor calcula el factor (PLAN §9.2.7).
 function aplicarZoomBloques() {
-    const interior = document.querySelector('.dji-bloques__interior[data-zoom]');
+    const interior = document.querySelector('.djibr-bloques__interior[data-zoom]');
 
     if (interior) {
         interior.style.setProperty('zoom', interior.dataset.zoom);

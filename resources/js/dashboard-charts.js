@@ -46,7 +46,7 @@ const porcentajesDentro = {
 };
 Chart.register(porcentajesDentro);
 
-const nodo = document.getElementById('dji-dashboard-data');
+const nodo = document.getElementById('djibr-dashboard-data');
 
 if (nodo) {
     const datos = JSON.parse(nodo.textContent);

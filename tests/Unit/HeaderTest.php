@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\View\Components\Dji\Header;
+use App\View\Components\Djibr\Header;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

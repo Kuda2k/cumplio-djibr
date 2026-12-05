@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-use App\Dji\Core\CurrentEntidad;
+use App\Djibr\Core\CurrentEntidad;
 use App\Models\Feriado;
 use Illuminate\Contracts\Auth\Authenticatable;
 
@@ -12,7 +12,7 @@ use Illuminate\Contracts\Auth\Authenticatable;
  */
 class FeriadoPolicy
 {
-    use UsaPermisosDji;
+    use UsaPermisosDjibr;
 
     public function create(?Authenticatable $user): bool
     {

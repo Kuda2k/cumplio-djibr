@@ -59,7 +59,7 @@ trait UsaFixtures
     }
 
     /** Un reporte válido con `$filas` filas, armado a mano (XML mínimo) para probar los límites sin llenar la memoria. */
-    protected function xlsxConFilas(int $filas, ?int $anio = 2026): string
+    protected function xlsxConFilas(int $filas, ?int $anio = 2026, array $cabecerasDistintas = []): string
     {
         $celda = fn (string $ref, string|int $valor) => is_int($valor)
             ? "<c r=\"{$ref}\"><v>{$valor}</v></c>"
@@ -67,8 +67,9 @@ trait UsaFixtures
 
         $columnas = range('A', 'P');
         $cabeceras = ['NUMERAL', 'TIPO DOC.', 'N° DOCUMENTO', 'NOMBRE DEL DECLARANTE', 'CARGO', 'TIPO FIRMA', 'OPORTUNIDAD', 'AÑO PRESUPUESTAL',
-            'FECHA DE INICIO DEL CARGO', 'FECHA CESE DEL CARGO', 'FECHA PRESENTACIÓN', 'FECHA DE OBSERVACIÓN DJI Y COMUNICACIÓN',
-            'ESTADOS DJI', 'ROL', 'DÍAS DE PRESENTACIÓN', 'TIPO CESE'];
+            'FECHA DE INICIO DEL CARGO', 'FECHA CESE DEL CARGO', 'FECHA PRESENTACIÓN', 'FECHA DE OBSERVACIÓN DJIBR Y COMUNICACIÓN',
+            'ESTADOS DJIBR', 'ROL', 'DÍAS DE PRESENTACIÓN', 'TIPO CESE'];
+        $cabeceras = array_replace($cabeceras, $cabecerasDistintas);
 
         $xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>';
         foreach ([1 => 'Fecha de emisión: 15/10/2026 00:38:15', 2 => 'REPORTE DE CUMPLIMIENTO - MUNICIPALIDAD DEMO DE PRUEBA', 3 => 'PERIODO: 00000 - ROL: ', 4 => 'Fecha de corte: 14/10/2026 03:00'] as $n => $texto) {

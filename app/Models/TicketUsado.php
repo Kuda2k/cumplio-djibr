@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 /** Anti-replay: `jti` ya usado. La clave primaria es el propio `jti`. */
 class TicketUsado extends Model
 {
-    protected $table = 'dji_tickets_usados';
+    protected $table = 'djibr_tickets_usados';
 
     protected $primaryKey = 'jti';
 

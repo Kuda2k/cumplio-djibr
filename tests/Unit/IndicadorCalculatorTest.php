@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use App\Dji\Calc\Estado;
-use App\Dji\Calc\IndicadorCalculator;
+use App\Djibr\Calc\Estado;
+use App\Djibr\Calc\IndicadorCalculator;
 use PHPUnit\Framework\TestCase;
 
 class IndicadorCalculatorTest extends TestCase

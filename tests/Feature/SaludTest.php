@@ -13,7 +13,7 @@ class SaludTest extends TestCase
     {
         parent::setUp();
 
-        config(['dji.gotenberg_url' => 'http://gotenberg:3000']);
+        config(['djibr.gotenberg_url' => 'http://gotenberg:3000']);
     }
 
     public function test_todo_en_orden(): void
@@ -51,6 +51,6 @@ class SaludTest extends TestCase
         DB::shouldReceive('select')->andReturn([]);
         Http::fake(['gotenberg:3000/health' => Http::response('')]);
 
-        $this->get('/salud')->assertOk()->assertCookieMissing('dji_session');
+        $this->get('/salud')->assertOk()->assertCookieMissing('djibr_session');
     }
 }

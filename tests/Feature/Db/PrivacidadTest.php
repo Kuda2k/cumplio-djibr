@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Core\AuditoriaService;
-use App\Dji\Core\ContextoDemo;
-use App\Dji\Import\ContraloriaParser;
-use App\Dji\Import\InvalidReportException;
-use App\Dji\Support\NombrePropio;
+use App\Djibr\Core\AuditoriaService;
+use App\Djibr\Core\ContextoDemo;
+use App\Djibr\Import\ContraloriaParser;
+use App\Djibr\Import\InvalidReportException;
+use App\Djibr\Support\NombrePropio;
 use App\Models\Auditoria;
 use App\Models\Carga;
 use Illuminate\Contracts\Debug\ExceptionHandler;
@@ -20,7 +20,7 @@ use Tests\TestCase;
 
 /**
  * PLAN §12: los datos personales (DNI y nombres) nunca van a los logs, a las excepciones ni a la auditoría.
- * Se importan los fixtures por todos los caminos y luego se revisan storage/logs y dji_auditoria.
+ * Se importan los fixtures por todos los caminos y luego se revisan storage/logs y djibr_auditoria.
  */
 class PrivacidadTest extends TestCase
 {
@@ -76,18 +76,18 @@ class PrivacidadTest extends TestCase
         $this->assertGreaterThan(90, count($nombres));
         foreach ($dnis as $dni) {
             $this->assertStringNotContainsString($dni, $logs, "DNI {$dni} en storage/logs");
-            $this->assertStringNotContainsString($dni, $auditoria, "DNI {$dni} en dji_auditoria");
+            $this->assertStringNotContainsString($dni, $auditoria, "DNI {$dni} en djibr_auditoria");
         }
         foreach ($nombres as $nombre) {
             $this->assertStringNotContainsStringIgnoringCase($nombre, $logs, "nombre «{$nombre}» en storage/logs");
-            $this->assertStringNotContainsStringIgnoringCase($nombre, $auditoria, "nombre «{$nombre}» en dji_auditoria");
+            $this->assertStringNotContainsStringIgnoringCase($nombre, $auditoria, "nombre «{$nombre}» en djibr_auditoria");
         }
     }
 
     public function test_tras_importar_ni_los_logs_ni_la_auditoria_tienen_dni_ni_nombres(): void
     {
         [$dnis, $nombres] = $this->datosPersonales('escenario_png/contraloria_demo_2026.xlsx');
-        $sesion = ['dji.ctx' => ContextoDemo::contexto()];
+        $sesion = ['djibr.ctx' => ContextoDemo::contexto()];
 
         // creación, reemplazo, mover, errores del reporte, 409 y eliminación
         $this->withSession($sesion)->post('/data/cargas', ['anio' => 2026, 'mes' => 10, 'archivo' => $this->subido($this->fixture('escenario_png/contraloria_demo_2026.xlsx'))]);
@@ -99,7 +99,7 @@ class PrivacidadTest extends TestCase
         $id = Carga::withoutGlobalScopes()->value('id');
         $this->withSession($sesion)->put("/data/cargas/{$id}", ['mes' => 11]);
         $this->withSession($sesion)->delete("/data/cargas/{$id}");
-        $this->artisan('dji:demo')->assertExitCode(0);
+        $this->artisan('djibr:demo')->assertExitCode(0);
 
         $this->assertGreaterThan(5, Auditoria::count());
         $this->afirmarSinDatosPersonales($dnis, $nombres);
@@ -113,7 +113,7 @@ class PrivacidadTest extends TestCase
 
         // Insert con un valor que viola el CHECK de oportunidad: el QueryException trae el SQL con el DNI y el nombre.
         try {
-            DB::table('dji_registros')->insert([
+            DB::table('djibr_registros')->insert([
                 'carga_id' => 1, 'entidad_id' => 1, 'numeral' => 1, 'tipo_doc' => 'D.N.I.', 'dni' => $dni, 'nombre' => $nombre,
                 'oportunidad' => 'NO_EXISTE', 'oportunidad_raw' => 'X', 'anio_presupuestal' => 2026, 'estado' => 'PRESENTADO',
                 'estado_raw' => 'PRESENTADO', 'fila_original' => '{}',

@@ -2,12 +2,12 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Calc\Oportunidad;
-use App\Dji\Core\ContextoDemo;
-use App\Dji\Core\CoreContext;
-use App\Dji\Import\CargaImporter;
-use App\Dji\Panel\PanelService;
-use App\Dji\Panel\PanelVM;
+use App\Djibr\Calc\Oportunidad;
+use App\Djibr\Core\ContextoDemo;
+use App\Djibr\Core\CoreContext;
+use App\Djibr\Import\CargaImporter;
+use App\Djibr\Panel\PanelService;
+use App\Djibr\Panel\PanelVM;
 use Carbon\CarbonImmutable;
 use Database\Seeders\FeriadosSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -46,7 +46,7 @@ class PanelServiceTest extends TestCase
 
     private function demo(): void
     {
-        $this->artisan('dji:demo')->assertExitCode(0);
+        $this->artisan('djibr:demo')->assertExitCode(0);
     }
 
     private function panel(int $anio = 2026, int $mes = 10, int $entidad = 1): PanelVM
@@ -93,7 +93,7 @@ class PanelServiceTest extends TestCase
     {
         $p = $this->panel();
 
-        $this->assertSame([2024, 2025, 2026], $p->anios); // años por defecto (DJI_ANIOS_DEFECTO)
+        $this->assertSame([2024, 2025, 2026], $p->anios); // años por defecto (DJIBR_ANIOS_DEFECTO)
         $this->assertSame(0, $p->totalRegistros);
         $this->assertSame(0, $p->porEstado->total());
 
@@ -200,7 +200,7 @@ class PanelServiceTest extends TestCase
         $this->assertNotSame($octubre, $marzo);
     }
 
-    public function test_dji_por_estado_del_ano_elegido(): void
+    public function test_djibr_por_estado_del_ano_elegido(): void
     {
         $this->demo();
 
@@ -271,7 +271,7 @@ class PanelServiceTest extends TestCase
     public function test_lo_que_trae_la_sesion_manda_sobre_lo_guardado(): void
     {
         $this->demo();
-        $this->withSession(['dji.ctx' => new CoreContext(1, 1, 1, time() + 60, 'x', ['entidad_nombre' => 'Nombre Nuevo', 'titular' => 'Otra Persona', 'titular_cargo' => 'Regidor', 'nivel_acceso_nombre' => 'NIVEL_3'])]);
+        $this->withSession(['djibr.ctx' => new CoreContext(1, 1, 1, time() + 60, 'x', ['entidad_nombre' => 'Nombre Nuevo', 'titular' => 'Otra Persona', 'titular_cargo' => 'Regidor', 'nivel_acceso_nombre' => 'NIVEL_3'])]);
 
         $p = $this->panel();
 

@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Core\ContextoDemo;
-use App\Dji\Core\CoreContext;
-use App\Dji\Core\CurrentEntidad;
-use App\Dji\Core\SinEntidadActivaException;
+use App\Djibr\Core\ContextoDemo;
+use App\Djibr\Core\CoreContext;
+use App\Djibr\Core\CurrentEntidad;
+use App\Djibr\Core\SinEntidadActivaException;
 use App\Models\Carga;
 use App\Models\Feriado;
 use App\Models\Registro;
@@ -114,7 +114,7 @@ class EntidadScopeTest extends TestCase
     {
         $contexto = new CoreContext(10, 2, 1, time() + 60, 'x', ContextoDemo::ctx());
 
-        $this->withSession(['dji.ctx' => $contexto]);
+        $this->withSession(['djibr.ctx' => $contexto]);
 
         $this->assertSame(2, CurrentEntidad::id());
         $this->assertSame([2], Carga::pluck('entidad_id')->all());
@@ -122,7 +122,7 @@ class EntidadScopeTest extends TestCase
 
     public function test_la_entidad_fijada_manda_sobre_la_sesion_y_usar_restaura(): void
     {
-        $this->withSession(['dji.ctx' => new CoreContext(10, 2, 1, time() + 60, 'x', [])]);
+        $this->withSession(['djibr.ctx' => new CoreContext(10, 2, 1, time() + 60, 'x', [])]);
 
         CurrentEntidad::usar(1, function () {
             $this->assertSame(1, CurrentEntidad::id());
@@ -136,7 +136,7 @@ class EntidadScopeTest extends TestCase
         $contexto = new CoreContext(10, 2, 1, time() + 60, 'x', ContextoDemo::ctx());
         $ajena = CurrentEntidad::usar(1, fn () => Carga::first());
 
-        $this->withSession(['dji.ctx' => $contexto]);
+        $this->withSession(['djibr.ctx' => $contexto]);
 
         $this->assertNull(Carga::find($ajena->id));
     }

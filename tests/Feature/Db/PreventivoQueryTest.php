@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Db;
 
-use App\Dji\Calc\CalendarioHabil;
-use App\Dji\Calc\PreventivoQuery;
+use App\Djibr\Calc\CalendarioHabil;
+use App\Djibr\Calc\PreventivoQuery;
 use App\Models\Carga;
 use Carbon\CarbonImmutable;
 use Database\Seeders\FeriadosSeeder;

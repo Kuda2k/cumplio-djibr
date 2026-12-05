@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\Dji\Calc\CalendarioHabil;
+use App\Djibr\Calc\CalendarioHabil;
 use Carbon\CarbonImmutable;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;

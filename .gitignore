@@ -1,0 +1,8 @@
+/vendor
+/node_modules
+/storage
+/bootstrap/cache
+.env
+.env.backup
+.phpunit.result.cache
+.DS_Store
