@@ -618,8 +618,9 @@
     top: 50px;
     left: 0;
     width: 55px;
-    font-family: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
-    font-size: 11px;
+    font-family: 'Arial Narrow', 'Liberation Sans Narrow', Arial, sans-serif;
+    font-size: 10.5px;
+    letter-spacing: -0.18px;
     line-height: 14px;
     text-align: center;
     white-space: nowrap;
@@ -627,7 +628,7 @@
 
 .djibr-btn__rotulo--isci {
     color: #0b5cad;
-    font-weight: 700;
+    font-weight: 400;
 }
 
 /* ---- Ícono PDF ---- */

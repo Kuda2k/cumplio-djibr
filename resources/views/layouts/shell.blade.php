@@ -7,7 +7,7 @@
     <title>{{ config('djibr.titulo', 'Declaración Jurada de Ingresos, Bienes y Rentas') }} | CUMPLIÓ</title>
     {{-- Se conservan los assets existentes: gráficos, formularios y funcionalidad DJIBR. --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <link rel="stylesheet" href="{{ asset('djibr/portal-estandar/djibr-portal.css') }}?v=1.0.1-djibr">
+    <link rel="stylesheet" href="{{ asset('djibr/portal-estandar/djibr-portal.css') }}?v=1.0.2-djibr">
     <link rel="stylesheet" href="{{ asset('djibr/portal-estandar/djibr-gia-dos-segmentos.css') }}?v=f15-r13-20261203">
     <script src="{{ asset('djibr/portal-estandar/djibr-gia-dos-segmentos.js') }}?v=1.0.5" defer></script>
     <script src="{{ asset('djibr/portal-estandar/djibr-portal.js') }}?v=1.0.0" defer></script>

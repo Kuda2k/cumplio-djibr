@@ -73,7 +73,8 @@
 .djibr-stage .djibr-btn--medio{left:147px;}
 .djibr-stage .djibr-btn--der{left:202px;}
 .djibr-stage .djibr-btn .djibr-pdf{left:9.5px;}
-.djibr-stage .djibr-btn__rotulo{width:55px;font-size:11px;}
+.djibr-stage .djibr-btn__rotulo{width:55px;font-family:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;font-size:10.5px;font-weight:400;letter-spacing:-.18px;}
+.djibr-stage .djibr-btn__rotulo--isci{font-weight:400;}
 /* Emblema institucional de CUMPLIÓ en la cabecera. */
 .djibr-portal__shield{background:#fff;overflow:hidden;}
 .djibr-portal__shield img{display:block;width:84%;height:84%;object-fit:contain;}
