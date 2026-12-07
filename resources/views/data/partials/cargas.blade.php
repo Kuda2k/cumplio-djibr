@@ -21,6 +21,10 @@
         @endif
     </p>
 
+    <p class="djibr-nota">
+        <a class="djibr-volver" href="{{ route('padron.index', ['anio' => $data->anio], false) }}">Padrón de declarantes</a>
+    </p>
+
     <table class="djibr-tabla djibr-tabla--cargas" data-testid="tabla-cargas">
         <thead><tr>
             <th>ID</th><th>Mes</th><th>Fecha de corte<br>de Información</th>

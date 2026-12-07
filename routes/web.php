@@ -4,6 +4,7 @@ use App\Http\Controllers\CargaController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataController;
 use App\Http\Controllers\FeriadoController;
+use App\Http\Controllers\PadronDeclarantesController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\SesionController;
@@ -22,6 +23,11 @@ Route::post('/data/cargas', [CargaController::class, 'store'])->middleware('thro
 Route::put('/data/cargas/{carga}', [CargaController::class, 'update'])->middleware('throttle:cargas')->name('cargas.update');
 Route::delete('/data/cargas/{carga}', [CargaController::class, 'destroy'])->name('cargas.destroy');
 Route::get('/data/cargas/{carga}/archivo', [CargaController::class, 'archivo'])->name('cargas.archivo');
+
+Route::get('/data/padron', [PadronDeclarantesController::class, 'index'])
+    ->middleware('permiso:consultar')->name('padron.index');
+Route::post('/data/padron', [PadronDeclarantesController::class, 'store'])
+    ->middleware(['permiso:consultar', 'throttle:cargas'])->name('padron.store');
 
 Route::post('/feriados', [FeriadoController::class, 'store'])->name('feriados.store');
 Route::put('/feriados/{feriado}', [FeriadoController::class, 'update'])->name('feriados.update');
